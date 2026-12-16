@@ -4,6 +4,7 @@
 \usepackage{amsmath,amssymb,amsfonts,amsthm}
 \usepackage{graphicx}
 \usepackage{booktabs}
+\usepackage{xurl}
 \usepackage{hyperref}
 \usepackage[numbers,sort&compress]{natbib}
 \usepackage{xcolor}
@@ -365,9 +366,13 @@ In Table~\ref{tab:appendix_all}, mode \texttt{raw} denotes direct regression ont
   }
 \end{table}
 
-\section*{Data and Code Availability}
+\section*{Data, Code, and Agent-Native Research Artifact Availability}
 
-All self-contained structural catalogs (75 FK clathrates and 7 quasicrystal approximants), full model benchmark outputs, non-FK puckering and multi-site defect analyses, and scripts to reproduce all figures and tables via the accompanying \texttt{Makefile} will be made publicly available in the repository \texttt{M2026F} (\url{https://github.com/vitroid/M2026F}).
+All self-contained structural catalogs (75 FK clathrates and 7 quasicrystal approximants), full model benchmark outputs, non-FK puckering and multi-site defect analyses, and scripts to reproduce all figures and tables via the accompanying \texttt{Makefile} are publicly available in the repository \texttt{M2026F} (\url{https://github.com/vitroid/M2026F}). The repository is packaged as an Agent-Native Research Artifact comprising an AI-agent entry point (\texttt{AGENTS.md}), machine-readable scientific claims, assumptions, and non-claims (\texttt{claims.yaml}), an automated verification suite (\texttt{tests/test\_claims.py}), an exploration and peer-review audit log (\texttt{EXPLORATION.md}), citation metadata (\texttt{CITATION.cff}), and an open peer-review GitHub Issue template (\path{.github/ISSUE_TEMPLATE/peer-review.yml}). Tagged release \texttt{v1.0} is permanently archived on Software Heritage with verified ISO/IEC~18670 SWHIDs:
+\begin{itemize}
+  \item Release (\texttt{v1.0}): \href{https://archive.softwareheritage.org/swh:1:rel:2159c4f4ad8c895d075e160499e010546800db25;origin=https://github.com/vitroid/M2026F;visit=swh:1:snp:a5acbd1b897d2781a8debe350e5cd4cabca8e50c}{\nolinkurl{swh:1:rel:2159c4f4ad8c895d075e160499e010546800db25}}
+  \item Commit (\texttt{acb3290}): \href{https://archive.softwareheritage.org/swh:1:rev:acb329091809906107463e5e525a2f5c4cd4b10b;origin=https://github.com/vitroid/M2026F;visit=swh:1:snp:a5acbd1b897d2781a8debe350e5cd4cabca8e50c}{\nolinkurl{swh:1:rev:acb329091809906107463e5e525a2f5c4cd4b10b}}
+\end{itemize}
 
 \section*{Acknowledgments and Statement on Generative AI Use}
 

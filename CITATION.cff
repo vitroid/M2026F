@@ -14,6 +14,13 @@ authors:
     affiliation: "Research Institute for Interdisciplinary Science, Okayama University, 3-1-1 Tsushima-naka, Kita-ku, Okayama 700-8530, Japan"
 repository-code: "https://github.com/vitroid/M2026F"
 url: "https://github.com/vitroid/M2026F"
+identifiers:
+  - type: swh
+    value: "swh:1:rel:2159c4f4ad8c895d075e160499e010546800db25"
+    description: "Software Heritage permanent archive of M2026F v1.0 (release, ISO/IEC 18670 SWHID)"
+  - type: swh
+    value: "swh:1:rev:acb329091809906107463e5e525a2f5c4cd4b10b"
+    description: "Software Heritage permanent archive of M2026F v1.0 commit"
 abstract: >-
   Agent-Native Research Artifact for "Topological Origin of Framework Strain in
   Empty Clathrate Hydrates: Biharmonic Graph Elasticity of Six-Ring Disclinations".

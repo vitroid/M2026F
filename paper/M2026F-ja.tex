@@ -4,6 +4,7 @@
 \usepackage{amsmath,amssymb,amsfonts,amsthm}
 \usepackage{graphicx}
 \usepackage{booktabs}
+\usepackage{xurl}
 \usepackage{hyperref}
 
 \renewcommand{\topfraction}{0.92}
@@ -365,9 +366,13 @@ VOP が定義できない非 FK 構造 12 相と格子欠陥に対し、FK 74 �
   }
 \end{table}
 
-\section*{データおよびコードの公開}
+\section*{データ・コードおよび Agent-Native 研究成果物の公開}
 
-本研究で用いた自己完結型の構造カタログ（FK 75 相・準結晶 7 相）、全モデルベンチマーク、非 FK パッカリング・多サイト欠陥解析、および図表生成の全スクリプトとデータは、リポジトリ \texttt{M2026F}（\url{https://github.com/vitroid/M2026F}）にて \texttt{Makefile} から一貫して再現できる形で公開される予定である。
+本研究で用いた自己完結型の構造カタログ（FK 75 相・準結晶 7 相）、全モデルベンチマーク、非 FK パッカリング・多サイト欠陥解析、および図表生成の全スクリプトとデータは、Agent-Native 研究成果物（AI エージェント向け入口 \texttt{AGENTS.md}、機械可読な主張・仮定・非主張仕様 \texttt{claims.yaml}、自動検証テスト \texttt{tests/test\_claims.py}、探索・査読履歴 \texttt{EXPLORATION.md}、書誌メタデータ \texttt{CITATION.cff}、およびオープン査読用 Issue テンプレート \path{.github/ISSUE_TEMPLATE/peer-review.yml} を含む）としてリポジトリ \texttt{M2026F}（\url{https://github.com/vitroid/M2026F}）にて \texttt{Makefile} から一貫して再現できる形で公開されている。タグ付きリリース \texttt{v1.0} は Software Heritage に恒久アーカイブされており、検証済みの ISO/IEC~18670 識別子（SWHID）は以下の通りである。
+\begin{itemize}
+  \item リリース（\texttt{v1.0}）：\href{https://archive.softwareheritage.org/swh:1:rel:2159c4f4ad8c895d075e160499e010546800db25;origin=https://github.com/vitroid/M2026F;visit=swh:1:snp:a5acbd1b897d2781a8debe350e5cd4cabca8e50c}{\nolinkurl{swh:1:rel:2159c4f4ad8c895d075e160499e010546800db25}}
+  \item コミット（\texttt{acb3290}）：\href{https://archive.softwareheritage.org/swh:1:rev:acb329091809906107463e5e525a2f5c4cd4b10b;origin=https://github.com/vitroid/M2026F;visit=swh:1:snp:a5acbd1b897d2781a8debe350e5cd4cabca8e50c}{\nolinkurl{swh:1:rev:acb329091809906107463e5e525a2f5c4cd4b10b}}
+\end{itemize}
 
 \section*{謝辞および生成 AI 利用の宣言}
 

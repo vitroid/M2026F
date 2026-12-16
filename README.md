@@ -1,5 +1,7 @@
 # M2026F — Topological Origin of Framework Strain in Empty Clathrate Hydrates
 
+[![SWH](https://archive.softwareheritage.org/badge/swh:1:rel:2159c4f4ad8c895d075e160499e010546800db25/)](https://archive.softwareheritage.org/swh:1:rel:2159c4f4ad8c895d075e160499e010546800db25;origin=https://github.com/vitroid/M2026F;visit=swh:1:snp:a5acbd1b897d2781a8debe350e5cd4cabca8e50c)
+
 **Masakazu Matsumoto** (Research Institute for Interdisciplinary Science, Okayama University)
 
 > **Title (EN):** *Topological Origin of Framework Strain in Empty Clathrate Hydrates: Biharmonic Graph Elasticity of Six-Ring Disclinations*  
@@ -45,6 +47,14 @@ make benchmarks figs
 # 3. Compile both manuscripts (requires TeX Live: lualatex, pdflatex, bibtex)
 make paper-ja paper-en
 ```
+
+## Permanent Archive (Software Heritage)
+
+Release **`v1.0`** of this Agent-Native Research Artifact is permanently archived on [Software Heritage](https://www.softwareheritage.org/) with verified ISO/IEC 18670 SWHIDs:
+
+- **Release (`refs/tags/v1.0`)**: [`swh:1:rel:2159c4f4ad8c895d075e160499e010546800db25`](https://archive.softwareheritage.org/swh:1:rel:2159c4f4ad8c895d075e160499e010546800db25;origin=https://github.com/vitroid/M2026F;visit=swh:1:snp:a5acbd1b897d2781a8debe350e5cd4cabca8e50c)
+- **Commit (`acb3290`)**: [`swh:1:rev:acb329091809906107463e5e525a2f5c4cd4b10b`](https://archive.softwareheritage.org/swh:1:rev:acb329091809906107463e5e525a2f5c4cd4b10b;origin=https://github.com/vitroid/M2026F;visit=swh:1:snp:a5acbd1b897d2781a8debe350e5cd4cabca8e50c)
+- **Snapshot**: [`swh:1:snp:a5acbd1b897d2781a8debe350e5cd4cabca8e50c`](https://archive.softwareheritage.org/swh:1:snp:a5acbd1b897d2781a8debe350e5cd4cabca8e50c)
 
 ## Open Peer Review
 

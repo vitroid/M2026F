@@ -125,6 +125,7 @@ class TestM2026FClaims(unittest.TestCase):
             r"0\.38",
             r"0\.66",
             r"https://github\.com/vitroid/M2026F",
+            r"swh:1:rel:2159c4f4ad8c895d075e160499e010546800db25",
         ]
         for tex_path in MANUSCRIPT_FILES:
             tex = tex_path.read_text(encoding="utf-8")
@@ -134,6 +135,11 @@ class TestM2026FClaims(unittest.TestCase):
                     pattern,
                     f"Code-vs-LaTeX drift: pattern {pattern!r} missing from {tex_path.name}",
                 )
+
+        # Verify SWHID consistency in CITATION.cff and README.md
+        rel_swhid = "swh:1:rel:2159c4f4ad8c895d075e160499e010546800db25"
+        for meta_name in ("CITATION.cff", "README.md"):
+            self.assertIn(rel_swhid, (REPO_ROOT / meta_name).read_text(encoding="utf-8"))
 
     def test_C1_yk_constraint_and_flatness(self) -> None:
         """C1: Verify exact YK constraint, water conservation, and Coxeter flatness geometry."""
