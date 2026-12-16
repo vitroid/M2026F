@@ -1,0 +1,43 @@
+cff-version: 1.2.0
+title: "M2026F: Topological Origin of Framework Strain in Empty Clathrate Hydrates"
+message: "If you use this code, data, or theoretical analysis, please cite the manuscript and this repository."
+type: software
+version: "1.0.0"
+date-released: "2026-12-16"
+license:
+  - MIT
+  - CC-BY-4.0
+authors:
+  - family-names: "Matsumoto"
+    given-names: "Masakazu"
+    email: "vitroid@gmail.com"
+    affiliation: "Research Institute for Interdisciplinary Science, Okayama University, 3-1-1 Tsushima-naka, Kita-ku, Okayama 700-8530, Japan"
+repository-code: "https://github.com/vitroid/M2026F"
+url: "https://github.com/vitroid/M2026F"
+abstract: >-
+  Agent-Native Research Artifact for "Topological Origin of Framework Strain in
+  Empty Clathrate Hydrates: Biharmonic Graph Elasticity of Six-Ring Disclinations".
+  Contains the self-contained 75 Frank-Kasper clathrate and 7 quasicrystal
+  approximant spectral catalog (mW and TIP4P/Ice), full model benchmark suite
+  (spectral order sweep, 14-group LOGO-CV, nested LOO-CV, and complete 10-model
+  exploratory disclosure), non-FK ring-puckering and 16-site matched-supercell
+  WWW defect diagnostics, figure generation scripts, automated verification
+  tests, and synchronized English and Japanese LaTeX manuscripts.
+keywords:
+  - clathrate hydrates
+  - Frank-Kasper phases
+  - disclination elasticity
+  - biharmonic graph Laplacian
+  - discrete Regge curvature
+  - geometrical frustration
+  - agent-native research artifact
+preferred-citation:
+  type: article
+  authors:
+    - family-names: "Matsumoto"
+      given-names: "Masakazu"
+      affiliation: "Research Institute for Interdisciplinary Science, Okayama University"
+  title: "Topological Origin of Framework Strain in Empty Clathrate Hydrates: Biharmonic Graph Elasticity of Six-Ring Disclinations"
+  year: 2026
+  journal: "Manuscript (preprint in preparation)"
+  url: "https://github.com/vitroid/M2026F"

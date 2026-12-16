@@ -1,0 +1,379 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[margin=2.4cm]{geometry}
+\usepackage{amsmath,amssymb,amsfonts,amsthm}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{hyperref}
+\usepackage[numbers,sort&compress]{natbib}
+\usepackage{xcolor}
+\usepackage{microtype}
+
+\renewcommand{\topfraction}{0.92}
+\renewcommand{\bottomfraction}{0.85}
+\renewcommand{\textfraction}{0.07}
+\renewcommand{\floatpagefraction}{0.75}
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=blue!60!black,
+  citecolor=blue!60!black,
+  urlcolor=blue!60!black
+}
+
+\newcommand{\kB}{k_{\mathrm{B}}}
+\newcommand{\Sel}{S_{\mathrm{el}}}
+\newcommand{\Sbih}{S_{\mathrm{bih}}}
+\newcommand{\Sloc}{S_{\mathrm{loc}}}
+\newcommand{\Sgrad}{S_{\mathrm{grad}}}
+\newcommand{\Sglob}{S_{\mathrm{glob}}}
+\newcommand{\qzero}{q_0}
+\newcommand{\thetaT}{\theta_{\mathrm{T}}}
+\newcommand{\kappac}{\boldsymbol{\kappa}_c}
+\newcommand{\dqang}{\langle \delta_q^2 \rangle_{\mathrm{ang}}}
+\newcommand{\zrms}{z_{\mathrm{rms}}}
+
+\title{\textbf{Topological Origin of Framework Strain in\\Empty Clathrate Hydrates:\\Biharmonic Graph Elasticity of Six-Ring Disclinations}}
+
+\author{Masakazu Matsumoto\thanks{Email: \texttt{vitroid@gmail.com}}\\
+\small Research Institute for Interdisciplinary Science, Okayama University,\\
+\small 3-1-1 Tsushima-naka, Kita-ku, Okayama 700-8530, Japan}
+
+\date{\today}
+
+\begin{document}
+
+\maketitle
+
+\begin{abstract}
+The potential energy of the guest-free (empty) water framework governs polymorph competition among Frank--Kasper (FK) clathrate hydrates, where guest stabilization terms are strictly coplanar in cage-composition space; yet the physical origin linking hydrogen-bond network topology to empty-framework strain energy has remained elusive. Here, we assign a local scalar curvature to each water molecule from discrete Regge deficit angles of dual tetrahedral packings and probe the elastic mechanism using a family of hydrogen-bond graph-Laplacian metrics inspired by continuum disclination elasticity. Sweeping the spectral order across 75 distinct FK clathrate topologies (in both the monatomic mW and atomistic TIP4P/Ice water models) reveals a sharp correlation peak at the biharmonic order (squared inverse graph Laplacian), reaching Pearson correlations of $0.92$--$0.95$ for empty framework energies and $0.86$--$0.92$ for excess energies off the Yarmolyuk--Kripyakevich plane. This demonstrates that FK framework strain is governed not by global ring ratios or first-shell local environments, but by the spatial inhomogeneity of six-membered-ring disclinations relieving geometrical frustration and their long-range biharmonic elastic field. Consistently, under 14-group leave-one-group-out cross-validation, a zero-hyperparameter single-variable biharmonic model maintains a stable RMSE of $136$--$138\,\mathrm{J\,mol^{-1}}$---whereas a 30-variable local vertex order parameter (VOP) model collapses to $349$--$400\,\mathrm{J\,mol^{-1}}$---and accurately reproduces 7 held-out large-unit-cell quasicrystal approximants (up to 9584 water molecules). Diagnostic tests across 12 non-FK frameworks and 16 multi-site 4/7-ring defects, combined with direct ring-puckering measurements, establish that this biharmonic regime is bounded by intra-vertex 4/6-ring sign cancellation (underestimation) and breakdown of the planar-ring approximation through three-dimensional puckering of 6- and 7-membered rings (overestimation).
+\end{abstract}
+
+\section{Introduction}
+\label{sec:intro}
+
+Clathrate hydrates are inclusion crystals in which four-coordinated hydrogen-bonded water molecules assemble into polyhedral cages that enclathrate guest molecules~\cite{sloan2008}. In the standard van der Waals--Platteeuw (vdWP) theory of clathrate thermodynamics, the chemical potential $\mu_c^{(A)}$ of water in crystal structure $A$ is expressed as the sum of the chemical potential of the guest-free (empty) host lattice, $\mu_c^{0,(A)}$, and a guest-occupancy stabilization term, $\Delta\mu_c^{(A)}$~\cite{vdwp1959}. The reference empty framework (guest-free clathrate) is not merely a formal construct: molecular simulations using the monatomic water model mW~\cite{molinero2009} and TIP4P-family water models have demonstrated that empty clathrate lattices can exist as thermodynamically stable low-density ice polymorphs at negative pressures~\cite{jacobson2009,conde2009}. Establishing a general law that links the strain energy $E^{0,(A)}$ of the empty framework directly to the topology of the hydrogen-bond network is therefore essential not only for predicting clathrate structure selectivity, but also for understanding the energy landscape of four-coordinated water networks in general, including ice polymorphs and amorphous networks.
+
+The clearest starting point for exploring such a law is the Frank--Kasper (FK) clathrate family~\cite{frank1958}, built exclusively from five- and six-membered rings. The two most abundant natural clathrate structures, $\mathrm{CS\text{-}I}$ (structure~I) and $\mathrm{CS\text{-}II}$ (structure~II), both belong to the FK family, and a foundational theory of crystal structure selectivity based on the three basis structures ($\mathrm{CS\text{-}I}$, $\mathrm{CS\text{-}II}$, and $\mathrm{HS\text{-}I}$) is already well established~\cite{matsumoto2011}. Several previous studies have attempted to estimate empty FK framework energies solely from network topology. Nguyen and Molinero~\cite{nguyen2013} showed that in both atomistic and coarse-grained water models there is no correlation between the stability of empty clathrate crystals and the ratio of five- to six-membered rings; instead, they found that local cage-sharing descriptors—such as the fraction of water vertices shared between small and large cages—correlate much more strongly with the lattice energy. Extending the vertex classification by the four cages sharing each water molecule, $(c_{12}, c_{14}, c_{15}, c_{16})$—the vertex order parameter (VOP), originally introduced to monitor multistep clathrate crystallization~\cite{jacobson2011}—Kawahara et al.~\cite{kawahara2026en} (reported in a Japanese review) proposed a local linear regression model over the frequency vector of all 30 active vertex types to predict empty framework energies.
+
+However, these local topological models face three fundamental limitations. First, in the 30-variable local VOP linear model, 8--9 linear dependencies arise among vertex frequencies due to cage-composition and vertex-conservation constraints, rendering fitted coefficients physically ambiguous and extrapolation to unseen structural families unstable. Second, local VOP cannot in principle distinguish polymorphs with identical first-shell cage-sharing environments, such as the Laves polytype series ($\mathrm{CS\text{-}II}$, $\mathrm{C36}$, $\mathrm{C14}$, etc.). Third, VOP is undefined for non-FK frameworks containing four- or seven-membered rings or topological defects.
+
+Why does the simple ratio of five- to six-membered rings fail to predict empty lattice stability, and why do local vertex descriptors struggle with polymorph separation and generalization? The physical key lies in the geometry of dual tetrahedral packing and long-range elastic interactions. In three-dimensional Euclidean space $\mathbb{E}^3$, the ideal Coxeter mean ring size for unstrained tetrahedral packing is $\qzero = 2\pi/\arccos(1/3) \approx 5.10430$~\cite{coxeter1958}. Measured by the discrete Regge deficit angle~\cite{regge1961}, planar five-membered rings are nearly unstrained ($+7.36^\circ$), whereas planar six-membered rings carry a large negative deficit ($-63.17^\circ$) and act as negative disclination lines~\cite{nelson1983,sadoc1999}. As shown in Section~\ref{sec:methods}, the global mean ring size $\bar{q}$ of FK crystals is tightly constrained near $\qzero$, explaining why global five-/six-ring ratios fail to separate polymorph energies. Rather, the empty framework strain energy is governed by the spatial inhomogeneity of the six-membered-ring disclination network (the major skeleton~\cite{frank1958}) and the long-range elastic field it generates in the surrounding network.
+
+In continuum linear elasticity, the long-range strain energy produced by disclination lines couples through the biharmonic kernel $\nabla^{-4}$, which is longer-ranged than the harmonic $\nabla^{-2}$ kernel of electrostatics~\cite{nelson1983,sadoc1999,kleman2008}. Inspired by this physical picture, we construct a family of scalar graph-curvature elasticity metrics $S^{(m)}$ using powers $(L^+)^m$ of the pseudoinverse of the hydrogen-bond graph Laplacian $L$. We first systematically test the spectral order $m$ and generalization accuracy across 75 FK clathrate frameworks and 7 held-out large-unit-cell quasicrystal approximants (up to $N_w = 9584$), and then extend the diagnostic framework beyond the FK family to non-FK clathrates, clathrasils, zeolitic ice, ice polymorphs, continuous random networks (CRNs), and 4/7-ring topological defects to establish quantitatively the reach and physical limits of the law linking topology to framework strain energy.
+
+\section{Theory and Computational Methods}
+\label{sec:methods}
+
+\subsection{The YK Constraint, Flatness Hyperplane, and Six-Ring Disclination Network}
+
+FK clathrate frameworks are composed of four polyhedral cage types—$5^{12}$, $5^{12}6^2$, $5^{12}6^3$, and $5^{12}6^4$—with counts $N_{12}, N_{14}, N_{15}, N_{16}$ and total cage count $N_{\mathrm{cage}} = \sum_k N_k$. Yarmolyuk and Kripyakevich~\cite{yarmolyuk1974} found that the mean coordination number $\bar{Z}$ of the dual vertices (cages) obeys a linear relation with the fraction of 12-coordinated cages $N_{12}/N_{\mathrm{cage}}$:
+\begin{equation}
+  \bar{Z} = \frac{12 N_{12} + 14 N_{14} + 15 N_{15} + 16 N_{16}}{N_{\mathrm{cage}}}
+          = 13.6 - 0.4\,\frac{N_{12}}{N_{\mathrm{cage}}}.
+  \label{eq:yk_orig}
+\end{equation}
+Multiplying both sides by $5 N_{\mathrm{cage}}$ and collecting terms yields the integer-coefficient linear constraint (the YK rule):
+\begin{align}
+  5(12N_{12}+14N_{14}+15N_{15}+16N_{16}) + 2N_{12} &= 68(N_{12}+N_{14}+N_{15}+N_{16}) \nonumber \\
+  \Longleftrightarrow\quad -6N_{12} + 2N_{14} + 7N_{15} + 12N_{16} &= 0.
+  \label{eq:yk_linear}
+\end{align}
+Meanwhile, each $F$-faced simple cage has $2F - 4$ vertices and each water molecule is shared by four cages, imposing water-number conservation $20N_{12}+24N_{14}+26N_{15}+28N_{16}=4N_w$. Thus, the cage-density vector per water molecule, $\boldsymbol{\alpha} = (\alpha_{12}, \alpha_{14}, \alpha_{15}, \alpha_{16})$ ($\alpha_k = N_k / N_w$), satisfies two linear constraints and has $4 - 2 = 2$ independent degrees of freedom. Consequently, the cage density of any FK structure can be expressed as a linear combination of the three basis structures ($\mathrm{CS\text{-}I}$, $\mathrm{CS\text{-}II}$, and $\mathrm{HS\text{-}I}$), $\boldsymbol{\alpha} = x\boldsymbol{\alpha}^{(\mathrm{CS\text{-}I})} + y\boldsymbol{\alpha}^{(\mathrm{CS\text{-}II})} + z\boldsymbol{\alpha}^{(\mathrm{HS\text{-}I})}$ ($x+y+z=1$), spanning a two-dimensional plane (the YK plane), with the vast majority of known FK crystals lying inside or on the boundary of the triangle with vertices at the three basis phases ($x, y, z \ge 0$; hereafter the YK triangle; 73 of our 75 FK phases and all 7 quasicrystals lie within this triangle, while the remaining two, $\mathrm{Struct64}$ and $\mathrm{Struct76}$, also lie strictly on the same YK plane). Under any guest thermodynamic condition, the vdWP guest stabilization term $\Delta\mu_c^{(A)}$ is therefore strictly coplanar on the same YK plane~\cite{matsumoto2011}. Although guest stabilization itself is on the order of $\mathrm{kJ\,mol^{-1}}$, this exact coplanarity cancels the linear interpolation of the basis phases; hence, polymorph competition at fixed composition or inside the YK triangle (such as the relative stability of $\mathrm{TS\text{-}I}$ or quasicrystal approximants) is decisively governed by differences in the empty framework energy $E^{0,(A)}$ of tens to a hundred $\mathrm{J\,mol^{-1}}$.
+
+We next examine ring composition and curvature from the dual tetrahedral-packing perspective. The topological dual of a clathrate hydrogen-bond network is a three-dimensional tetrahedral packing whose vertices are cage centers, edges are polygonal faces, and tetrahedra are water molecules; a $q$-membered water ring corresponds to $q$ tetrahedra meeting around a single dual edge. Because the dihedral angle of a regular tetrahedron is $\thetaT = \arccos(1/3) \approx 70.53^\circ$, the Coxeter ideal mean ring size that fills flat Euclidean space $\mathbb{E}^3$ without strain is $\qzero = 2\pi/\thetaT \approx 5.10430$~\cite{coxeter1958}. Around a planar ring, the dihedral sum deviates from $360^\circ$: five-membered rings exhibit a slight angular deficit ($5\thetaT = 352.64^\circ$, deficit $+7.36^\circ$), whereas six-membered rings suffer a large angular excess ($6\thetaT = 423.17^\circ$, deficit $-63.17^\circ$). Consequently, locally optimal five-membered rings (dodecahedral $5^{12}$ cages) cannot tile flat $\mathbb{E}^3$ without strain—closing strain-free only as the regular 120-cell on the curved three-sphere $S^3$—which is the essence of geometrical frustration in tetrahedral packings~\cite{nelson1983,sadoc1999}. Measuring discrete curvature by the angular deficit $\delta_q = 2\pi - q\thetaT$ around each dual edge is known as the discrete Regge deficit angle~\cite{regge1961}, and the negatively curved six-membered rings injected to cancel the positive curvature of five-membered rings and flatten space act as negative disclination lines~\cite{nelson1983,sadoc1999}.
+
+Because each face in an FK framework is shared by two cages, the numbers of five- and six-membered rings are $N_5 = 6(N_{12}+N_{14}+N_{15}+N_{16})$ and $N_6 = N_{14} + \frac{3}{2}N_{15} + 2N_{16}$. The zero-curvature hyperplane on which the global mean ring size $\bar{q} = (5N_5 + 6N_6)/(N_5 + N_6)$ equals $\qzero$ is $(5-\qzero)N_5 + (6-\qzero)N_6 = 0$. Dividing by $(\qzero - 5)$ and normalizing the coefficient of $N_{12}$ to $-6$ yields
+\begin{equation}
+  -6 N_{12} + 2.588 N_{14} + 6.882 N_{15} + 11.176 N_{16} = 0.
+  \label{eq:coxeter_flat}
+\end{equation}
+This metric flatness hyperplane lies remarkably close to the integer YK constraint~\eqref{eq:yk_linear}: the left-hand side of Eq.~\eqref{eq:coxeter_flat} is positive for $\mathrm{CS\text{-}I}$ ($+3.53$, $\bar{q}-\qzero = +0.0068$) and $\mathrm{HS\text{-}I}$ ($+1.88$, $+0.0021$), but negative for $\mathrm{CS\text{-}II}$ ($-6.60$, $-0.0043$). That is, the intersection of the flatness hyperplane~\eqref{eq:coxeter_flat} with the YK plane ($\bar{q} = \qzero$) forms a straight line cutting across the interior of the YK triangle, separating $\mathrm{CS\text{-}II}$ from the $\mathrm{CS\text{-}I}$--$\mathrm{HS\text{-}I}$ edge. Global deviations from ideal mean curvature (and thus variations in the five-to-six ring ratio) are therefore always tiny across FK crystals, providing a direct geometric explanation for the absence of correlation between ring ratios and empty-clathrate stability reported by Nguyen and Molinero~\cite{nguyen2013}.
+
+In contrast, the spatial arrangement of the network formed by connecting neighboring large-cage centers through shared six-membered rings—the disclination network termed the \emph{major skeleton} by Frank and Kasper~\cite{frank1958}—varies drastically among polymorphs (Figure~\ref{fig:major_skeleton}). Specifically, the 4-coordinated $5^{12}6^4$ cages of $\mathrm{CS\text{-}II}$ form a uniform three-dimensional diamond network; the 2-coordinated $5^{12}6^2$ cages of $\mathrm{CS\text{-}I}$ form three mutually orthogonal sets of non-intersecting one-dimensional straight lines; and in $\mathrm{HS\text{-}I}$, 3-coordinated $5^{12}6^3$ cages form dense two-dimensional planar hexagonal sheets bridged by vertical one-dimensional chains of 2-coordinated $5^{12}6^2$ cages. Strain energy differences among FK polymorphs are therefore expected to be governed not by the global mean curvature, but by the spatial inhomogeneity of the six-ring disclination network and the long-range residual strain field generated by locally uncompensated geometrical frustration.
+
+\begin{figure}[tb]
+  \centering
+  \includegraphics[width=0.99\linewidth]{../figures/major_skeleton_disclinations.png}
+  \caption{Six-membered-ring disclination networks (major skeletons) in the three basis FK structures: (a) $\mathrm{CS\text{-}II}$, (b) $\mathrm{CS\text{-}I}$, and (c) $\mathrm{HS\text{-}I}$. Extracted from relaxed mW crystals ($20.5\,\text{\AA}$ cubic slabs), showing the hydrogen-bond network (thin pale blue-gray lines), six-membered ring faces (translucent shaded hexagons), and the major skeleton threading six-membered rings between adjacent large-cage centers (thick lines). As disclination localization intensifies from the uniform 3D network of $\mathrm{CS\text{-}II}$ to 1D lines in $\mathrm{CS\text{-}I}$ and dense 2D sheets in $\mathrm{HS\text{-}I}$, both the biharmonic strain metric $\Sbih(\infty)$ and the empty framework energy $E^0$ increase systematically.}
+  \label{fig:major_skeleton}
+\end{figure}
+
+\subsection{Discrete Regge Curvature Field from Shortest Angle Rings and Out-of-Plane Puckering}
+
+Consider a connected, periodic four-coordinated hydrogen-bond graph $G = (V, E)$ with $|V| = N_w$ water vertices and $|E| = 2N_w$ edges. Each water molecule $i \in V$ has four neighbors $\{n_1, n_2, n_3, n_4\}$ forming $\binom{4}{2} = 6$ $\mathrm{O\text{--}O\text{--}O}$ bond angles $\alpha \in \{1,\dots,6\}$. For the neighbor pair $(n_a, n_b)$ defining bond angle $\alpha$, let $L_{ab}$ be the shortest path length between $n_a$ and $n_b$ in the vertex-deleted subgraph $G \setminus \{i\}$. Following King's ring criterion~\cite{king1967}, the minimum ring size associated with bond angle $\alpha$ is
+\begin{equation}
+  q_{i,\alpha} = L_{ab} + 2,
+  \label{eq:angle_ring}
+\end{equation}
+which is uniquely defined even when multiple shortest paths of equal length exist. In FK clathrates, every bond angle belongs to a unique pentagonal or hexagonal cage face, so Eq.~\eqref{eq:angle_ring} recovers the polyhedral faces exactly while generalizing directly to arbitrary four-coordinated networks containing 4-membered or $\ge 7$-membered rings.
+
+The discrete Regge deficit angle (in radians) of a planar $q$-membered ring is
+\begin{equation}
+  \delta_q = 2\pi - q\,\thetaT = (\qzero - q)\,\thetaT, \qquad
+  \thetaT = \arccos\!\left(\frac{1}{3}\right), \quad \qzero = \frac{2\pi}{\thetaT} \approx 5.10430,
+  \label{eq:regge_deficit}
+\end{equation}
+giving $+77.88^\circ$ for $q=4$, $+7.36^\circ$ for $q=5$, $-63.17^\circ$ for $q=6$, and $-133.70^\circ$ for $q=7$. We define the local scalar curvature $\kappa_i$ and centered curvature $\kappa_{c,i}$ on each water molecule $i$, and collect the latter into the $N_w$-dimensional column vector $\kappac = (\kappa_{c,1}, \dots, \kappa_{c,N_w})^\top \in \mathbb{R}^{N_w}$:
+\begin{equation}
+  \kappa_i = \frac{1}{6}\sum_{\alpha=1}^{6} \delta_{q_{i,\alpha}}, \qquad
+  \kappa_{c,i} = \kappa_i - \bar{\kappa}, \qquad
+  \bar{\kappa} = \frac{1}{N_w}\sum_{i=1}^{N_w} \kappa_i.
+  \label{eq:kappa_field}
+\end{equation}
+Because Eq.~\eqref{eq:regge_deficit} is linear in $q$, the reference value $\qzero$ cancels identically upon centering: letting $\bar{q}_i = \frac{1}{6}\sum_{\alpha=1}^6 q_{i,\alpha}$ and $\bar{q}_{\mathrm{ang}} = \frac{1}{N_w}\sum_i \bar{q}_i$, we have $\kappa_{c,i} = -\thetaT(\bar{q}_i - \bar{q}_{\mathrm{ang}})$. To detect sign cancellation between opposite-sign deficit angles sharing a single vertex, we also define the angle-averaged intra-vertex ring strain without cancellation:
+\begin{equation}
+  \dqang = \frac{1}{6N_w}\sum_{i=1}^{N_w}\sum_{\alpha=1}^{6} \delta_{q_{i,\alpha}}^2.
+  \label{eq:dq2_ang}
+\end{equation}
+Furthermore, to quantify out-of-plane ring puckering (non-planarity, in $\text{\AA}$) directly from relaxed three-dimensional atomic coordinates, we unwrap the vertices $\mathbf{r}_1, \dots, \mathbf{r}_q \in \mathbb{R}^3$ of each shortest $q$-membered ring sequentially under the minimum image convention, center them about the ring centroid $\bar{\mathbf{r}} = \frac{1}{q}\sum_{k=1}^q \mathbf{r}_k$ as $\tilde{\mathbf{r}}_k = \mathbf{r}_k - \bar{\mathbf{r}}$, and compute the root-mean-square perpendicular distance to the best-fit plane (unit normal $\mathbf{n}$):
+\begin{equation}
+  \zrms = \min_{\|\mathbf{n}\|=1}\sqrt{\frac{1}{q}\sum_{k=1}^{q}\left(\tilde{\mathbf{r}}_k \cdot \mathbf{n}\right)^2}
+        = \frac{\sigma_{\min}(R)}{\sqrt{q}},
+  \label{eq:zrms}
+\end{equation}
+where $R = [\tilde{\mathbf{r}}_1, \dots, \tilde{\mathbf{r}}_q]^\top \in \mathbb{R}^{q\times 3}$ and $\sigma_{\min}(R)$ is its smallest singular value.
+
+\subsection{Biharmonic and Generalized Graph-Laplacian Elasticity Metrics}
+
+The functional form of the disclination strain energy is readily understood by analogy with electrostatics. In electrostatics, a charge density $\rho$ generates a potential $\varphi$ via Poisson's equation $-\nabla^2\varphi = \rho$, and the electrostatic energy is the squared-field integral $\int |\nabla\varphi|^2\,dV = \int \rho(-\nabla^2)^{-1}\rho\,dV$, governed by the second-order inverse operator (harmonic kernel $\nabla^{-2}$). In continuum linear elasticity of disclinations, by contrast, the angular mismatch (disclination density $\eta$) acts as the source of a Poisson-like equation for the elastic \emph{strain field} $\varepsilon$ itself, $-\nabla^2\varepsilon \propto \eta$ (formally formulated via the biharmonic equation $\nabla^4\chi \propto \eta$ for the stress function $\chi$ and the incompatibility tensor $\eta_{ij}$~\cite{nelson1983,sadoc1999,kleman2008}). Because linear elastic energy is proportional to the squared strain integral $E_{\mathrm{el}} \propto \int \varepsilon^2\,dV$, substituting $\varepsilon \propto (-\nabla^2)^{-1}\eta$ yields $E_{\mathrm{el}} \propto \int \eta\,\nabla^{-4}\eta\,dV$, naturally producing the fourth-order biharmonic kernel $\nabla^{-4}$. Consequently, spatially clustered disclinations accumulate a much larger extended strain field $\varepsilon$, imposing a strong elastic penalty on long-wavelength curvature inhomogeneity.
+
+Rather than discretizing the full tensor incompatibility directly, we use the scalar curvature vector $\kappac = (\kappa_{c,1}, \dots, \kappa_{c,N_w})^\top \in \mathbb{R}^{N_w}$ defined in Eq.~\eqref{eq:kappa_field} together with the hydrogen-bond graph Laplacian $L = 4I - A \in \mathbb{R}^{N_w \times N_w}$ (where $A$ is the adjacency matrix and $L$ serves as the discrete analog of $-\nabla^2$). For any connected graph, $L$ is symmetric positive semidefinite with a single zero eigenvalue $\lambda_1 = 0$ ($\mathbf{u}_1 = \mathbf{1}/\sqrt{N_w}$) and positive eigenvalues $0 < \lambda_2 \le \dots \le \lambda_{N_w}$ with orthonormal eigenvectors $\{\mathbf{u}_k\}$. Using the Moore--Penrose pseudoinverse $L^+ = \sum_{k=2}^{N_w}\lambda_k^{-1}\mathbf{u}_k\mathbf{u}_k^\top$, we define a family of phenomenological scalar graph-elasticity metrics (with the conventions $(L^+)^{-1} \equiv L$ for $m=-1$ and $(L^+)^0 \equiv I$ for $m=0$):
+\begin{equation}
+  S^{(m)} = \frac{1}{N_w}\,\kappac^\top (L^+)^m \kappac
+          = \frac{1}{N_w}\sum_{k=2}^{N_w} \frac{(\mathbf{u}_k^\top \kappac)^2}{\lambda_k^m}
+          \qquad (m \in \{-1, 0, 1, 2, 3, 4\}).
+  \label{eq:spectral_family}
+\end{equation}
+As the eigenmode representation in Eq.~\eqref{eq:spectral_family} makes explicit, the spectral order $m$ sets the long-wavelength weighting $\lambda_k^{-m}$: $m = -1$ is the gradient energy $\Sgrad = \frac{1}{N_w}\kappac^\top L \kappac$ emphasizing nearest-neighbor curvature contrasts, $m = 0$ is the local variance $\Sloc = \frac{1}{N_w}\|\kappac\|_2^2$, $m = 1$ is the electrostatic-type harmonic ($\nabla^{-2}$) metric $\Sel(\infty) = \frac{1}{N_w}\kappac^\top L^+ \kappac$, and $m = 2$ is the biharmonic ($\nabla^{-4}$) elasticity metric
+\begin{equation}
+  \Sbih(\infty) \equiv S^{(2)} = \frac{1}{N_w}\,\kappac^\top (L^+)^2 \kappac = \frac{1}{N_w}\,\|\boldsymbol{\phi}\|_2^2, \qquad L\boldsymbol{\phi} = \kappac,\quad \mathbf{1}^\top\boldsymbol{\phi} = 0.
+  \label{eq:sbih_inf}
+\end{equation}
+Here, $\boldsymbol{\phi} = L^+\kappac$ represents the effective elastic strain field spreading across the hydrogen-bond graph from the curvature source $\kappac$ (the discrete counterpart of $\varepsilon \propto (-\nabla^2)^{-1}\eta$), and $\Sbih(\infty)$ is its mean square. Numerically, the dense matrix $L^+$ never needs to be formed: exploiting $\kappac \perp \mathbf{1}$, we fix one vertex ($\tilde{\phi}_0 = 0$), solve the $(N_w - 1)$-dimensional sparse positive-definite linear system $L_{\mathrm{red}}\tilde{\boldsymbol{\phi}}_{\mathrm{red}} = \boldsymbol{\kappa}_{c,\mathrm{red}}$ via a sparse direct solver, and subtract the mean to obtain $\boldsymbol{\phi} = \tilde{\boldsymbol{\phi}} - \bar{\tilde{\phi}}\mathbf{1}$ to machine precision (relative residual $<10^{-10}$, with zero regularization parameters). This single sparse solve immediately yields $S^{(1)} = \frac{1}{N_w}\kappac^\top\boldsymbol{\phi}$ and $S^{(2)} = \frac{1}{N_w}\|\boldsymbol{\phi}\|_2^2$; applying the same solver once more to obtain $\boldsymbol{\psi} = L^+\boldsymbol{\phi}$ gives $S^{(3)} = \frac{1}{N_w}\boldsymbol{\phi}^\top\boldsymbol{\psi}$ and $S^{(4)} = \frac{1}{N_w}\|\boldsymbol{\psi}\|_2^2$. Because the periodic solution $\boldsymbol{\phi}$ is invariant under arbitrary supercell replications of a crystal, every $S^{(m)}$ is strictly supercell-invariant. We also evaluate screened versions with a finite screening length $\xi$ (in graph-bond units):
+\begin{equation}
+  \Sel(\xi) = \frac{1}{N_w}\,\kappac^\top (L + \xi^{-2} I)^{-1} \kappac, \qquad
+  \Sbih(\xi) = \frac{1}{N_w}\,\kappac^\top (L + \xi^{-2} I)^{-2} \kappac.
+  \label{eq:screened}
+\end{equation}
+For comparison, we also compute the global ring-count-weighted mean ring-size deviation $q_{\mathrm{diff}} = \bar{q} - \qzero$ (distinguished from the angle-weighted $\bar{q}_{\mathrm{ang}}$ in Section~2.2, with $N_q = \mathrm{count}(q)/q$ for general frameworks), its square $\Sglob = q_{\mathrm{diff}}^2$, and the shell-by-shell curvature pair correlation $C_\kappa(d) = \frac{1}{|P_d|}\sum_{(i,j)\in P_d}\kappa_{c,i}\kappa_{c,j}$, where $P_d$ is the set of vertex pairs at shortest graph distance $d$.
+
+\subsection{Water Models, Datasets, and Validation Protocols}
+
+Lattice energy minimizations were performed with two distinct water models. For the monatomic Stillinger--Weber water model mW~\cite{molinero2009}, we used LAMMPS (29 Aug 2024)~\cite{thompson2022} to carry out multistage conjugate-gradient full triclinic 0~K relaxations (\texttt{box/relax tri 0.0}, energy and force tolerances $10^{-13}$). For the exact Abascal (2005) TIP4P/Ice model~\cite{abascal2005} ($d_{\mathrm{OM}} = 0.1577\,\text{\AA}$), we used GROMACS~\cite{abraham2015} on zero-dipole proton-disordered cells generated by GenIce2~\cite{matsumoto2018} ($N_w \ge 240$, minimum cell height $\ge 2.15\,\mathrm{nm}$), performing anisotropic NPT equilibration at 10~K (20~ps), anisotropic cooling to 0.5~K (10~ps), and steepest-descent energy minimization (maximum force tolerance $1.0\,\mathrm{kJ\,mol^{-1}\,nm^{-1}}$, Verlet cutoff scheme, PME electrostatics with $1.0\,\mathrm{nm}$ cutoff, 6th-order interpolation, $0.10\,\mathrm{nm}$ grid spacing, and $1.0\,\mathrm{nm}$ Lennard-Jones cutoff with long-range dispersion correction). Multi-seed proton-disorder checks across 13 FK structures (2--3 independent realizations each) yielded a median standard error of $2.31\,\mathrm{J\,mol^{-1}}$ (mean $2.49$, maximum $8.11\,\mathrm{J\,mol^{-1}}$), more than an order of magnitude smaller than the regression residuals ($\sim 100\,\mathrm{J\,mol^{-1}}$). Hydrogen-bond graphs were built with an $\mathrm{O\text{--}O}$ distance cutoff of $3.35\,\text{\AA}$ (all 75 FK structures and 7 quasicrystals are strictly 4-coordinated at $3.35\,\text{\AA}$; a fallback range of $3.15$--$3.65\,\text{\AA}$ was allowed for non-FK frameworks).
+
+Four suites of four-coordinated structures were evaluated:
+\begin{enumerate}
+  \item \textbf{75 FK clathrate frameworks (training and cross-validation):} 75 topologically distinct space fullerenes from GenIce2~\cite{matsumoto2018} ($N_w = 40$--$920$, encompassing $\mathrm{CS\text{-}I}$, $\mathrm{CS\text{-}II}$, $\mathrm{HS\text{-}I}$, $\mathrm{TS\text{-}I}$, $\mathrm{Hcomp}$, $\mathrm{C14}$, $\mathrm{C36}$, $\mathrm{FK6layers}$, $\mathrm{FK9layers}$, $\mu$, $Z$, $T$, $p\sigma$, and distinct phases from $\mathrm{Struct02}$--$\mathrm{Struct84}$). All 75 phases preserve strict 4-coordination in TIP4P/Ice, whereas in mW only $\mathrm{Struct52}$ collapses, leaving 74 intact phases.
+  \item \textbf{7 large-unit-cell quasicrystal approximants (independent held-out test set):} Large periodic FK frameworks never used during training, comprising 3 approximants of the 10-fold Cockayne tiling~\cite{cockayne1995} ($\mathrm{L3}$, $\mathrm{L3b}$: $N_w = 1272$; $\mathrm{L5}$: $N_w = 3328$) and 4 approximants of the 12-fold Stampfli tiling~\cite{stampfli1986,sadoc2017} ($\mathrm{sq1}$: $N_w = 1284$; $\mathrm{tr1\_0def}$: $N_w = 2224$; $\mathrm{S1\_0def}$, $\mathrm{S1\_alt}$: $N_w = 9584$).
+  \item \textbf{12 non-FK frameworks (diagnostic boundary tests):} Generated with \texttt{GenIce3} (v3.0a3)~\cite{matsumoto2026genice3} and relaxed in mW, comprising the space fullerene $\mathrm{zra\text{-}d}$, non-FK clathrate $\mathrm{HS3}$ (structure~H), clathrasils $\mathrm{NON}$, $\mathrm{SGT}$, and $\mathrm{DDR}$, zeolitic ice $\mathrm{SOD}$ ($4^6 6^8$), ice polymorphs $\mathrm{ice0}$, $\mathrm{ice17}$, $\mathrm{Ih}$, and $\mathrm{Ic}$, and two continuous random networks ($\mathrm{CRN1}$, $\mathrm{CRN2}$; $N_w = 1000$)—archetypal amorphous models of four-coordinated network formers generated via bond transposition under periodic boundary conditions so that every vertex remains strictly four-coordinated with bond angles close to the tetrahedral angle $\arccos(-1/3) \approx 109.47^\circ$ ($\pi - \thetaT$)~\cite{mousseau2001}.
+  \item \textbf{Multi-site 4/7-ring WWW defects in four FK hosts:} We constructed matched large supercells with all box heights $\ge 40\,\text{\AA}$ for the four FK hosts ($\mathrm{CS\text{-}I}$: $N_w = 2944$ [minimum box height $46.4\,\text{\AA}$]; $\mathrm{CS\text{-}II}$: $3672$ [$50.1\,\text{\AA}$]; $\mathrm{TS\text{-}I}$: $2752$ [$44.8\,\text{\AA}$]; $\mathrm{HS\text{-}I}$: $2560$ [$40.1\,\text{\AA}$]). Four-atom chains $a\text{--}b\text{--}c\text{--}d$ were grouped on the base cell into symmetry/topological classes by local distances and adjacent six-ring counts, mapped onto the matched supercell, and subjected to Wooten--Winer--Weaire (WWW) bond transpositions~\cite{wooten1985}. Verifying strict 4-coordination and 4/7-ring creation after mW relaxation and deduplicating topologies yielded 16 independent defects ($\mathrm{CS\text{-}I}$: $n=3$; $\mathrm{CS\text{-}II}$: $n=2$; $\mathrm{TS\text{-}I}$: $n=8$; $\mathrm{HS\text{-}I}$: $n=3$). Finite-size convergence with respect to periodic-image elastic interactions was verified across all four hosts ($\mathrm{CS\text{-}I}$: $N_w = 368 \to 2944$; $\mathrm{CS\text{-}II}$: $136 \to 1088 \to 3672$; $\mathrm{TS\text{-}I}$: $344 \to 688 \to 2752$; $\mathrm{HS\text{-}I}$: $320 \to 640 \to 2560$).
+\end{enumerate}
+
+Regression generalization was evaluated via exact analytical leave-one-out cross-validation (LOO-CV RMSE and predictive $Q^2 = 1 - \sum e_{\mathrm{LOO}}^2 / \sum(y-\bar{y})^2$), nested LOO-CV (re-selecting the regularization parameter $\alpha$ inside every fold), and 14-group leave-one-group-out cross-validation (LOGO-CV) to prevent information leakage across closely related structural families. The 14 groups were defined by average-linkage hierarchical clustering on Euclidean distances between 30-dimensional VOP vectors (distance threshold $0.25$, grouping all 5 Laves polytypes into one cluster and $\mathrm{TS\text{-}I}$ with $\mathrm{Hcomp}$ into another). For TIP4P/Ice, we report results both with all 75 phases (including the high-strain outlier $\mathrm{Struct52}$ at $-65.17\,\mathrm{kJ\,mol^{-1}}$) and with $\mathrm{Struct52}$ excluded (74 phases, matching mW). All exploratory models evaluated during model development (A1--A4, B1--B4, C1--C2) are disclosed in full in Appendix~\ref{sec:appendix}.
+
+\section{Results I: Biharmonic Elasticity across 75 FK Clathrates and 7 Quasicrystal Approximants}
+\label{sec:results_fk}
+
+\subsection{Sharp Correlation Maximum at Biharmonic Order $m = 2$ ($\nabla^{-4}$)}
+
+Figure~\ref{fig:fk_bench}(a) shows the Pearson correlation coefficient $r$ (with 95\% bootstrap confidence intervals from 5000 resamples) between the single metric $S^{(m)} = \frac{1}{N_w}\kappac^\top (L^+)^m \kappac$ and both the empty framework energy $E^0$ and the excess energy off the YK plane, $\Delta E_{\mathrm{excess}} = E^0 - (x E_{\mathrm{CS\text{-}I}}^0 + y E_{\mathrm{CS\text{-}II}}^0 + z E_{\mathrm{HS\text{-}I}}^0)$, across spectral orders $m \in \{-1, 0, 1, 2, 3, 4\}$.
+
+\begin{figure}[tb]
+  \centering
+  \includegraphics[width=0.98\linewidth]{../figures/regge_strain_benchmark.png}
+  \caption{Validation of the biharmonic Regge--Green metric across 75 FK clathrates and 7 held-out large-unit-cell quasicrystal approximants ($N_w \le 9584$). (a) Single-descriptor Pearson correlation $r$ (with 95\% bootstrap confidence intervals) versus spectral order $m$, revealing a sharp peak at the biharmonic order $m = 2$ ($\nabla^{-4}$). (b) Unscreened biharmonic metric $\Sbih(\infty)$ versus mW empty-framework energy $E^0$, highlighting the Laves polytype series, $\mathrm{TS\text{-}I}$ and $\mathrm{Hcomp}$ below the $\mathrm{CS\text{-}I}$--$\mathrm{HS\text{-}I}$ chord, and the 7 held-out quasicrystal approximants. (c) TIP4P/Ice parity plot of the zero-hyperparameter single-variable $\Sbih(\infty)$ model trained on all 75 FK phases including $\mathrm{Struct52}$ (whereas Table~\ref{tab:fk_bench} reports the 74-phase fit excluding $\mathrm{Struct52}$), overlaid with the 7 held-out quasicrystals. (d) Comparison of LOO-CV and 14-group LOGO-CV generalization RMSEs.}
+  \label{fig:fk_bench}
+\end{figure}
+
+The local variance $S^{(0)} = \Sloc$ correlates only weakly with $E^0$ ($r = +0.237$ for mW; $+0.230$ for TIP4P/Ice, all 75 phases) and is essentially uncorrelated with $\Delta E_{\mathrm{excess}}$ ($-0.006$ / $+0.036$). At the harmonic order $m = 1$ ($\Sel(\infty)$, $\nabla^{-2}$), $r$ rises to $+0.765$ (mW, 95\% CI $[0.645, 0.865]$) and $+0.791$ (TIP4P/Ice 75 phases, $[0.698, 0.865]$), while correlation with $\Delta E_{\mathrm{excess}}$ remains moderate ($+0.585$ / $+0.642$).
+
+At the biharmonic order $m = 2$ ($\Sbih(\infty)$, $\nabla^{-4}$), the correlation surges to a sharp peak: $r = +0.916$ ($[0.862, 0.960]$) for mW (74 phases), $+0.953$ ($[0.896, 0.982]$) for TIP4P/Ice (all 75 phases), and $+0.929$ ($[0.885, 0.967]$) for TIP4P/Ice excluding $\mathrm{Struct52}$ (74 phases), while $\Delta E_{\mathrm{excess}}$ reaches $+0.864$ (mW) and $+0.918$ (TIP4P/Ice, all 75 phases). At higher orders $m = 3$ ($\nabla^{-6}$: $r = 0.596$ / $0.729$) and $m = 4$ ($\nabla^{-8}$: $r = 0.330$ / $0.437$), the correlation drops rapidly. The emergence of a sharp peak at $m = 2$ whose 95\% confidence intervals are cleanly separated from both $m = 1$ and $m = 3$ strongly supports that empty FK clathrate strain follows the biharmonic ($\nabla^{-4}$) spatial decay of continuum disclination elasticity rather than generic long-wavelength smoothing. Furthermore, $\mathrm{Struct52}$—the sole phase among the 75 FK topologies that loses 4-coordination upon mW relaxation—exhibits an extreme value of $\Sbih(\infty) = 36.9\times 10^{-3}$, roughly $1.75\times$ larger than the second-highest structure ($\mathrm{Struct11}$, $21.1\times 10^{-3}$), demonstrating that $\Sbih(\infty)$ itself identifies the extreme mechanical strain leading to structural collapse (top right of Figure~\ref{fig:fk_bench}(c)). Introducing a finite screening length $\Sbih(\xi = 4)$ ($\xi = 4$ bonds $\approx 1.1\,\mathrm{nm}$) slightly increases the correlation further to $r = +0.935$ (mW), $+0.963$ (TIP4P/Ice, all 75 phases), and $+0.946$ (TIP4P/Ice, 74 phases).
+
+The seemingly paradoxical negative correlation between the global curvature-deviation square $\Sglob = (\bar{q} - \qzero)^2$ and $E^0$ ($r = -0.449$ in mW; $-0.424$ in TIP4P/Ice, all 75 phases) also follows naturally from the position of the flatness hyperplane~\eqref{eq:coxeter_flat}: $\mathrm{HS\text{-}I}$ lies extremely close to the flatness hyperplane ($\Sglob = 4.34\times 10^{-6}$) yet is unstable because its six-ring disclinations localize into dense planar sheets ($\Sbih(\infty) = 0.00650$), whereas $\mathrm{CS\text{-}II}$ tolerates a slightly larger global offset ($\bar{q} - \qzero = -0.0043$, $\Sglob = 1.85\times 10^{-5}$) in exchange for distributing its disclinations uniformly in 3D, minimizing $\Sbih(\infty) = 0.00101$ and yielding the lowest energy.
+
+\subsection{Laves Polytype Series and Systematic Ordering along the $\mathrm{CS\text{-}I}$--$\mathrm{HS\text{-}I}$ Edge}
+
+As illustrated in Figure~\ref{fig:fk_bench}(b), $\Sbih(\infty)$ reproduces subtle structural orderings without any fitted parameters—including series that local VOP is fundamentally incapable of separating.
+
+First, we examine the Laves polytype series ($\mathrm{CS\text{-}II}$, $\mathrm{FK6layers}$, $\mathrm{C36}$, $\mathrm{FK9layers}$, $\mathrm{C14}$). All five structures are stacking polytypes built by stacking identical two-dimensional layers of $5^{12}6^4$ large cages and $5^{12}$ small cages (34 water molecules per layer) in cubic ($c$) or hexagonal ($h$) stacking sequences. The four-coordinated network of large-cage centers (the major skeleton) stands in exact one-to-one topological correspondence with ice stacking polytypes: $\mathrm{CS\text{-}II}$ ($\mathrm{C15}$, $h = 0$) maps to cubic ice $\mathrm{Ic}$ (diamond lattice), $\mathrm{C14}$ ($h = 1$) maps to hexagonal ice $\mathrm{Ih}$ (lonsdaleite lattice), and $\mathrm{FK6layers}$ (6-layer repeat, $h = \frac{1}{3}$), $\mathrm{C36}$ (4-layer repeat, $h = \frac{1}{2}$), and $\mathrm{FK9layers}$ (9-layer repeat, $h = \frac{2}{3}$) correspond to intermediate stacking-disordered ice polytypes ($\mathrm{Isd}$). All five structures have strictly identical cage composition ($y_{\mathrm{YK}} = 1$), all 30 VOP frequencies, $\Sloc$ ($0.008739$), $\Sgrad$ ($0.029711$), and first-shell correlation $C_\kappa(1)$ ($+0.00131$). In contrast, $\Sbih(\infty)$ increases strictly linearly with hexagonality $h = 0, \frac{1}{3}, \frac{1}{2}, \frac{2}{3}, 1$: $0.001010, 0.001132, 0.001193, 0.001254, 0.001375$ (the second-shell correlation $C_\kappa(2)$ also shifts linearly from $-0.00117$ to $-0.00055$, showing that the minimum separation scale is the second shell or beyond). The ratio of actual energy differences $\Delta E$ relative to $\mathrm{CS\text{-}II}$ (mW: $0, +12.6, +18.8, +24.4, +35.7\,\mathrm{J\,mol^{-1}}$; TIP4P/Ice: $0, +8.2, +16.0, +18.8, +31.5\,\mathrm{J\,mol^{-1}}$) to $\Delta\Sbih(\infty)$ is $97.5$--$103.3\,\mathrm{kJ\,mol^{-1}}$ (mW) and $67.4$--$87.5\,\mathrm{kJ\,mol^{-1}}$ (TIP4P/Ice). Because the total energy span of the Laves series ($\sim 36\,\mathrm{J\,mol^{-1}}$) is smaller than the full-dataset LOO RMSE ($\sim 100$--$136\,\mathrm{J\,mol^{-1}}$), this result serves not as a proof of absolute prediction accuracy at the $10\,\mathrm{J\,mol^{-1}}$ level, but as a qualitative and semi-quantitative demonstration that $\Sbih(\infty)$ cleanly lifts the degeneracy of local VOP across stacking polytypes.
+
+Second, we examine the systematic composition and polymorph sequences along the $\mathrm{CS\text{-}I}$--$\mathrm{HS\text{-}I}$ edge ($y_{\mathrm{YK}} = 0$). Between $\mathrm{CS\text{-}I}$ ($\Sbih = 0.00140$) and $\mathrm{HS\text{-}I}$ ($0.00650$) lie five intermediate structures from the FK catalog together with all four 12-fold Stampfli quasicrystal approximants ($z \approx 0.50$). All nine intermediate structures fall below the $\mathrm{CS\text{-}I}$--$\mathrm{HS\text{-}I}$ chord in excess energy $\Delta E_{\mathrm{excess}}$ (mW / TIP4P/Ice): $\mathrm{TS\text{-}I}$ ($z = 0.465$, $-38.7 / -49.3\,\mathrm{J\,mol^{-1}}$), the four Stampfli approximants ($\mathrm{S1\_0def}$: $-35.8 / -43.1$; $\mathrm{tr1\_0def}$: $-35.5 / -43.9$; $\mathrm{S1\_alt}$: $-34.2 / -43.1$; $\mathrm{sq1}$: $-33.0 / -44.8$), $\mathrm{Struct21}$ ($z = 0.635$, $-22.7 / -29.0$), $\mathrm{Hcomp}$ ($z = 0.465$, $-17.7 / -32.1$), $\mathrm{Struct48}$ ($z = 0.367$, $-11.7 / -11.9$), and $\mathrm{Struct45}$ ($z = 0.777$, $-10.6 / -20.8$). The corresponding chord deviations $\Delta\Sbih$ track this sequence systematically: $\mathrm{TS\text{-}I}$ ($-0.00060$) $<$ Stampfli 4 phases ($-0.00046, -0.00045, -0.00043, -0.00040$) $<$ $\mathrm{Struct21}$ ($-0.00036$) $<$ $\mathrm{Struct45}$ ($-0.00011$) $\approx$ $\mathrm{Hcomp}$ ($-0.00008$) $<$ $\mathrm{Struct48}$ ($+0.00011$). Notably, $\Delta\Sbih$ not only reproduces the ordering between the equal-composition polymorphs $\mathrm{TS\text{-}I}$ and $\mathrm{Hcomp}$ ($+21.0\,\mathrm{J\,mol^{-1}}$ in mW; $+17.2\,\mathrm{J\,mol^{-1}}$ in TIP4P/Ice), but also places all four Stampfli approximants strictly between $\mathrm{TS\text{-}I}$ and $\mathrm{Struct21}$—even matching the $1$--$3\,\mathrm{J\,mol^{-1}}$ mW ordering among the four Stampfli phases themselves ($\mathrm{S1\_0def} < \mathrm{tr1\_0def} < \mathrm{S1\_alt} < \mathrm{sq1}$) in exact monotonic correspondence. This behavior is consistent with the physical picture that interleaving $\mathrm{CS\text{-}I}$ units into the dense planar disclination sheets of $\mathrm{HS\text{-}I}$ dilutes and screens long-wavelength curvature concentration. Moreover, along the fixed-composition $z = 1.000$ polymorph series, $\Sbih(\infty)$ increases strictly monotonically with excess energy: $\mathrm{HS\text{-}I}$ ($\Sbih = 0.00650$, $\Delta E_{\mathrm{excess}} = 0$) $<$ $\mathrm{Struct58}$ ($0.00813$, $+150\,\mathrm{J\,mol^{-1}}$) $<$ $\mathrm{Struct34}$ ($0.01021$, $+323\,\mathrm{J\,mol^{-1}}$) $<$ $\mathrm{Struct59}$ ($0.01499$, $+724\,\mathrm{J\,mol^{-1}}$).
+
+\subsection{Rigorous Comparison with the 30-Variable VOP Model and Extrapolation to Quasicrystals}
+
+To predict empty framework energies $E^0$ from structural descriptors, we construct linear regression models on a $p$-dimensional feature vector $\mathbf{x} = (x_1, \dots, x_p)^\top \in \mathbb{R}^p$:
+\begin{equation}
+  \hat{E}^0(\mathbf{x}) = w_0 + \sum_{j=1}^{p} w_j x_j,
+  \label{eq:linreg}
+\end{equation}
+and compare them in Table~\ref{tab:fk_bench} and Figure~\ref{fig:fk_bench}(c)--(d). Single-variable models ($p = 1$) use unregularized ordinary least squares (OLS), while multi-variable models ($p \ge 2$) use standardized ridge regression (with regularization parameter $\alpha$ selected by LOO-CV or nested CV). Seven primary models are compared: the 30-variable local vertex frequency model 30-VOP ($\mathbf{x}_{\mathrm{VOP}} \in \mathbb{R}^{30}$); three single-variable spectral models with $\mathbf{x} = (\Sel(\infty))$, $(\Sbih(\infty))$, and $(\Sbih(4))$; an FK-specialized 3-variable model $\mathbf{x} = (\Sbih(4), \Sloc, q_{\mathrm{diff}})^\top$; a 4-variable multi-scale harmonic model $\mathbf{x} = (\Sel(\infty), \Sel(2), \Sloc, \Sgrad)^\top$; and its 5-variable extension $\mathbf{x} = (\Sel(\infty), \Sel(2), \Sloc, \Sgrad, q_{\mathrm{diff}})^\top$. All 10 exploratory variants (A1--A4, B1--B4, C1--C2) are defined and reported in full in Appendix~\ref{sec:appendix}.
+
+\begin{table}[tb]
+  \centering
+  \caption{Prediction accuracy of linear regression models~\eqref{eq:linreg} on FK clathrates (74 mW phases, 74 TIP4P/Ice phases excluding $\mathrm{Struct52}$, with $Q^2$ on all 75 TIP4P/Ice phases in parentheses) and 7 held-out quasicrystal approximants (Cock./Stamp. denote MAEs on the 10-fold Cockayne and 12-fold Stampfli series). Parentheses in the first column list the components of the feature vector $\mathbf{x}$. All RMSE, MAE, and $\mathrm{TS\text{-}I}$ error (true LOO residual) values are in $\mathrm{J\,mol^{-1}}$.}
+  \label{tab:fk_bench}
+  \footnotesize
+  \setlength{\tabcolsep}{3.5pt}
+  \resizebox{\linewidth}{!}{%
+  \begin{tabular}{lc|ccccc|ccccc}
+    \toprule
+    Model (feature vector $\mathbf{x}$) & $p$ & \multicolumn{5}{c|}{mW (74 FK + 7 QC)} & \multicolumn{5}{c}{TIP4P/Ice (74 FK excl.\ $\mathrm{Struct52}$ + 7 QC)} \\
+    \cmidrule(lr){3-7}\cmidrule(lr){8-12}
+     & & LOO & $Q^2$ & LOGO & $\mathrm{TS\text{-}I}$ & Cock./Stamp. & LOO & $Q^2$ (75 ph.) & LOGO & $\mathrm{TS\text{-}I}$ & Cock./Stamp. \\
+    \midrule
+    30-VOP ($\mathbf{x}_{\mathrm{VOP}}$) & 30 & 138.0 & 0.823 & 349.4 & $+133.0$ & 28.4 / 76.9 & 158.3 & 0.801 (0.866) & 399.7 & $+143.6$ & 21.9 / 81.8 \\
+    1p Harmonic ($\Sel(\infty)$) & 1 & 212.5 & 0.579 & 225.0 & $+157.7$ & 15.6 / 172.8 & 223.7 & 0.601 (0.596) & 235.3 & $+198.6$ & 1.9 / 211.1 \\
+    \textbf{1p Biharmonic ($\Sbih(\infty)$)} & \textbf{1} & \textbf{136.0} & \textbf{0.828} & \textbf{138.3} & $-35.2$ & 52.1 / 22.2 & \textbf{136.4} & \textbf{0.852 (0.903)} & \textbf{136.5} & $-12.2$ & 40.3 / \textbf{2.8} \\
+    1p Biharmonic ($\Sbih(4)$) & 1 & 117.8 & 0.871 & 123.2 & $-44.6$ & 28.1 / 29.7 & 116.4 & 0.892 (0.924) & 121.8 & $-21.9$ & 14.5 / 10.0 \\
+    3p Biharmonic ($\Sbih(4), \Sloc, q_{\mathrm{diff}}$) & 3 & \textbf{99.5} & \textbf{0.908} & \textbf{103.3} & $+5.3$ & 11.3 / 8.8 & \textbf{108.6} & \textbf{0.906 (0.935)} & \textbf{113.0} & $-3.4$ & 13.6 / \textbf{2.1} \\
+    4p Multi-Harmonic ($\Sel(\infty), \Sel(2), \Sloc, \Sgrad$) & 4 & 112.1 & 0.883 & 129.0 & $-26.1$ & 42.1 / 16.7 & 117.9 & 0.889 (0.930) & 136.8 & $-20.3$ & 27.3 / 12.3 \\
+    5p Multi-Harmonic ($\Sel(\infty), \Sel(2), \Sloc, \Sgrad, q_{\mathrm{diff}}$) & 5 & 103.1 & 0.901 & 121.0 & $-8.3$ & 6.1 / 3.9 & 114.5 & 0.896 (0.932) & 134.2 & $-9.5$ & 5.5 / 4.7 \\
+    \bottomrule
+  \end{tabular}%
+  }
+\end{table}
+
+Three key conclusions emerge from Table~\ref{tab:fk_bench}. First, the single-variable biharmonic model $\Sbih(\infty)$ ($p = 1$, simple OLS with zero hyperparameters or regularization) outperforms the 30-variable VOP model in LOO-CV for both water models (mW: $136.0$ vs.\ $138.0\,\mathrm{J\,mol^{-1}}$; TIP4P/Ice 74 phases: $136.4$ vs.\ $158.3\,\mathrm{J\,mol^{-1}}$; TIP4P/Ice all 75 phases: $133.7$ vs.\ $157.2\,\mathrm{J\,mol^{-1}}$). By contrast, the single harmonic kernel $\Sel(\infty)$ ($212.5$--$223.7\,\mathrm{J\,mol^{-1}}$) falls well short of 30-VOP. Interestingly, when the unscreened and screened harmonic kernels are combined with local terms in the 4-variable multi-scale harmonic model ($\Sel(\infty), \Sel(2), \Sloc, \Sgrad$), large opposite-sign regression coefficients emerge on $\Sel(\infty)$ and $\Sel(2)$ ($+429$ and $-339\,\mathrm{kJ\,mol^{-1}}$ in mW; $+569$ and $-591\,\mathrm{kJ\,mol^{-1}}$ in TIP4P/Ice 74 phases), reducing the LOO RMSE to $112.1 / 117.9\,\mathrm{J\,mol^{-1}}$. In eigenmode representation, this cancellation constructs the low-pass filter $\lambda^{-1} - (\lambda + \xi^{-2})^{-1} = \xi^{-2}\lambda^{-1}(\lambda + \xi^{-2})^{-1} \approx \xi^{-2}\lambda^{-2}$, effectively reconstructing the biharmonic kernel $(L^+)^2$ by subtracting two harmonic kernels. Using $\Sbih$ directly achieves superior generalization with fewer parameters (1--3 variables) and without opposite-sign cancellation.
+
+Second, 14-group LOGO-CV sharply separates low-dimensional physical generalization from high-dimensional local overfitting. The 30-VOP model degrades to $203.3 / 236.1\,\mathrm{J\,mol^{-1}}$ in nested LOO-CV and collapses to $349.4 / 399.7\,\mathrm{J\,mol^{-1}}$ in 14-group LOGO-CV (similarly, the 34-variable exploratory model C1 combining 30-VOP with long-range terms achieves a low LOO RMSE of $98.3\,\mathrm{J\,mol^{-1}}$ in mW yet collapses to $322.4 / 382.5\,\mathrm{J\,mol^{-1}}$ in LOGO-CV). In stark contrast, all low-dimensional 3--5 variable models remain within $1.5\,\mathrm{J\,mol^{-1}}$ of their LOO RMSE under nested LOO-CV (3p: $100.9 / 110.1$; 4p: $113.5 / 119.6$; 5p: $104.0 / 115.4\,\mathrm{J\,mol^{-1}}$), and the 1-variable $\Sbih(\infty)$ model shows virtually identical LOO ($136.0 / 136.4$) and LOGO ($138.3 / 136.5\,\mathrm{J\,mol^{-1}}$) errors, confirming zero overfitting. Even when the screening length $\xi$ is selected inside each fold, the 1-variable screened model $\Sbih(\xi)$ maintains a stable LOGO RMSE of $123.2\,\mathrm{J\,mol^{-1}}$ (mW) and $121.8\,\mathrm{J\,mol^{-1}}$ (TIP4P/Ice 74 phases).
+
+Third, extrapolation to the 7 held-out quasicrystal approximants—whose unit cells ($N_w = 1272$--$9584$) far exceed those of the training set ($N_w \le 920$)—demonstrates scale-free transferability (Figure~\ref{fig:fk_bench}(b)--(c)). Whereas 30-VOP systematically overestimates the 12-fold Stampfli series by $76.9 / 81.8\,\mathrm{J\,mol^{-1}}$, the 1-variable $\Sbih(\infty)$ model slashes the Stampfli MAE to $22.2\,\mathrm{J\,mol^{-1}}$ (mW) and $2.8\,\mathrm{J\,mol^{-1}}$ (TIP4P/Ice 74 phases; $5.7\,\mathrm{J\,mol^{-1}}$ when trained on all 75 phases). The FK-specialized 3-variable model $\mathbf{x} = (\Sbih(4), \Sloc, q_{\mathrm{diff}})^\top$ achieves LOO $99.5 / 108.6$ and LOGO $103.3 / 113.0\,\mathrm{J\,mol^{-1}}$ while predicting both the 10-fold Cockayne ($11.3 / 13.6\,\mathrm{J\,mol^{-1}}$) and 12-fold Stampfli ($8.8 / 2.1\,\mathrm{J\,mol^{-1}}$) series within roughly $10\,\mathrm{J\,mol^{-1}}$. Because $q_{\mathrm{diff}}$ is a linear function of YK composition that diverges for non-FK frameworks (Section~\ref{sec:results_nonyk}), the pure-curvature 1-variable metric $\Sbih(\infty)$ (or $\Sbih(4)$) should be regarded as the primary physical descriptor, with $q_{\mathrm{diff}}$ clearly distinguished as an FK-specific compositional correction.
+
+\section{Results II: Applicability Limits on Non-FK Frameworks and Multi-Site 4/7-Ring Defects}
+\label{sec:results_nonyk}
+
+We apply the 1-variable $\Sbih(\infty)$ model (and its screened counterpart $\Sbih(4)$), trained exclusively on the 74 intact FK crystals, without refitting to 12 non-FK structures (where VOP is undefined) and 16 topological defects in order to diagnose extrapolation performance and failure mechanisms (Table~\ref{tab:nonyk}, Figure~\ref{fig:nonyk}).
+
+\begin{table}[tb]
+  \centering
+  \caption{Zero-refit diagnostic evaluation of the FK-trained 1-variable $\Sbih(\infty)$ model on 12 non-FK frameworks generated by GenIce3 (with FK reference $\mathrm{CS\text{-}II}$), alongside angle-averaged ring strain $\dqang$ and directly measured out-of-plane puckering $\zrms$.}
+  \label{tab:nonyk}
+  \footnotesize
+  \setlength{\tabcolsep}{3.8pt}
+  \resizebox{\linewidth}{!}{%
+  \begin{tabular}{llcccccc}
+    \toprule
+    Structure & Class (rings) & mW $E^0$ & 1p $\Sbih(\infty)$ & Error & $10^3\Sbih(\infty)$ & $\dqang$ & Measured $\zrms$ ($\text{\AA}$) \\
+     & & ($\mathrm{kJ/mol}$) & ($\mathrm{kJ/mol}$) & ($\mathrm{kJ/mol}$) & & ($\mathrm{rad}^2$) & [mean / by major ring] \\
+    \midrule
+    $\mathrm{CS\text{-}II}$ & FK ref.\ (5,6) & $-51.31$ & $-51.28$ & $+0.03$ & 1.01 & 0.158 & 0.014 [5:0.01, 6:0.05] \\
+    $\mathrm{zra\text{-}d}$ & Space fullerene (5,6) & $-51.10$ & $-50.99$ & $+0.11$ & 5.44 & 0.162 & 0.030 [5:0.03, 6:0.02] \\
+    \midrule
+    $\mathrm{HS3}$ (sH) & Non-FK (4,5,6) & $-50.57$ & $-51.31$ & $-0.74$ & 0.50 & 0.371 & 0.037 [4:0.00, 6:0.15] \\
+    $\mathrm{SGT}$ & Clathrasil (4,5,6) & $-48.98$ & $-50.93$ & $-1.96$ & 6.28 & 0.545 & 0.048 [4:0.05, 6:0.00] \\
+    $\mathrm{DDR}$ & Clathrasil (4,5,6,7,8) & $-49.15$ & $-51.14$ & $-1.99$ & 3.17 & 0.984 & 0.071 [4:0.00, 7:0.42] \\
+    $\mathrm{NON}$ & Clathrasil (4,5,6,8) & $-49.58$ & $-50.44$ & $-0.86$ & 13.91 & 0.718 & 0.344 [4:0.00, 6:0.40] \\
+    $\mathrm{SOD}$ & Zeolitic (4,6) & $-46.49$ & $-51.34$ & $-4.86$ & 0.00 & 1.426 & 0.000 [4:0.00, 6:0.00] \\
+    \midrule
+    $\mathrm{ice0}$ & Ice polymorph (5,6,7) & $-51.06$ & $-51.28$ & $-0.22$ & 1.04 & 1.019 & 0.386 [6:0.59, 7:0.56] \\
+    $\mathrm{ice17}$ & Porous ice (5,8) & $-50.63$ & $-51.34$ & $-0.72$ & 0.00 & 2.131 & 0.300 [5:0.23, 8:0.67] \\
+    $\mathrm{Ih}$ & Hexagonal ice (6 only) & $-51.79$ & $-51.34$ & $+0.45$ & 0.00 & 1.216 & 0.573 [6:0.57] \\
+    $\mathrm{Ic}$ & Cubic ice (6 only) & $-51.79$ & $-51.34$ & $+0.45$ & 0.00 & 1.216 & 0.448 [6:0.45] \\
+    $\mathrm{CRN1}$ & Amorphous (5--9) & $-49.00$ & $-47.22$ & $+1.78$ & 63.30 & 1.268 & 0.495 [6:0.54, 7:0.66] \\
+    $\mathrm{CRN2}$ & Amorphous (5--8) & $-49.09$ & $-46.74$ & $+2.35$ & 70.66 & 1.275 & 0.498 [6:0.54, 7:0.66] \\
+    \bottomrule
+  \end{tabular}%
+  }
+\end{table}
+
+\begin{figure}[tb]
+  \centering
+  \includegraphics[width=0.98\linewidth]{../figures/nonyk_kink_extrapolation.png}
+  \caption{Diagnostic boundary analysis on non-FK frameworks and multi-site 4/7-ring WWW defects. (a) Direct geometric map of angle-averaged ring strain $\dqang$ versus measured out-of-plane puckering $\langle\zrms\rangle$, cleanly separating the planar FK regime ($\zrms < 0.08\,\text{\AA}$), planar 4/6 cancellation regime, and puckered 3D ring regime. (b) Zero-refit predictions of the FK-trained 1-variable $\Sbih(\infty)$ model across all non-FK frameworks. (c) Actual defect formation energies $E_{\mathrm{def}}$ (individual sites and mean $\pm$ SD) across 16 symmetry-inequivalent WWW defects in matched large supercells ($N_w = 2560$--$3672$, minimum box height $\ge 40.1\,\text{\AA}$) of four FK hosts compared with predictions from the screened planar biharmonic model $\Sbih(\xi = 4)$.}
+  \label{fig:nonyk}
+\end{figure}
+
+\subsection{Two Breakdown Mechanisms and Direct Puckering Map}
+
+As shown in Table~\ref{tab:nonyk} and Figure~\ref{fig:nonyk}(b), the FK-trained $\Sbih(\infty)$ model reproduces the 5/6-ring space fullerene $\mathrm{zra\text{-}d}$ within $+0.11\,\mathrm{kJ\,mol^{-1}}$, whereas quantitative extrapolation breaks down for most non-FK structures containing 4-membered or $\ge 7$-membered rings. Crucially, the sign of the prediction error separates cleanly into two distinct physical mechanisms on the $(\dqang, \langle\zrms\rangle)$ geometric map (Figure~\ref{fig:nonyk}(a)).
+
+The first mechanism is \emph{underestimation due to intra-vertex sign cancellation in planar 4/6-ring frameworks}. The 74 pure FK crystals occupy a tightly localized planar-ring domain with $\dqang = 0.158$--$0.173\,\mathrm{rad}^2$ and minimal out-of-plane puckering (5-ring mean $0.044\,\text{\AA}$, max $0.077\,\text{\AA}$; 6-ring mean $0.037\,\text{\AA}$, max $0.074\,\text{\AA}$). Similarly, $\mathrm{SOD}$ (each vertex shared by two 4-rings and four 6-rings), $\mathrm{HS3}$, $\mathrm{SGT}$, and $\mathrm{DDR}$ maintain nearly planar 4- and 6-membered rings (strictly $\zrms = 0.000\,\text{\AA}$ for both 4- and 6-rings in $\mathrm{SOD}$). However, positive deficit angles ($\delta_4 = +77.88^\circ$) and negative deficit angles ($\delta_6 = -63.17^\circ$) cancel upon vertex averaging in Eq.~\eqref{eq:kappa_field}, suppressing $\Sbih(\infty)$ (strictly $0$ in $\mathrm{SOD}$ by vertex equivalence) and causing $E^0$ to be underestimated by $-0.74$ to $-4.86\,\mathrm{kJ\,mol^{-1}}$. Indeed, the uncancelled angle-averaged strain of $\mathrm{SOD}$ reaches $\dqang = \frac{1}{6}(2\delta_4^2 + 4\delta_6^2) = 1.426\,\mathrm{rad}^2$, roughly nine times that of FK crystals.
+
+The second mechanism is \emph{overestimation due to breakdown of the planar-ring approximation when $\ge 6$-membered rings adopt puckered three-dimensional conformations}. From the viewpoint of the water tetrahedral bond angle $\pi - \thetaT \approx 109.47^\circ$, the chair six-membered ring is itself the ideal, zero-strain six-membered ring with all bond angles equal to $109.47^\circ$; conversely, it is the planar six-membered ring in FK clathrates that is flattened and strained (interior angle $120^\circ$) by convex-cage packing constraints. Direct measurement of $\zrms$ confirms that $\mathrm{Ic}$ (pure chair 6-rings) gives $\zrms = 0.448\,\text{\AA}$—matching the ideal value $d_{\mathrm{OO}}/6$—and $\mathrm{Ih}$ (chair and boat 6-rings) gives $0.573\,\text{\AA}$, more than an order of magnitude above FK 6-rings ($0.037\,\text{\AA}$), achieving the lowest energy ($-51.79\,\mathrm{kJ\,mol^{-1}}$). For pure $\mathrm{Ih}$ and $\mathrm{Ic}$, vertex equivalence ($\bar{q}_i = 6$) already yields $\Sbih(\infty) = 0$ in Eq.~\eqref{eq:kappa_field}, leaving only the $+0.45\,\mathrm{kJ\,mol^{-1}}$ zero-point intercept offset relative to the FK planar-5-ring baseline ($-51.34\,\mathrm{kJ\,mol^{-1}}$). In mixed-ring amorphous frameworks ($\mathrm{CRN1}$, $\mathrm{CRN2}$), however, 6-rings ($0.54\,\text{\AA}$) and 7-rings ($0.66\,\text{\AA}$) substantially relieve bond-angle strain via three-dimensional puckering, so the effective strain for $q \ge 6$ is no longer proportional to ring size $q$. Because Eqs.~\eqref{eq:regge_deficit}--\eqref{eq:kappa_field} nevertheless assign uniform planar deficit weights (linear steps of $-\thetaT$), $\Sbih(\infty)$ overestimates the energy of $\mathrm{CRN1}$ and $\mathrm{CRN2}$ by $+1.78$--$+2.35\,\mathrm{kJ\,mol^{-1}}$. Large puckering ($0.56$--$0.67\,\text{\AA}$) is likewise measured for 6--8-membered rings in $\mathrm{ice0}$ and $\mathrm{ice17}$, with $\mathrm{ice17}$ combining $\kappac = \mathbf{0}$ (by vertex equivalence) and residual local 5/8-ring strain.
+
+\subsection{Multi-Site 4/7-Ring WWW Defects across Four FK Hosts and Supercell Convergence}
+
+Systematic introduction of symmetry-inequivalent WWW bond transpositions across matched large supercells ($N_w = 2560$--$3672$, minimum box height $40.1$--$50.1\,\text{\AA}$) of the four FK hosts yielded 16 independent four-coordinated 4/7-ring defects (Figure~\ref{fig:nonyk}(c)). The defect formation energies $E_{\mathrm{def}}$ are nearly host-independent: $\mathrm{CS\text{-}I}$ ($n = 3$: $59.2 \pm 4.1\,\mathrm{kJ/def}$, range $54.9$--$63.0$), $\mathrm{CS\text{-}II}$ ($n = 2$: $56.4 \pm 0.3\,\mathrm{kJ/def}$, $56.2$--$56.6$), $\mathrm{TS\text{-}I}$ ($n = 8$: $58.2 \pm 4.9\,\mathrm{kJ/def}$, $52.9$--$67.2$), and $\mathrm{HS\text{-}I}$ ($n = 3$: $56.2 \pm 5.5\,\mathrm{kJ/def}$, $50.9$--$61.9$), averaging $E_{\mathrm{def}} = 57.8 \pm 4.3\,\mathrm{kJ/def}$ ($22$--$30\,\kB T$ at $273\,\mathrm{K}$) across all 16 sites. Supercell expansion across all four hosts confirms that periodic-image interactions converge within $\le 1.0\%$: $\mathrm{CS\text{-}I}$ ($N_w = 368 \to 2944$: $59.31 \to 59.65\,\mathrm{kJ/def}$, $+0.6\%$), $\mathrm{CS\text{-}II}$ ($136 \to 1088 \to 3672$: $55.71 \to 56.19 \to 56.24\,\mathrm{kJ/def}$, $+1.0\%$ overall and $+0.09\%$ from $1088$ to $3672$), $\mathrm{TS\text{-}I}$ ($344 \to 688 \to 2752$: $56.25 \to 56.44 \to 56.58\,\mathrm{kJ/def}$, $+0.6\%$), and $\mathrm{HS\text{-}I}$ ($320 \to 640 \to 2560$: $55.67 \to 55.65 \to 55.72\,\mathrm{kJ/def}$, $+0.1\%$). This large formation energy implies an exceedingly low thermal equilibrium concentration ($\propto \exp(-E_{\mathrm{def}}/\kB T)$) of 4/7-ring defects in pure FK crystals (direct assessment of kinetic suppression of solid-state rearrangement would separately require evaluating transition-state activation barriers).
+
+Direct puckering measurements on the 16 relaxed defect structures reveal that the newly created 4-rings ($\zrms = 0.15$--$0.23\,\text{\AA}$, mean $0.19\,\text{\AA}$) and 7-rings ($\zrms = 0.38$--$0.66\,\text{\AA}$, mean $0.54\,\text{\AA}$) pucker out of plane by more than ten times the host FK 5/6-rings ($\approx 0.04\,\text{\AA}$). Theoretically, an isolated 4/7-ring defect carries a nonzero net planar curvature sum $\Delta Q = \sum_i \Delta\kappa_i$ (a curvature monopole), causing the unscreened biharmonic prediction $N_w\Delta\Sbih(\infty)$ to diverge in the infrared with supercell size $L$ (for instance, rising from $104$ to $333\,\mathrm{kJ/def}$ in $\mathrm{CS\text{-}I}$ for $N_w = 368 \to 2944$, from $57$ to $214$ to $390\,\mathrm{kJ/def}$ in $\mathrm{CS\text{-}II}$ for $136 \to 1088 \to 3672$, and from $97$ to $238$ to $322\,\mathrm{kJ/def}$ in $\mathrm{HS\text{-}I}$ for $320 \to 640 \to 2560$). By contrast, the actual 3D crystal energy $E_{\mathrm{def}}$ converges within $\le 1.0\%$, directly demonstrating that large out-of-plane puckering of the 7-membered ring locally neutralizes and screens the planar deficit monopole. In the matched large-cell limit, the screened model $\Sbih(\xi = 4)$ (Figure~\ref{fig:nonyk}(c)) yields uniform predictions of $223$--$274\,\mathrm{kJ/def}$ across all four hosts (host means $232$--$258\,\mathrm{kJ/def}$; overall mean $244.2 \pm 17.5\,\mathrm{kJ/def}$), systematically overestimating actual $E_{\mathrm{def}}$ by factors of $3.88$--$4.70$ (mean $4.24$). Accordingly, the biharmonic Regge metric is accurately characterized not as a strict mathematical upper bound, but as a planar-ring elastic approximation valid for convex cage packings that constrain rings close to planarity.
+
+\section{Discussion: Physical Scope and Limitations}
+\label{sec:discussion}
+
+The sharp correlation peak at the biharmonic order $m = 2$ ($\nabla^{-4}$) demonstrates that the energy landscape of empty FK clathrate frameworks is governed less by first-shell local vertex environments (VOP) than by the long-range biharmonic elastic field generated by the six-membered-ring disclination network. Four caveats should be stated clearly regarding the physical scope and limitations of the present model.
+
+First, $\Sbih(\infty)$ is a phenomenological descriptor that replaces the full tensor formulation of continuum disclination elasticity (the incompatibility tensor $\eta_{ij}$ encoding disclination line directions and Frank vectors) with an isotropic scalar curvature field $\kappa_i$ and the graph Laplacian $L$. The residual prediction error of $\sim 136\,\mathrm{J\,mol^{-1}}$ for $\Sbih(\infty)$ alone ($\sim 100\,\mathrm{J\,mol^{-1}}$ for the 3-variable model) likely reflects disclination-line orientational anisotropy, local in-plane bond-angle asymmetry, and nonlinear elastic effects in high-strain phases (such as $\mathrm{Struct08}$ and $\mathrm{Struct80}$).
+
+Second, while the three-body Stillinger--Weber term of mW explicitly penalizes tetrahedral angle deviations and might be suspected of inflating geometric correlations, the atomistic TIP4P/Ice model—with explicit electrostatics and proton disorder—exhibits an even stronger peak at the exact same biharmonic order $m = 2$ ($r = 0.953$; $0.929$ excluding $\mathrm{Struct52}$) and an equally stable LOGO-CV error ($136.5\,\mathrm{J\,mol^{-1}}$). Because proton-disorder sampling uncertainty (median SE $2.3\,\mathrm{J\,mol^{-1}}$) is well below the regression residuals, biharmonic elastic control is an intrinsic property of the hydrogen-bond network rather than an artifact of a specific water potential.
+
+Third, this study evaluates 0~K potential energies $E^0$ and omits finite-temperature vibrational free energies (notably librational-mode softening in TIP4P/Ice) and thermal expansion. In applying vdWP selectivity theory to finite-temperature phase equilibria, deviations from the fourth vdWP assumption (perturbations of guest free energies induced by cage distortion) must also be considered alongside $E^0$.
+
+Fourth, as demonstrated in Section~\ref{sec:results_nonyk}, the metric is highly effective for convex FK-type packings of nearly planar ($\zrms < 0.08\,\text{\AA}$) 5- and 6-membered rings, but loses quantitative accuracy in non-FK frameworks with mixed 4/6-rings (due to intra-vertex sign cancellation) and in ice polymorphs, amorphous networks, and localized defects where 6- and 7-membered rings adopt puckered three-dimensional conformations. This contrast aligns cleanly with classical disclination theories of four-coordinated amorphous networks: in the Rivier~\cite{rivier1979} and Sadoc--Mosseri~\cite{sadoc1982} picture of covalent random networks, unstrained chair six-membered rings satisfying the ideal tetrahedral angle (ice $\mathrm{Ih}/\mathrm{Ic}$ or the diamond lattice—a disclination-free vacuum) serve as the reference state, and odd-membered rings (5- and 7-rings) threaded by Rivier lines constitute topological defects. Conversely, in FK clathrates where convex-cage packing forces rings to remain planar, the nearly unstrained planar 5-ring (interior angle $108^\circ$, $\delta_5 = +7.36^\circ$) acts as the reference state and the flattened planar 6-ring (interior angle $120^\circ$, $\delta_6 = -63.17^\circ$) becomes the disclination line. Consequently, the picture of ``6-rings as disclination lines'' loses physical meaning in puckered hexagonal or cubic ice, and the overestimations observed in $\mathrm{Ih}/\mathrm{Ic}$, amorphous CRNs, and 7-ring WWW defects directly reflect the regime crossover from the planar-ring FK reference to the puckered-ring ice reference. Extending this framework into a universal energy descriptor for arbitrary four-coordinated networks will require combining $\Sbih$ with $\dqang$ and explicit out-of-plane puckering degrees of freedom.
+
+\section{Conclusions}
+\label{sec:conclusion}
+
+To uncover the topological origin of lattice strain in empty clathrate hydrate frameworks, we introduced and systematically tested the biharmonic graph-elasticity metric $\Sbih(\infty)$ built from angle-resolved discrete Regge deficit angles and the pseudoinverse of the hydrogen-bond graph Laplacian. Our main conclusions are as follows:
+\begin{enumerate}
+  \item Sweeping the spectral order $m$ from $-1$ to $+4$ across 75 FK clathrate topologies (mW and TIP4P/Ice) reveals a sharp correlation peak at the biharmonic order $m = 2$, matching the $\nabla^{-4}$ kernel of continuum disclination elasticity ($r = 0.916$--$0.953$ for $E^0$; $r = 0.864$--$0.918$ for off-YK excess energy $\Delta E_{\mathrm{excess}}$).
+  \item A zero-hyperparameter single-variable $\Sbih(\infty)$ model preserves stable generalization ($136$--$138\,\mathrm{J\,mol^{-1}}$) under 14-group LOGO-CV—where the 30-variable local VOP model collapses to $349$--$400\,\mathrm{J\,mol^{-1}}$ due to overfitting—and accurately extrapolates to 7 held-out large-unit-cell quasicrystal approximants (up to $N_w = 9584$).
+  \item Without any fitted parameters, $\Sbih(\infty)$ cleanly separates the locally degenerate Laves polytype series strictly linearly in hexagonality $h$, reproduces below-chord stabilization along the $\mathrm{CS\text{-}I}$--$\mathrm{HS\text{-}I}$ edge (including $\mathrm{TS\text{-}I}$, $\mathrm{Hcomp}$, $\mathrm{Struct21}$, and the exact monotonic ordering of the four Stampfli approximants), and captures the $z = 1$ polymorph sequence.
+  \item Diagnostic evaluation of 12 non-FK structures and 16 multi-site 4/7-ring WWW defects in matched large supercells ($E_{\mathrm{def}} = 57.8 \pm 4.3\,\mathrm{kJ/def}$, supercell convergence $\le 1.0\%$ across all four hosts) together with direct measurement of ring non-planarity $\zrms$ demonstrates that the applicability limits of the planar-ring biharmonic model are governed by intra-vertex 4/6-ring sign cancellation (underestimation) and breakdown of the planar-ring approximation via 3D puckering of 6/7-membered rings ($\zrms = 0.38$--$0.66\,\text{\AA}$, overestimation).
+\end{enumerate}
+
+Future directions include applying this framework to topological non-YK counterexamples~\cite{dutour2010}, developing tensor generalizations that incorporate disclination-line anisotropy, and connecting framework strain to finite-temperature vibrational free energies.
+
+\appendix
+\section{Complete Benchmark Disclosure of Exploratory Models}
+\label{sec:appendix}
+
+To guard against model-selection bias, Table~\ref{tab:appendix_all} discloses the feature definitions and benchmark results (LOO-CV, 14-group LOGO-CV, and held-out quasicrystal MAEs) for all 10 exploratory models evaluated during this study (each fitted by standardized linear ridge regression via Eq.~\eqref{eq:linreg}). In addition to the main-text descriptors, the exploratory models employ the following auxiliary local and bond descriptors:
+\begin{itemize}
+  \item $f_{m_6=2},\, f_{m_6=3}$: fractions of hydrogen bonds (edges) shared by exactly $m_6 = 2$ or $m_6 = 3$ six-membered rings (out of $m_6 \in \{0,1,2,3\}$).
+  \item $\mathrm{adj}_6,\, \mathrm{opp}_6$: network averages of the number of adjacent six-ring pairs sharing a common bond at a water vertex ($a_i$) and opposite six-ring pairs sharing only the vertex, respectively.
+  \item $S_{\mathrm{skew}} = \frac{1}{N_w}\sum_{i=1}^{N_w}\kappa_{c,i}^3$: third central moment of the centered curvature field.
+  \item $S_{\mathrm{el}}^{\mathrm{adj}}(\xi) = \frac{1}{N_w}\mathbf{a}_c^\top(L+\xi^{-2}I)^{-1}\mathbf{a}_c$: screened harmonic metric evaluated on the centered adjacent six-ring pair vector $\mathbf{a}_c$ (components $a_i - \bar{a}$).
+\end{itemize}
+In Table~\ref{tab:appendix_all}, mode \texttt{raw} denotes direct regression onto $E^0$, whereas mode \texttt{yk} denotes regression onto the off-YK excess energy $\Delta E_{\mathrm{excess}}$. Although the 34-variable model C1 (combining 30-VOP with long-range terms) attains the lowest LOO-CV RMSE, it collapses to $322$--$383\,\mathrm{J\,mol^{-1}}$ under 14-group LOGO-CV, confirming severe overfitting of high-dimensional local features to closely related structural families.
+
+\begin{table}[tb]
+  \centering
+  \caption{Feature vectors $\mathbf{x}$ and benchmark performance (in $\mathrm{J\,mol^{-1}}$) for all 10 exploratory models (A1--A4, B1--B4, C1--C2). Shorthands $f_{2,3} \equiv (f_{m_6=2}, f_{m_6=3})$ and $C_\kappa(1\text{--}4) \equiv (C_\kappa(1), C_\kappa(2), C_\kappa(3), C_\kappa(4))$ are used.}
+  \label{tab:appendix_all}
+  \footnotesize
+  \setlength{\tabcolsep}{3.0pt}
+  \resizebox{\linewidth}{!}{%
+  \begin{tabular}{lcc|cccc|cccc}
+    \toprule
+    Model (feature vector $\mathbf{x}$) & $p$ & Mode & \multicolumn{4}{c|}{mW (74 FK + 7 QC)} & \multicolumn{4}{c}{TIP4P/Ice (74 FK excl.\ $\mathrm{Struct52}$ + 7 QC)} \\
+    \cmidrule(lr){4-7}\cmidrule(lr){8-11}
+     & & & LOO & $Q^2$ & LOGO & Cock./Stamp. & LOO & $Q^2$ & LOGO & Cock./Stamp. \\
+    \midrule
+    A1 ($\Sglob,\Sloc,\Sel(2),\mathrm{adj}_6$) & 4 & raw & 202.3 & 0.619 & 246.5 & 144.9 / 67.5 & 207.7 & 0.656 & 246.8 & 142.3 / 63.7 \\
+    A2 ($q_{\mathrm{diff}},\Sglob,\Sloc,f_{2,3},\Sel(2)$) & 6 & raw & 140.7 & 0.816 & 159.4 & 42.9 / 25.3 & 162.5 & 0.790 & 188.3 & 52.1 / 25.2 \\
+    A3 ($q_{\mathrm{diff}},\Sglob,\Sloc,S_{\mathrm{skew}},f_{2,3},\mathrm{opp}_6,\Sgrad,\Sel(2),\Sel(\infty)$) & 10 & raw & 104.8 & 0.898 & 126.8 & 11.1 / 3.5 & 116.6 & 0.892 & 143.3 & 5.6 / 1.8 \\
+    A4 ($q_{\mathrm{diff}},\Sglob,\Sloc,f_{2,3},\mathrm{opp}_6,C_\kappa(1\text{--}4)$) & 10 & raw & 160.4 & 0.760 & 171.8 & 98.6 / 1.7 & 181.1 & 0.739 & 191.3 & 106.6 / 0.8 \\
+    B1 ($\Sloc,f_{2,3},\Sel(2)$) & 4 & yk & 210.6 & 0.530 & 231.7 & 148.0 / 79.9 & 225.5 & 0.528 & 245.7 & 154.5 / 79.5 \\
+    B2 ($\Sloc,S_{\mathrm{skew}},f_{2,3},\mathrm{opp}_6,\Sgrad,\Sel(2),\Sel(\infty)$) & 8 & yk & 111.2 & 0.869 & 143.5 & 4.7 / 7.6 & 124.4 & 0.856 & 161.2 & 12.0 / 15.1 \\
+    B3 ($\Sloc,f_{2,3},\mathrm{opp}_6,C_\kappa(1\text{--}4)$) & 8 & yk & 164.1 & 0.715 & 190.6 & 106.5 / 44.9 & 184.4 & 0.684 & 214.9 & 108.5 / 45.5 \\
+    B4 ($\Sloc,f_{2,3},\mathrm{opp}_6,\Sel(1),\Sel(4),\Sel(\infty),S_{\mathrm{el}}^{\mathrm{adj}}(1),S_{\mathrm{el}}^{\mathrm{adj}}(4)$) & 9 & yk & 113.0 & 0.865 & 139.5 & 16.6 / 13.0 & 126.1 & 0.852 & 148.6 & 26.8 / 11.0 \\
+    C1 ($\mathbf{x}_{\mathrm{VOP}},f_{2,3},\Sel(2),\Sel(\infty)$) & 34 & raw & 98.3 & 0.910 & 322.4 & 63.4 / 16.9 & 108.6 & 0.906 & 382.5 & 72.0 / 10.4 \\
+    C2 ($\mathbf{x}_{\mathrm{VOP}},f_{2,3},\mathrm{opp}_6,C_\kappa(1\text{--}4)$) & 37 & raw & 144.6 & 0.805 & 275.5 & 8.5 / 78.5 & 166.0 & 0.781 & 307.9 & 13.0 / 84.2 \\
+    \bottomrule
+  \end{tabular}%
+  }
+\end{table}
+
+\section*{Data and Code Availability}
+
+All self-contained structural catalogs (75 FK clathrates and 7 quasicrystal approximants), full model benchmark outputs, non-FK puckering and multi-site defect analyses, and scripts to reproduce all figures and tables via the accompanying \texttt{Makefile} will be made publicly available in the repository \texttt{M2026F} (\url{https://github.com/vitroid/M2026F}).
+
+\section*{Acknowledgments and Statement on Generative AI Use}
+
+This work was supported by JSPS KAKENHI Grant Number 24K22187, JSPS Program for Forming Japan's Peak Research Universities (J-PEAKS, Grant Number JPJS00420230010), and the Research Center for Computational Science, Okazaki, Japan (Project: 26-IMS-C031). During the preparation of this manuscript, the author collaborated with AI assistants (Google Gemini and Anthropic Claude) for analysis-script development, numerical verification, and manuscript drafting. The author conceived the physical formulation, directed the research strategy, independently verified all numerical results, figures, and interpretations, and assumes full responsibility for the scientific content of this work.
+
+\bibliographystyle{unsrtnat}
+\bibliography{references}
+
+\end{document}

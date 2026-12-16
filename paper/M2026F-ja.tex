@@ -22,14 +22,17 @@
 
 \newcommand{\kB}{k_{\mathrm{B}}}
 \newcommand{\Sel}{S_{\mathrm{el}}}
+\newcommand{\Sbih}{S_{\mathrm{bih}}}
 \newcommand{\Sloc}{S_{\mathrm{loc}}}
 \newcommand{\Sgrad}{S_{\mathrm{grad}}}
 \newcommand{\Sglob}{S_{\mathrm{glob}}}
 \newcommand{\qzero}{q_0}
 \newcommand{\thetaT}{\theta_{\mathrm{T}}}
 \newcommand{\kappac}{\boldsymbol{\kappa}_c}
+\newcommand{\dqang}{\langle \delta_q^2 \rangle_{\mathrm{ang}}}
+\newcommand{\zrms}{z_{\mathrm{rms}}}
 
-\title{\textbf{包接水和物空骨格の歪みエネルギーに対する\\離散 Regge 曲率と長距離弾性モデル}}
+\title{\textbf{包接水和物空骨格における歪みエネルギーの\\トポロジカルな起源：\\6 員環転傾線の双調和グラフ弾性}}
 
 \author{松本 正和\thanks{Email: \texttt{vitroid@gmail.com}}\\
 \small 岡山大学 異分野基礎科学研究所（〒700-8530 岡山市北区津島中 3-1-1）}
@@ -41,151 +44,233 @@
 \maketitle
 
 \begin{abstract}
-包接水和物の空骨格エネルギー $E^0$ は、ゲスト分子による結晶構造選択性を決める基本量である。本研究では、双対四面体充填の理想環サイズ $\qzero = 2\pi/\arccos(1/3) \approx 5.1043$ から定まる離散 Regge 欠損角 $\delta_q$ を各水分子の局所曲率 $\kappa_i$ として定義し、水素結合グラフのラプラシアン擬似逆行列 $L^+$ を用いた無遮蔽弾性指標 $\Sel(\infty) = \frac{1}{N_w}\kappac^\top L^+ \kappac$ を提案する。75 種の Frank--Kasper（FK）クラスレート構造に対する検証から、$E^0$ と曲率弾性指標 $\Sel(\xi)$ の相関は遮蔽長 $\xi \to \infty$ で最大値（$r = 0.77$--$0.79$）をとることが分かった。$\Sel(\infty)$ は、第 1 近接環境が同一である Laves ポリタイプ列（$\mathrm{CS\text{-}II}$ から $\mathrm{C14}$）を線形に分離し、$\mathrm{TS\text{-}I}$ 構造の安定化を長距離曲率遮蔽として説明する。また、5 変数の Regge--Green モデルは、30 変数の局所頂点秩序パラメータ（VOP）モデルよりも高い交差検証精度を示す。さらに非 FK 構造および 4/7 員環欠陥への外挿検証により、頂点内での 4/6 員環の符号相殺と環の面外変形が本モデルの適用限界を決めることを明らかにした。
+包接水和物の空骨格エネルギーは、ゲスト安定化項が共面となる Frank--Kasper（FK）クラスレート間の相競合を左右する基本量であるが、結晶の水素結合ネットワークのトポロジーから空骨格の歪みエネルギーが生じる物理的起源は未解明であった。本研究では、双対四面体充填の離散 Regge 欠損角から各水分子の局所曲率を定義し、連続体転傾弾性論に着想を得た水素結合グラフ・ラプラシアンによる弾性指標族を用いて、FK 空骨格エネルギーの支配機構を検証した。75 種の FK クラスレート構造（mW および TIP4P/Ice モデル）でスペクトル次数を掃引した結果、空骨格エネルギーとの単独相関は、連続体転傾弾性論の双調和核に対応する 2 乗逆ラプラシアン次数において鋭い極大（相関係数 $0.92$--$0.95$；Yarmolyuk--Kripyakevich 平面からの過剰エネルギーでも $0.86$--$0.92$）を示した。これは、FK 空骨格のエネルギーが局所的な環比や第 1 近接環境ではなく、幾何学的フラストレーションを打ち消す 6 員環転傾線の空間的不均一性と長距離の双調和弾性場に支配されていることを意味する。実際、ハイパーパラメータを持たない単一変数の双調和指標モデルは、近縁構造族をまとめて除外する 14 グループ交差検証において、30 変数の局所頂点秩序パラメータ（VOP）モデルが過学習で破綻する（RMSE $349$--$400\,\mathrm{J\,mol^{-1}}$）のに対し、$136$--$138\,\mathrm{J\,mol^{-1}}$ の安定した汎化精度を保ち、未学習の大規模準結晶近似結晶 7 相（最大 9584 分子）のエネルギーも高精度に再現する。さらに非 FK 構造 12 相および 4 ホスト計 16 サイトの 4/7 員環欠陥の診断と環の非平面度の直接測定により、この双調和弾性支配の適用限界が平面 4/6 員環の頂点内符号相殺（過小評価）と 6/7 員環の立体パッカリングによる平面環近似の破綻（過大評価）の 2 機構で決まることを明らかにした。
 \end{abstract}
 
 \section{緒言}
 \label{sec:intro}
 
-包接水和物（クラスレートハイドレート）は、4 配位の水素結合ネットワークを作る水分子が多面体ケージを形成し、その内部にゲスト分子を収容する結晶である~\cite{vdwp1959,sloan2008}。van der Waals--Platteeuw（vdWP）理論において、結晶構造 $A$ の化学ポテンシャルは、空骨格の化学ポテンシャル $\mu_c^{0,(A)}$ とゲスト占有による安定化項 $\Delta\mu_c^{(A)}$ の和で与えられる。5 員環と 6 員環のみで構成される Frank--Kasper（FK）クラスレート構造~\cite{frank1958}は、$5^{12}, 5^{12}6^2, 5^{12}6^3, 5^{12}6^4$ の 4 種のケージから成る。これらの構造では、各ケージの個数が Yarmolyuk--Kripyakevich（YK）則 $-6N_{12}+2N_{14}+7N_{15}+12N_{16}=0$ を満たすため~\cite{yarmolyuk1974}、ゲスト安定化項 $\Delta\mu_c^{(A)}$ が 2 次元平面上に載る~\cite{matsumoto2011}。したがって、実際に安定相として現れる構造を選別する上では、空骨格の格子歪みエネルギー $E^{0,(A)}$ を決める幾何学的要因を理解することが不可欠である。
+包接水和物（クラスレートハイドレート）は、4 配位の水素結合ネットワークを作る水分子が多面体ケージを形成し、その内部にゲスト分子を収容する結晶である~\cite{sloan2008}。その熱力学的安定性を記述する標準理論である van der Waals--Platteeuw（vdWP）理論では、結晶構造 $A$ の水の化学ポテンシャル $\mu_c^{(A)}$ は、ゲストを含まない空骨格の化学ポテンシャル $\mu_c^{0,(A)}$ とゲスト占有による安定化項 $\Delta\mu_c^{(A)}$ の和として表される~\cite{vdwp1959}。ここで基準となる空骨格（guest-free clathrate）は単なる理論上の仮想状態にとどまらず、単原子水モデル mW~\cite{molinero2009} や TIP4P 系モデルを用いたシミュレーションにより、低密度な氷多形として負圧領域で熱力学的に安定となり得ることが示されている~\cite{jacobson2009,conde2009}。したがって、水素結合ネットワークのトポロジーのみから空骨格の歪みエネルギー $E^{0,(A)}$ を結びつける一般的な法則を見出すことは、包接水和物の構造安定性を予測する上で不可欠であるだけでなく、氷多形や非晶質ネットワークを含む 4 配位水構造全般のエネルギー景観を理解するための本質的な課題となる。
 
-空骨格のエネルギーを幾何学的に評価する方法として、頂点秩序パラメータ（Vertex Order Parameter, VOP）を用いた線形モデルが提案されている~\cite{matsumoto_review_vop}。VOP モデルでは、各水分子が共有する 4 つのケージの種類を 4 整数の組 $(c_{12}, c_{14}, c_{15}, c_{16})$ で分類し、全 30 種の頂点型の頻度ベクトルに線形回帰を適用する。この方法は第 1 近接の局所環境のみに基づくため、次の 3 つの問題が生じる。第 1 に、30 個の変数間に YK 則やケージ頂点数保存則による 8--9 次元の線形従属関係が存在し、回帰係数の物理的解釈が困難である。第 2 に、第 1 近接環境が同一である Laves ポリタイプ列（$\mathrm{CS\text{-}II}, \mathrm{C36}, \mathrm{C14}$ など）や、層状構造の $\mathrm{TS\text{-}I}$ のエネルギーを正確に区別できない。第 3 に、4 員環や 7 員環を含む非 FK 構造および格子欠陥に対しては定義できない。
+この法則を探索する上で最も明確な出発点となるのが、5 員環と 6 員環のみで構成される Frank--Kasper（FK）クラスレート構造族~\cite{frank1958}である。天然および実験で広く見出される最も代表的な包接水和物である $\mathrm{CS\text{-}I}$（構造 I）と $\mathrm{CS\text{-}II}$（構造 II）はいずれもこの FK 族に属しており、さらに $\mathrm{HS\text{-}I}$ を含めた 3 基底構造に基づく結晶構造選択則の基礎理論がすでに確立されている~\cite{matsumoto2011}。トポロジーのみから FK 空骨格のエネルギーを推定しようとする試みには、いくつかの先例がある。まず Nguyen と Molinero~\cite{nguyen2013}は、全原子モデルおよび粗視化水モデルの双方において、空クラスレート結晶の安定性と 5 員環・6 員環の個数比（環比）との間に相関が見られないことを指摘し、単純な環の個数比ではなく、大小ケージに共有される頂点（水分子）の割合といった局所的なケージ接続トポロジーがエネルギーと強く結びつくことを報告した。また、各水分子が共有する 4 つのケージの種類 $(c_{12}, c_{14}, c_{15}, c_{16})$ によって頂点を分類する頂点秩序パラメータ（Vertex Order Parameter, VOP；元来はクラスレート結晶化過程の構造同定に導入された~\cite{jacobson2011}）を拡張し、河原ら~\cite{kawahara2026}（日本語総説として報告）は、全 30 種の活性頂点型の頻度ベクトルに対する線形回帰によって空骨格エネルギーを予測する局所 VOP モデルを提案している。
 
-包接水和物の水ネットワークの双対は、ケージ中心を頂点、多角形面を辺、水分子を四面体とする 3 次元四面体充填である。正四面体の二面角は $\thetaT = \arccos(1/3) \approx 70.53^\circ$ であるため、3 次元ユークリッド空間を歪みなく埋める理想平均環サイズは $\qzero = 2\pi/\thetaT \approx 5.1043$ となる~\cite{coxeter1958}。現実の結晶では、5 員環が正の離散 Regge 欠損角（$+7.36^\circ$）を、6 員環が負の欠損角（$-63.17^\circ$）を担う~\cite{regge1961}。特に 6 員環が連なって作る転傾線ネットワーク（major skeleton）は、連続体弾性論において長距離の弾性場（$\nabla^{-2}$）を生むことが知られている~\cite{nelson1983,sadoc1999}。
+しかし、これら従来の局所トポロジー手法には根本的な課題が残されている。全 30 種の頂点頻度を用いる局所 VOP 線形モデルでは、第 1 に、後述の YK 則や頂点数保存則に由来する 8--9 次元の線形従属関係が変数間に存在し、回帰係数の物理的解釈と未学習構造族への外挿が不安定になる。第 2 に、第 1 近接のケージ共有環境が厳密に同一である Laves ポリタイプ列（$\mathrm{CS\text{-}II}, \mathrm{C36}, \mathrm{C14}$ 等）を原理的に区別できない。第 3 に、4 員環や 7 員環を含む非 FK 構造や格子欠陥には定義そのものが適用できない。
 
-本研究では、この離散 Regge 曲率の考え方を水分子の水素結合グラフ上に直接定式化し、無遮蔽グラフ Green 関数に基づく歪み指標 $\Sel(\infty)$ を導入する。75 種の FK クラスレート構造に対して、この長距離指標が空骨格エネルギーの主要因を説明できることを示すとともに、従来の局所 VOP モデルとの比較を行う。さらに、非 FK クラスレート、クラスラシル、および 4/7 員環欠陥への外挿テストを通じて、本モデルの適用範囲と限界を明らかにする。
+なぜ単純な 5・6 員環の個数比では空骨格エネルギーを説明できず、また局所 VOP モデルでも多形分離や外挿に限界が生じるのか。その物理的鍵は、双対四面体充填の幾何学と長距離の弾性相互作用にある。3 次元ユークリッド空間 $\mathbb{E}^3$ を正四面体で歪みなく埋める理想平均環サイズは Coxeter の $\qzero = 2\pi/\arccos(1/3) \approx 5.10430$ であり~\cite{coxeter1958}、各 $q$ 員環の角度過不足（離散 Regge 欠損角~\cite{regge1961}）の観点では、平面 5 員環がほぼ無歪み（$+7.36^\circ$）であるのに対し、平面 6 員環は大きな負の欠損角（$-63.17^\circ$）を担う転傾線（disclination line）として振る舞う~\cite{nelson1983,sadoc1999}。第~\ref{sec:methods} 節で示す通り、FK 結晶では大域平均環サイズ $\bar{q}$ が常に $\qzero$ のごく近傍に拘束されるため、5・6 員環の単純な総数比では安定性を説明できない。代わりに空骨格の歪みエネルギーを支配するのは、6 員環転傾線が形成するネットワーク（major skeleton~\cite{frank1958}）の空間的な不均一性と、それが弾性体中に作る長距離弾性場である。
+
+連続体線形弾性論において、転傾線が周囲の弾性体に作る長距離歪みエネルギーは、静電相互作用の調和核 $\nabla^{-2}$ よりも長距離に効く双調和核 $\nabla^{-4}$ を介して結合する~\cite{nelson1983,sadoc1999,kleman2008}。本研究では、この物理像に着想を得て、水素結合グラフのラプラシアン擬似逆行列 $L^+$ のべき乗 $(L^+)^m$ を用いたスカラー曲率弾性指標 $S^{(m)}$ を構築する。まず理論的基盤の整った FK クラスレート 75 構造および大規模準結晶近似結晶 7 構造（最大 $N_w = 9584$）を対象にスペクトル次数 $m$ と汎化性能を系統的に検証し、さらに本枠組みを FK 族に限定せず、非 FK クラスレート、クラスラシル、ゼオライト氷、氷多形、連続ランダムネットワーク、および 4/7 員環トポロジカル欠陥を含むより一般的な 4 配位水ネットワーク全般へ適用することで、トポロジーと歪みエネルギーを結びつける法則の射程と適用限界を定量的に明らかにする。
 
 \section{理論および計算手法}
 \label{sec:methods}
 
-\subsection{角別最短環に基づく Regge 曲率場}
+\subsection{FK 構造の YK 拘束、平坦超平面、および 6 員環転傾線ネットワーク}
 
-水分子を頂点、水素結合を辺とする周期的な 4 配位グラフ $G = (V, E)$ を考える。水分子数を $|V| = N_w$、水素結合数を $|E| = 2N_w$ とする。各水分子 $i \in V$ は 4 つの隣接水分子 $\{n_1, n_2, n_3, n_4\}$ をもち、$\binom{4}{2} = 6$ 個の $\mathrm{O\text{--}O\text{--}O}$ 結合角 $\alpha \in \{1,\dots,6\}$ を形成する。結合角 $\alpha$ をなす隣接対 $(n_a, n_b)$ に対し、頂点 $i$ を除いた部分グラフ $G \setminus \{i\}$ 上での最短経路長を $L_{ab}$ とする。このとき、結合角 $\alpha$ が属する最小環サイズ（双対四面体の辺の次数）は
+FK クラスレート構造は $5^{12}$、$5^{12}6^2$、$5^{12}6^3$、$5^{12}6^4$ の 4 種のケージ（個数 $N_{12}, N_{14}, N_{15}, N_{16}$、総数 $N_{\mathrm{cage}} = \sum_k N_k$）から成る。Yarmolyuk と Kripyakevich~\cite{yarmolyuk1974}は、双対原子（ケージ）の平均配位数 $\bar{Z}$ と 12 配位ケージ比 $N_{12}/N_{\mathrm{cage}}$ の間に線形関係
+\begin{equation}
+  \bar{Z} = \frac{12 N_{12} + 14 N_{14} + 15 N_{15} + 16 N_{16}}{N_{\mathrm{cage}}}
+          = 13.6 - 0.4\,\frac{N_{12}}{N_{\mathrm{cage}}}
+  \label{eq:yk_orig}
+\end{equation}
+が成り立つことを見出した。両辺に $5 N_{\mathrm{cage}}$ を掛けて整理すると、
+\begin{align}
+  5(12N_{12}+14N_{14}+15N_{15}+16N_{16}) + 2N_{12} &= 68(N_{12}+N_{14}+N_{15}+N_{16}) \nonumber \\
+  \Longleftrightarrow\quad -6N_{12} + 2N_{14} + 7N_{15} + 12N_{16} &= 0
+  \label{eq:yk_linear}
+\end{align}
+という整数係数の線形拘束（YK 則）が得られる。一方、各 $F$ 面体ケージは $2F - 4$ 個の頂点をもち、各水分子は 4 つのケージに共有されるため、水分子数保存則 $20N_{12}+24N_{14}+26N_{15}+28N_{16}=4N_w$ が成り立つ。したがって、水 1 分子あたりのケージ密度ベクトル $\boldsymbol{\alpha} = (\alpha_{12}, \alpha_{14}, \alpha_{15}, \alpha_{16})$（$\alpha_k = N_k / N_w$）は 2 本の線形拘束を受け、独立自由度は $4 - 2 = 2$ となる。この結果、任意の FK 構造のケージ密度は 3 基底構造（$\mathrm{CS\text{-}I}, \mathrm{CS\text{-}II}, \mathrm{HS\text{-}I}$）の線形結合 $\boldsymbol{\alpha} = x\boldsymbol{\alpha}^{(\mathrm{CS\text{-}I})} + y\boldsymbol{\alpha}^{(\mathrm{CS\text{-}II})} + z\boldsymbol{\alpha}^{(\mathrm{HS\text{-}I})}$（$x+y+z=1$）として 2 次元平面（YK 平面）上に表され、既知の FK 結晶の大多数はその 3 基底構造を頂点とする三角形領域（$x, y, z \ge 0$；以下、YK 三角形と呼ぶ）の内部または辺上に分布する（本研究の 75 構造中 73 相および準結晶全 7 相；残り 2 相 $\mathrm{Struct64}, \mathrm{Struct76}$ も同一の YK 平面上に位置する）。これに伴い、任意のゲスト条件下で安定化項 $\Delta\mu_c^{(A)}$ も同一の 2 次元平面上に載る~\cite{matsumoto2011}。ゲスト安定化項自体は $\mathrm{kJ\,mol^{-1}}$ のオーダーであるが、この厳密な共面性によって基底構造の線形補間成分が相殺されるため、同一組成や YK 平面内部における多形間の競合（たとえば $\mathrm{TS\text{-}I}$ や準結晶近似結晶の相対安定性）では、数十〜百 $\mathrm{J\,mol^{-1}}$ 規模の空骨格エネルギー $E^{0,(A)}$ の差が決定的な役割を果たす。
+
+次に、FK 構造における環組成と曲率の関係を双対四面体充填の視点から整理する。包接水和物の水素結合ネットワークの双対は、ケージ中心を頂点、多角形面を辺、水分子を四面体とする 3 次元四面体充填であり、水分子が作る $q$ 員環 1 個は双対の 1 本の辺の周囲に $q$ 個の四面体が集まる配置に対応する。正四面体の二面角は $\thetaT = \arccos(1/3) \approx 70.53^\circ$ であるため、3 次元ユークリッド空間 $\mathbb{E}^3$ を歪みなく埋める Coxeter 理想平均環サイズは $\qzero = 2\pi/\thetaT \approx 5.10430$ となる~\cite{coxeter1958}。現実の平面環では二面角の総和が $360^\circ$ から過不足を生じ、5 員環では $5\thetaT = 352.64^\circ$ と $+7.36^\circ$ だけわずかに不足する一方、6 員環では $6\thetaT = 423.17^\circ$ と $-63.17^\circ$ もの大きな角度過剰が生じる。すなわち、局所的に最も歪みの小さい 5 員環（正十二面体ケージ $5^{12}$）だけでは平坦な $\mathbb{E}^3$ を隙間なく埋め尽くすことができず（曲がった 3 次元球面 $S^3$ 上の正 120 胞体でのみ無歪みで閉じる）、これが四面体充填に内在する幾何学的フラストレーション（geometrical frustration）の本質である~\cite{nelson1983,sadoc1999}。多面体充填において辺の周囲の角度過不足 $\delta_q = 2\pi - q\thetaT$ で離散曲率を表す考え方は離散 Regge 欠損角~\cite{regge1961}と呼ばれ、5 員環の正の曲率を打ち消して平坦空間を実現するために注入される負の曲率の 6 員環は、結晶力学における線欠陥の一種である負の転傾線（disclination line）とみなすことができる~\cite{nelson1983,sadoc1999}。
+
+FK 構造では各面が 2 つのケージに共有されるため、5 員環と 6 員環の総数は $N_5 = 6(N_{12}+N_{14}+N_{15}+N_{16})$、$N_6 = N_{14} + \frac{3}{2}N_{15} + 2N_{16}$ で与えられる。大域平均環サイズ $\bar{q} = (5N_5 + 6N_6)/(N_5 + N_6)$ が理想値 $\qzero$ に厳密に一致する「曲率ゼロ超平面」は $(5-\qzero)N_5 + (6-\qzero)N_6 = 0$ であり、$(\qzero - 5)$ で割って $N_{12}$ の係数を $-6$ に規格化すると、
+\begin{equation}
+  -6 N_{12} + 2.588 N_{14} + 6.882 N_{15} + 11.176 N_{16} = 0
+  \label{eq:coxeter_flat}
+\end{equation}
+となる。この計量的な平坦超平面は整数係数の YK 拘束~\eqref{eq:yk_linear} に極めて近接しており、式~\eqref{eq:coxeter_flat} の左辺は $\mathrm{CS\text{-}I}$ で $+3.53$（$\bar{q}-\qzero = +0.0068$）、$\mathrm{HS\text{-}I}$ で $+1.88$（$+0.0021$）と正であるのに対し、$\mathrm{CS\text{-}II}$ では $-6.60$（$-0.0043$）と負になる。すなわち、平坦超平面~\eqref{eq:coxeter_flat} と YK 平面の交線（$\bar{q} = \qzero$）は、YK 平面上で $\mathrm{CS\text{-}II}$ と $\mathrm{CS\text{-}I}$--$\mathrm{HS\text{-}I}$ 辺を分断する直線として YK 三角形の内部を横切っている。この事実は、FK 結晶では大域平均曲率のズレ（すなわち 5・6 員環の個数比の変動）自体が常に微小であることを意味し、Nguyen と Molinero~\cite{nguyen2013}が見出した「5・6 員環比と空骨格安定性の無相関」に幾何学的な説明を与える。
+
+一方、6 員環を共有する隣接大ケージの中心どうしを結んだ連結網（Frank と Kasper が major skeleton と名付けた転傾線ネットワーク~\cite{frank1958}）の空間配置は構造ごとに大きく異なる（図~\ref{fig:major_skeleton}）。すなわち、$\mathrm{CS\text{-}II}$ では 4 配位の $5^{12}6^4$ ケージがダイヤモンド型の 3 次元均質網目を、$\mathrm{CS\text{-}I}$ では 2 配位の $5^{12}6^2$ ケージが互いに交わらない 3 方向の 1 次元直線鎖を、$\mathrm{HS\text{-}I}$ では 3 配位の $5^{12}6^3$ ケージが高密度な 2 次元平面網目（および層間を貫く 2 配位 $5^{12}6^2$ ケージの垂直 1 次元鎖）を形成する。したがって、FK 多形間の歪みエネルギー差は平均曲率の大小ではなく、幾何学的フラストレーションを打ち消す 6 員環転傾線ネットワークの空間的な不均一性と、局所的に打ち消しきれずに残る曲率の偏りが弾性体中に作る長距離の残留歪み場に支配されていると考えられる。
+
+\begin{figure}[tb]
+  \centering
+  \includegraphics[width=0.99\linewidth]{../figures/major_skeleton_disclinations.png}
+  \caption{3 基底 FK 構造（(a) $\mathrm{CS\text{-}II}$、(b) $\mathrm{CS\text{-}I}$、(c) $\mathrm{HS\text{-}I}$）における 6 員環転傾線ネットワーク（major skeleton）。緩和済み mW 構造（一辺 $20.5\,\text{\AA}$ の立方体領域）から抽出した水素結合ネットワーク（淡青灰色細線）、6 員環面（淡色半透明の六角形）、および 6 員環の中心を貫いて隣接大ケージ中心を結ぶ major skeleton（太線）を示す。転傾線が 3 次元均質に分散する $\mathrm{CS\text{-}II}$ から、1 次元直線鎖の $\mathrm{CS\text{-}I}$、高密度 2 次元平面網目の $\mathrm{HS\text{-}I}$ へと局在化が強まるにつれて双調和歪み指標 $\Sbih(\infty)$ と空骨格エネルギー $E^0$ が増大する。}
+  \label{fig:major_skeleton}
+\end{figure}
+
+\subsection{角別最短環に基づく Regge 曲率場と面外パッカリング}
+
+水分子を頂点、水素結合を辺とする連結かつ周期的な 4 配位グラフ $G = (V, E)$ を考える（$|V| = N_w$、$|E| = 2N_w$）。各水分子 $i \in V$ は 4 つの隣接水分子 $\{n_1, n_2, n_3, n_4\}$ をもち、$\binom{4}{2} = 6$ 個の $\mathrm{O\text{--}O\text{--}O}$ 結合角 $\alpha \in \{1,\dots,6\}$ を形成する。結合角 $\alpha$ をなす隣接対 $(n_a, n_b)$ に対し、頂点 $i$ を除いた部分グラフ $G \setminus \{i\}$ 上での最短経路長を $L_{ab}$ とすると、King の環規定~\cite{king1967}に基づく結合角 $\alpha$ の最小環サイズは
 \begin{equation}
   q_{i,\alpha} = L_{ab} + 2
   \label{eq:angle_ring}
 \end{equation}
-で与えられる。FK 構造ではすべての結合角が 5 員環または 6 員環に属するため、式~\eqref{eq:angle_ring} は多面体ケージの面と厳密に一致する。同時に、この定義は 4 員環や 7 員環を含む任意の 4 配位ネットワークにもそのまま適用できる。
+で与えられる（同長の最短経路が複数ある場合もサイズ $q_{i,\alpha}$ は一意に定まる）。FK 構造ではすべての結合角がただ 1 枚の 5 員環または 6 員環に属するため、式~\eqref{eq:angle_ring} は多面体ケージの面と厳密に一致し、同時に 4 員環や 7 員環以上を含む任意の 4 配位ネットワークへそのまま一般化できる。
 
-サイズ $q$ の環が担う離散 Regge 欠損角（単位：$\mathrm{rad}$）は
+サイズ $q$ の平面環が担う離散 Regge 欠損角（単位：$\mathrm{rad}$）は
 \begin{equation}
   \delta_q = 2\pi - q\,\thetaT = (\qzero - q)\,\thetaT, \qquad
   \thetaT = \arccos\!\left(\frac{1}{3}\right), \quad \qzero = \frac{2\pi}{\thetaT} \approx 5.10430
   \label{eq:regge_deficit}
 \end{equation}
-である。具体的な値は、$q=4$ で $+77.88^\circ$、$q=5$ で $+7.36^\circ$、$q=6$ で $-63.17^\circ$、$q=7$ で $-133.70^\circ$ となる。各水分子 $i$ の局所平均曲率 $\kappa_i$ および平均値を差し引いた中心化曲率場 $\kappa_{c,i}$ を次式で定義する：
+である（$q=4$ で $+77.88^\circ$、$q=5$ で $+7.36^\circ$、$q=6$ で $-63.17^\circ$、$q=7$ で $-133.70^\circ$）。各水分子 $i$ の局所スカラー曲率 $\kappa_i$ および中心化曲率場 $\kappa_{c,i}$ を次式で定義し、全水分子にわたる $N_w$ 次元列ベクトルを $\kappac = (\kappa_{c,1}, \dots, \kappa_{c,N_w})^\top \in \mathbb{R}^{N_w}$ とする：
 \begin{equation}
   \kappa_i = \frac{1}{6}\sum_{\alpha=1}^{6} \delta_{q_{i,\alpha}}, \qquad
   \kappa_{c,i} = \kappa_i - \bar{\kappa}, \qquad
   \bar{\kappa} = \frac{1}{N_w}\sum_{i=1}^{N_w} \kappa_i.
   \label{eq:kappa_field}
 \end{equation}
+なお式~\eqref{eq:regge_deficit} が $q$ に関して線形であるため、頂点 $i$ における結合角平均環サイズ $\bar{q}_i = \frac{1}{6}\sum_{\alpha=1}^6 q_{i,\alpha}$ と全頂点平均 $\bar{q}_{\mathrm{ang}} = \frac{1}{N_w}\sum_i \bar{q}_i$ を用いれば、中心化曲率場では基準値 $\qzero$ が厳密に相殺し $\kappa_{c,i} = -\thetaT(\bar{q}_i - \bar{q}_{\mathrm{ang}})$ となる。また、同一頂点上で異符号の欠損角が相殺する効果を検出するため、符号相殺を起こさない角度平均の頂点内環歪みを
+\begin{equation}
+  \dqang = \frac{1}{6N_w}\sum_{i=1}^{N_w}\sum_{\alpha=1}^{6} \delta_{q_{i,\alpha}}^2
+  \label{eq:dq2_ang}
+\end{equation}
+と定義する。さらに、緩和後の 3 次元座標から各 $q$ 員最小環の頂点座標 $\mathbf{r}_1, \dots, \mathbf{r}_q \in \mathbb{R}^3$ を最小像規約に沿って連続に展開し、重心 $\bar{\mathbf{r}} = \frac{1}{q}\sum_{k=1}^q \mathbf{r}_k$ を引いた中心化座標 $\tilde{\mathbf{r}}_k = \mathbf{r}_k - \bar{\mathbf{r}}$ に対し、最小二乗最適平面（単位法線ベクトル $\mathbf{n}$）からの垂直距離の二乗平均平方根
+\begin{equation}
+  \zrms = \min_{\|\mathbf{n}\|=1}\sqrt{\frac{1}{q}\sum_{k=1}^{q}\left(\tilde{\mathbf{r}}_k \cdot \mathbf{n}\right)^2}
+        = \frac{\sigma_{\min}(R)}{\sqrt{q}}
+  \label{eq:zrms}
+\end{equation}
+を算出することで、環の面外パッカリング（非平面度、単位：$\text{\AA}$）を直接定量化した。ここで $R = [\tilde{\mathbf{r}}_1, \dots, \tilde{\mathbf{r}}_q]^\top \in \mathbb{R}^{q\times 3}$ であり、$\sigma_{\min}(R)$ はその最小特異値である。
 
-\subsection{グラフ Green 関数による長距離弾性指標}
+\subsection{双調和および一般化グラフ・ラプラシアン弾性指標}
 
-連続体弾性論では、曲率欠陥密度 $\rho_c(\mathbf{r})$ が 3 次元ユークリッド空間に作る弾性エネルギーは、逆ラプラシアン $(-\nabla^2)^{-1}$ を核とする二次形式 $\int \rho_c (-\nabla^2)^{-1} \rho_c\,d^3r$ で表される~\cite{nelson1983,sadoc1999}。この離散対応物を水素結合グラフ $G$ 上に構築するため、グラフ・ラプラシアン $L = 4I - A$（$A$ は隣接行列）を導入し、曲率場 $\kappac$ のモーメントを次のように定義する：
-\begin{align}
-  \Sloc &= \frac{1}{N_w}\,\kappac^\top \kappac, \label{eq:sloc} \\
-  \Sgrad &= \frac{1}{N_w}\,\kappac^\top L \kappac = \frac{1}{N_w}\sum_{(i,j)\in E}(\kappa_i - \kappa_j)^2, \label{eq:sgrad} \\
-  \Sel(\xi) &= \frac{1}{N_w}\,\kappac^\top \left(L + \xi^{-2} I\right)^{-1} \kappac, \label{eq:sel_xi} \\
-  \Sel(\infty) &= \frac{1}{N_w}\,\kappac^\top L^{+} \kappac. \label{eq:sel_inf}
-\end{align}
-ここで $\Sloc$ は局所曲率の分散、$\Sgrad$ は隣接水分子間の曲率勾配エネルギー、$\Sel(\xi)$ は遮蔽長 $\xi$ をもつグラフ Green 関数による弾性指標である。無遮蔽極限 $\Sel(\infty)$ に現れる $L^+$ は零和部分空間上の Moore--Penrose 擬似逆行列であり、数値計算では $\xi^{-2} = 10^{-6}$ を加えた疎線形方程式を解いた後に定数成分を除去して評価した。また、大域的な平均環サイズ $\bar{q}$ の理想値からのズレ $q_{\mathrm{diff}} = \bar{q} - \qzero$ および $\Sglob = q_{\mathrm{diff}}^2$ も算出する。さらに、4 員環と 6 員環が混在する非 FK 構造の局所歪みを評価するため、符号相殺を起こさない二乗平均の頂点内環歪み $\langle\delta_q^2\rangle$ も定義する。
+転傾線が周囲の格子に作る歪みエネルギーの形は、静電学との対比から直感的に理解できる。静電学では、電荷密度 $\rho$ がポアソン方程式 $-\nabla^2\varphi = \rho$ に従って電位 $\varphi$ を作り、静電エネルギーは電場 $\nabla\varphi$ の二乗積分 $\int |\nabla\varphi|^2\,dV = \int \rho(-\nabla^2)^{-1}\rho\,dV$、すなわち 2 階の逆演算子（調和核 $\nabla^{-2}$）で表される。一方、連続体線形弾性論では、角度の食い違い（転傾密度 $\eta$）が源となって、周囲の弾性歪み場 $\varepsilon$ 自体がポアソン型の方程式 $-\nabla^2\varepsilon \propto \eta$ に従って広がる（厳密には応力関数 $\chi$ の双調和方程式 $\nabla^4\chi \propto \eta$ と不適合テンソル $\eta_{ij}$ で記述される~\cite{nelson1983,sadoc1999,kleman2008}）。線形弾性エネルギーは歪みの二乗積分 $E_{\mathrm{el}} \propto \int \varepsilon^2\,dV$ に比例するため、$\varepsilon \propto (-\nabla^2)^{-1}\eta$ を代入すると $E_{\mathrm{el}} \propto \int \eta\,\nabla^{-4}\eta\,dV$ となり、2 階ではなく 4 階の双調和核 $\nabla^{-4}$ が自然に現れる。つまり、転傾線が空間的に偏って分布するほど周囲に広がる歪み場 $\varepsilon$ が大きく蓄積し、長波長の不均一性ほど強い弾性ペナルティを受ける。
 
-\subsection{構造データセットとエネルギー計算}
+厳密なテンソル構造を直接離散化する代わりに、本研究では式~\eqref{eq:kappa_field} で定義した離散曲率ベクトル $\kappac = (\kappa_{c,1},\dots,\kappa_{c,N_w})^\top \in \mathbb{R}^{N_w}$ と、水素結合グラフ・ラプラシアン $L = 4I - A \in \mathbb{R}^{N_w \times N_w}$（$A$ は水分子間の隣接行列、連続体の $-\nabla^2$ に対応）を用いる。連結グラフにおいて $L$ は実対称半正定値であり、定数モードに対応する固有値 $\lambda_1 = 0$（$\mathbf{u}_1 = \mathbf{1}/\sqrt{N_w}$）を除く正の固有値 $0 < \lambda_2 \le \dots \le \lambda_{N_w}$ と正規直交固有ベクトル $\{\mathbf{u}_k\}$ をもつ。これに対し、零空間（$\mathbf{u}_1$）を除いた Moore--Penrose 擬似逆行列 $L^+ = \sum_{k=2}^{N_w} \lambda_k^{-1}\mathbf{u}_k\mathbf{u}_k^\top$ を用いて、現象論的スカラー・グラフ弾性指標族を次式で定義する（ただし $m=-1$ では $(L^+)^{-1} \equiv L$、$m=0$ では $(L^+)^0 \equiv I$ とする）：
+\begin{equation}
+  S^{(m)} = \frac{1}{N_w}\,\kappac^\top (L^+)^m \kappac
+          = \frac{1}{N_w}\sum_{k=2}^{N_w} \frac{(\mathbf{u}_k^\top \kappac)^2}{\lambda_k^m}
+          \qquad (m \in \{-1, 0, 1, 2, 3, 4\}).
+  \label{eq:spectral_family}
+\end{equation}
+式~\eqref{eq:spectral_family} の固有モード表示から明らかなように、次数 $m$ は長波長モード（小さい固有値 $\lambda_k$）に対する重み付け $\lambda_k^{-m}$ を決める。すなわち、$m = -1$ は隣接分子間の曲率差を強調する勾配エネルギー $\Sgrad = \frac{1}{N_w}\kappac^\top L \kappac$、$m = 0$ は全モードを等重みにした局所分散 $\Sloc = \frac{1}{N_w}\|\kappac\|_2^2$、$m = 1$ は静電型の調和（$\nabla^{-2}$ 型）指標 $\Sel(\infty) = \frac{1}{N_w}\kappac^\top L^+ \kappac$、そして $m = 2$ は双調和（$\nabla^{-4}$ 型）弾性指標
+\begin{equation}
+  \Sbih(\infty) \equiv S^{(2)} = \frac{1}{N_w}\,\kappac^\top (L^+)^2 \kappac = \frac{1}{N_w}\,\|\boldsymbol{\phi}\|_2^2, \qquad L\boldsymbol{\phi} = \kappac,\quad \mathbf{1}^\top\boldsymbol{\phi} = 0
+  \label{eq:sbih_inf}
+\end{equation}
+である。ここで $\boldsymbol{\phi} = L^+\kappac$ は、離散曲率 $\kappac$ を源として水素結合グラフ上に広がる実効的な弾性歪み場（連続体の $\varepsilon \propto (-\nabla^2)^{-1}\eta$）に対応し、その二乗平均が $\Sbih(\infty)$ を与える。実際の数値計算では密行列 $L^+$ を陽に構成する必要はなく、$\kappac \perp \mathbf{1}$ であることを利用して 1 頂点を固定（$\tilde{\phi}_0 = 0$）した $(N_w-1)$ 次元の疎な正定値連立一次方程式 $L_{\mathrm{red}}\tilde{\boldsymbol{\phi}}_{\mathrm{red}} = \boldsymbol{\kappa}_{c,\mathrm{red}}$ を疎直接法で解き、平均値を差し引いて $\boldsymbol{\phi} = \tilde{\boldsymbol{\phi}} - \bar{\tilde{\phi}}\mathbf{1}$ を求める（相対残差 $<10^{-10}$、正則化パラメータ不要）。この 1 回の連立方程式解法から $S^{(1)} = \frac{1}{N_w}\kappac^\top\boldsymbol{\phi}$ と $S^{(2)} = \frac{1}{N_w}\|\boldsymbol{\phi}\|_2^2$ が直ちに得られ、同じ解法を $\boldsymbol{\phi}$ にもう一度適用して $\boldsymbol{\psi} = L^+\boldsymbol{\phi}$ を求めれば $S^{(3)} = \frac{1}{N_w}\boldsymbol{\phi}^\top\boldsymbol{\psi}$ と $S^{(4)} = \frac{1}{N_w}\|\boldsymbol{\psi}\|_2^2$ も同様に算出できる。周期結晶の任意のスーパーセル複製に対して周期解 $\boldsymbol{\phi}$ は不変であるため、すべての $S^{(m)}$ は単位胞の取り方に依らず厳密にスーパーセル不変である。さらに有限遮蔽長 $\xi$（グラフ距離単位）をもつ遮蔽版として
+\begin{equation}
+  \Sel(\xi) = \frac{1}{N_w}\,\kappac^\top (L + \xi^{-2} I)^{-1} \kappac, \qquad
+  \Sbih(\xi) = \frac{1}{N_w}\,\kappac^\top (L + \xi^{-2} I)^{-2} \kappac
+  \label{eq:screened}
+\end{equation}
+も併せて評価した。比較のため、環本数平均の大域環サイズ $\bar{q}$（2.2 節の結合角平均 $\bar{q}_{\mathrm{ang}}$ とは区別し、一般構造では $N_q = \mathrm{count}(q)/q$ から算出）のズレ $q_{\mathrm{diff}} = \bar{q} - \qzero$、その二乗 $\Sglob = q_{\mathrm{diff}}^2$、およびグラフ最短距離 $d$ にある頂点対の集合 $P_d$ に対する殻別曲率相関 $C_\kappa(d) = \frac{1}{|P_d|}\sum_{(i,j)\in P_d}\kappa_{c,i}\kappa_{c,j}$ も算出した。
 
-構造の生成にはすべて \texttt{GenIce3}~\cite{matsumoto2018} を用いた。評価対象は以下の 3 系統である。
+\subsection{水モデル、データセットおよび検証プロトコル}
+
+エネルギー緩和には 2 種類の水モデルを用いた。単原子水モデル mW~\cite{molinero2009} では LAMMPS（29 Aug 2024）~\cite{thompson2022}を用い、Stillinger--Weber ポテンシャル下で多段階共役勾配法によるフル三斜晶 0~K 緩和（\texttt{box/relax tri 0.0}、エネルギーおよび力の収束許容値 $10^{-13}$）を実施した。厳密な Abascal (2005) TIP4P/Ice モデル~\cite{abascal2005}（$d_{\mathrm{OM}} = 0.1577\,\text{\AA}$）では GROMACS~\cite{abraham2015}を用い、GenIce2~\cite{matsumoto2018} で生成したゼロ双極子プロトン無秩序配置（$N_w \ge 240$、セル高さ $\ge 2.15\,\mathrm{nm}$）に対し、10~K 異方 NPT（20~ps）から 0.5~K への異方冷却（10~ps）を経て最急降下法（最大力許容値 $1.0\,\mathrm{kJ\,mol^{-1}\,nm^{-1}}$、Verlet カットオフ、PME 静電カットオフ $1.0\,\mathrm{nm}$・6 次補間・グリッド間隔 $0.10\,\mathrm{nm}$、LJ カットオフ $1.0\,\mathrm{nm}$・長距離分散補正あり）で 0~K 極小構造を得た。水素無秩序配置のばらつきを評価した複数シード計算（13 構造、各 2--3 配置）では、標準誤差の中央値が $2.31\,\mathrm{J\,mol^{-1}}$（平均 $2.49$、最大 $8.11\,\mathrm{J\,mol^{-1}}$）であり、回帰モデルの誤差（$\sim 100\,\mathrm{J\,mol^{-1}}$）より 1 桁以上小さいことを確認した。水素結合グラフは $\mathrm{O\text{--}O}$ カットオフ $3.35\,\text{\AA}$ で構築した（FK 75 相および準結晶 7 相はすべて $3.35\,\text{\AA}$ で厳密に 4 配位；非 FK の一部では $3.15$--$3.65\,\text{\AA}$ のフォールバックを許容）。
+
+これらの水モデルを用いて、以下の 4 系統の 4 配位構造群を評価した。
 
 \begin{enumerate}
-  \item \textbf{FK クラスレート 75 構造}：GenIce に収録された空間フラーレン構造から重複を除いた 75 種のユニークなトポロジー（$\mathrm{CS\text{-}I}$、$\mathrm{CS\text{-}II}$、$\mathrm{HS\text{-}I}$、$\mathrm{TS\text{-}I}$、$\mathrm{Hcomp}$、$\mathrm{C14}$、$\mathrm{C36}$、$\mathrm{FK6layers}$、$\mathrm{FK9layers}$、$\mu$、$Z$、$T$、$p\sigma$、および $\mathrm{Struct01}$--$\mathrm{Struct84}$ の独立相）を対象とした。水モデルには、単原子モデル mW~\cite{molinero2009}（LAMMPS によるフル三斜晶 0~K 緩和；4 配位を保持した 74 相、$\mathrm{Struct52}$ のみ mW で崩壊）と、厳密な Abascal (2005) TIP4P/Ice モデル~\cite{abascal2005}（$d_{\mathrm{OM}} = 0.1577\,\text{\AA}$、フル異方 0~K 緩和；全 75 相が 4 配位を保持）の 2 種を用いた。
-  \item \textbf{非 FK 構造群}：\texttt{GenIce3} から非 FK クラスレート $\mathrm{HS3}$（sH 型：$5^{12} + 4^3 5^6 6^3 + 5^{12}6^8$）、空間フラーレン $\mathrm{HS2}$・$\mathrm{zra\text{-}d}$、クラスラシル $\mathrm{NON}$・$\mathrm{DDR}$・$\mathrm{SGT}$、ゼオライト氷 $\mathrm{SOD}$（$4^6 6^8$）、氷多形 $\mathrm{ice0}$・$\mathrm{ice17}$・$\mathrm{Ih}$・$\mathrm{Ic}$、および連続ランダムネットワーク $\mathrm{CRN1}$・$\mathrm{CRN2}$（$N_w=1000$）を生成し、mW でフル三斜晶 0~K 緩和を行った。
-  \item \textbf{FK 結晶中の 4/7 員環欠陥}：緩和済みの $\mathrm{CS\text{-}II}$（$N_w=1088$）、$\mathrm{TS\text{-}I}$（$N_w=344$）、$\mathrm{HS\text{-}I}$（$N_w=320$）に対し、4 原子鎖 $a\text{--}b\text{--}c\text{--}d$ の結合を $a\text{--}c$ と $b\text{--}d$ に組み替える Wooten--Winer--Weaire（WWW）操作~\cite{wooten1985}を適用した。この操作はすべての水分子の 4 配位を保ったまま 4 員環と 7 員環を生成する。mW 緩和後に 4 配位保持を確認し、欠陥生成エネルギー $E_{\mathrm{def}} = N_w (E_{\mathrm{def}}^0 - E_{\mathrm{host}}^0)$ を求めた。
+  \item \textbf{FK クラスレート 75 構造（訓練・交差検証）}：GenIce2~\cite{matsumoto2018} に収録された空間フラーレンから重複を除いた 75 種の独立トポロジー（$N_w = 40$--$920$；$\mathrm{CS\text{-}I}$、$\mathrm{CS\text{-}II}$、$\mathrm{HS\text{-}I}$、$\mathrm{TS\text{-}I}$、$\mathrm{Hcomp}$、$\mathrm{C14}$、$\mathrm{C36}$、$\mathrm{FK6layers}$、$\mathrm{FK9layers}$、$\mu$、$Z$、$T$、$p\sigma$、および $\mathrm{Struct02}$--$\mathrm{Struct84}$ の独立相）。TIP4P/Ice では全 75 相が 4 配位を保持し、mW では $\mathrm{Struct52}$ のみ崩壊して 74 相が 4 配位を保持した。
+  \item \textbf{大規模準結晶近似結晶 7 構造（独立ホールドアウト検証）}：訓練に一切使用しない大規模 FK 周期構造として、10 回対称 Cockayne タイリング~\cite{cockayne1995}に基づく近似結晶 3 相（$\mathrm{L3}, \mathrm{L3b}$: $N_w = 1272$、$\mathrm{L5}$: $N_w = 3328$）および 12 回対称 Stampfli タイリング~\cite{stampfli1986,sadoc2017}に基づく近似結晶 4 相（$\mathrm{sq1}$: $N_w = 1284$、$\mathrm{tr1\_0def}$: $N_w = 2224$、$\mathrm{S1\_0def}, \mathrm{S1\_alt}$: $N_w = 9584$）を用いた。
+  \item \textbf{非 FK 構造群（適用限界の診断）}：\texttt{GenIce3}（v3.0a3）~\cite{matsumoto2026genice3}により空間フラーレン $\mathrm{zra\text{-}d}$、非 FK クラスレート $\mathrm{HS3}$（sH 型）、クラスラシル $\mathrm{NON}$・$\mathrm{SGT}$・$\mathrm{DDR}$、ゼオライト氷 $\mathrm{SOD}$（$4^6 6^8$）、氷多形 $\mathrm{ice0}$・$\mathrm{ice17}$・$\mathrm{Ih}$・$\mathrm{Ic}$、および 4 配位ネットワーク形成物質の代表的なアモルファス模型である連続ランダムネットワーク（Continuous Random Network, CRN）$\mathrm{CRN1}$・$\mathrm{CRN2}$（$N_w = 1000$；周期境界条件下ですべての頂点が厳密に 4 配位を保ちつつ結合角が正四面体角 $\arccos(-1/3) \approx 109.47^\circ$［$\pi - \thetaT$］に近づくよう結合組替え法で人工生成された構造~\cite{mousseau2001}）の計 12 相を生成し、mW で緩和した。
+  \item \textbf{FK 結晶中の多サイト 4/7 員環 WWW 欠陥}：4 種の FK ホストについて、すべてのセル高さが $40\,\text{\AA}$ 以上となるよう寸法を揃えた大規模スーパーセル（$\mathrm{CS\text{-}I}$: $N_w=2944$［最小セル高さ $46.4\,\text{\AA}$］、$\mathrm{CS\text{-}II}$: $3672$［$50.1\,\text{\AA}$］、$\mathrm{TS\text{-}I}$: $2752$［$44.8\,\text{\AA}$］、$\mathrm{HS\text{-}I}$: $2560$［$40.1\,\text{\AA}$］）を構築した。基本セル上で 4 原子鎖 $a\text{--}b\text{--}c\text{--}d$ を局所距離と隣接 6 員環数により対称・位相クラスに分類し、互いに非等価な複数クラスを大規模スーパーセルへ写像して Wooten--Winer--Weaire（WWW）結合組替え操作~\cite{wooten1985}を適用した。mW 緩和後に 4 配位保持と 4/7 員環生成を確認し、重複トポロジーを除いて $\mathrm{CS\text{-}I}$（$n=3$）、$\mathrm{CS\text{-}II}$（$n=2$）、$\mathrm{TS\text{-}I}$（$n=8$）、$\mathrm{HS\text{-}I}$（$n=3$）の計 16 個の独立欠陥を得た。さらに周期像間相互作用を評価するため、全 4 ホスト（$\mathrm{CS\text{-}I}$: $368 \to 2944$、$\mathrm{CS\text{-}II}$: $136 \to 1088 \to 3672$、$\mathrm{TS\text{-}I}$: $344 \to 688 \to 2752$、$\mathrm{HS\text{-}I}$: $320 \to 640 \to 2560$）で同一局所欠陥のスーパーセル収束検証を行った。
 \end{enumerate}
 
-局所モデルの比較対象として、同一の FK 構造群に対し、活性 30 種の VOP 頻度ベクトルによる中心化 Ridge 回帰（解析的 LOO-CV で正則化パラメータ $\alpha$ を最適化）を評価した。
+回帰モデルの汎化性能は、解析的 1 個抜き交差検証（LOO-CV RMSE および予測決定係数 $Q^2 = 1 - \sum e_{\mathrm{LOO}}^2 / \sum (y - \bar{y})^2$）、正則化係数 $\alpha$ を各分割内で再選択する入れ子 LOO-CV、および近縁構造間の情報漏洩を防ぐための14 グループ 1 族抜き交差検証（LOGO-CV）によって評価した。14 グループは 30 次元 VOP ベクトル間のユークリッド距離による平均連結階層クラスタリング（閾値 $0.25$；Laves 5 相は同一クラスタ、$\mathrm{TS\text{-}I}$ と $\mathrm{Hcomp}$ も同一クラスタに集約）で定義した。また TIP4P/Ice では高歪み外れ値 $\mathrm{Struct52}$（$-65.17\,\mathrm{kJ\,mol^{-1}}$）を含む 75 相と除外した 74 相の双方を報告し、比較のため探索的に検討した全モデル群（A1--A4, B1--B4, C1--C2）も付録に完全開示する。
 
-\section{結果 I：FK クラスレート 75 構造における長距離弾性}
+\section{結果 I：FK クラスレート 75 構造および準結晶近似結晶 7 構造における双調和弾性}
 \label{sec:results_fk}
 
-\subsection{遮蔽長 $\xi$ とエネルギー相関の依存性}
+\subsection{スペクトル次数 $m=2$（双調和核 $\nabla^{-4}$）における鋭い相関極大}
 
-図~\ref{fig:fk_bench}(a) に、単独指標 $\Sel(\xi)$ と空骨格エネルギー $E^0$ との Pearson 相関係数 $r$ の遮蔽長 $\xi$ 依存性を示す。局所分散 $\Sloc$（$\xi = 0$）単独では $r = 0.24$（mW）および $r = 0.23$（TIP4P/Ice）と相関が弱い。また、YK 平面の線形補間からの過剰エネルギー $\Delta E_{\mathrm{excess}} = E^0 - (x E_{\mathrm{CS\text{-}I}}^0 + y E_{\mathrm{CS\text{-}II}}^0 + z E_{\mathrm{HS\text{-}I}}^0)$ に対しては $r = -0.01$ であり、ほぼ無相関である。
+図~\ref{fig:fk_bench}(a) に、単独指標 $S^{(m)} = \frac{1}{N_w}\kappac^\top (L^+)^m \kappac$ と空骨格エネルギー $E^0$ および YK 平面からの過剰エネルギー $\Delta E_{\mathrm{excess}} = E^0 - (x E_{\mathrm{CS\text{-}I}}^0 + y E_{\mathrm{CS\text{-}II}}^0 + z E_{\mathrm{HS\text{-}I}}^0)$ との Pearson 相関係数 $r$（ブートストラップ 5000 回による 95\% 信頼区間付き）を、スペクトル次数 $m \in \{-1, 0, 1, 2, 3, 4\}$ に対して示す。
 
-これに対し、$\xi$ を $0.5$ から $\infty$ へ大きくすると、相関係数は両水モデルで単調に増加し、無遮蔽極限 $\Sel(\infty)$ で最大値 $r = 0.765$（mW）および $r = 0.790$（TIP4P/Ice）に達する。この値は、従来の立体角ミスマッチ $(\Omega_{\mathrm{sum}} - 4\pi)^2$ による相関（$r = 0.56$）を大きく上回る。したがって、FK クラスレートの格子歪みは第 1 近接の局所環境ではなく、転傾線ネットワークが作る長距離の無遮蔽弾性場（$\nabla^{-2}$）に支配されている。
+\begin{figure}[tb]
+  \centering
+  \includegraphics[width=0.98\linewidth]{../figures/regge_strain_benchmark.png}
+  \caption{FK クラスレート 75 構造および大規模準結晶近似結晶 7 構造（$N_w \le 9584$）に対する双調和 Regge--Green 指標の検証。(a) スペクトル次数 $m$ に対する単独相関係数 $r$（95\% ブートストラップ信頼区間付き）。双調和次数 $m=2$（$\nabla^{-4}$）に鋭い極大が現れる。(b) 無遮蔽双調和指標 $\Sbih(\infty)$ と mW 空骨格エネルギー $E^0$ の関係。Laves ポリタイプ列、$\mathrm{CS\text{-}I}$--$\mathrm{HS\text{-}I}$ 弦下の $\mathrm{TS\text{-}I}$・$\mathrm{Hcomp}$、および未学習の準結晶 7 相を重ねて示す。(c) ハイパーパラメータを持たない 1 変数 $\Sbih(\infty)$ モデルの TIP4P/Ice パリティプロット（$\mathrm{Struct52}$ を含む全 75 FK 相で訓練した値［表~\ref{tab:fk_bench} は $\mathrm{Struct52}$ 除外の 74 相訓練］＋準結晶 7 相）。(d) LOO-CV および 14 グループ LOGO-CV による汎化誤差の比較。}
+  \label{fig:fk_bench}
+\end{figure}
 
-\subsection{Laves ポリタイプの分離と $\mathrm{TS\text{-}I}$ の曲率遮蔽}
+局所分散 $S^{(0)} = \Sloc$ は $E^0$ に対して $r = +0.237$（mW）、$+0.230$（TIP4P/Ice 全 75 相）、$\Delta E_{\mathrm{excess}}$ に対してほぼ無相関（$-0.006$ / $+0.036$）である。調和核 $m=1$（$\Sel(\infty), \nabla^{-2}$）では $r = +0.765$（mW、95\%CI $[0.645, 0.865]$）、$+0.791$（TIP4P/Ice 全 75 相、$[0.698, 0.865]$）へ上昇するが、$\Delta E_{\mathrm{excess}}$ との相関は $+0.585$（mW）、$+0.642$（TIP4P/Ice 全 75 相）に留まる。
 
-図~\ref{fig:fk_bench}(b) に、$\Sel(\infty)$ と mW 空骨格エネルギー $E^0$ の関係を示す。$\Sel(\infty)$ は、局所モデルでは区別できない 2 つの構造序列をパラメータなしで説明する。
+これに対し、双調和次数 $m=2$（$\Sbih(\infty), \nabla^{-4}$）で相関係数は劇的に上昇し、鋭い極大をとる：$E^0$ に対して mW（74 相）で $r = +0.916$（$[0.862, 0.960]$）、TIP4P/Ice（全 75 相）で $+0.953$（$[0.896, 0.982]$）、外れ値 $\mathrm{Struct52}$ を除いた TIP4P/Ice（74 相）でも $+0.929$（$[0.885, 0.967]$）に達し、$\Delta E_{\mathrm{excess}}$ でも $+0.864$（mW）、$+0.918$（TIP4P/Ice 全 75 相）と高い相関を示す。さらに高次の $m=3$（$\nabla^{-6}$：$r = 0.596$ / $0.729$）や $m=4$（$\nabla^{-8}$：$r = 0.330$ / $0.437$）では相関が急速に低下する。95\% 信頼区間が $m=1$ および $m=3$ と分離した鋭い極大が $m=2$ に現れる事実は、FK クラスレートの空骨格歪みが単なる長波長平滑化ではなく、連続体転傾弾性論の双調和核 $\nabla^{-4}$ に対応する空間減衰則に従うことを強く支持する。なお、全 75 FK 相の中で mW 緩和時に唯一 4 配位が崩壊する $\mathrm{Struct52}$ は、$\Sbih(\infty) = 36.9\times 10^{-3}$ と 2 番目に大きい $\mathrm{Struct11}$（$21.1\times 10^{-3}$）の約 1.75 倍に達する飛び抜けた極大値を示しており、機械的崩壊に至る極端な高歪みを $\Sbih(\infty)$ 自体が捉えている（図~\ref{fig:fk_bench}(c) 右上端）。なお有限遮蔽長を導入した $\Sbih(\xi=4)$（$\xi = 4$ 結合 $\approx 1.1\,\mathrm{nm}$）では相関がさらに $r = +0.935$（mW）、$+0.963$（TIP4P/Ice 全 75 相）、$+0.946$（TIP4P/Ice 74 相）まで微増する。
 
-第 1 に、Laves ポリタイプ列の分離がある。$\mathrm{CS\text{-}II}$、$\mathrm{FK6layers}$、$\mathrm{C36}$、$\mathrm{FK9layers}$、$\mathrm{C14}$ の 5 構造は、ケージ組成（$y_{\mathrm{YK}}=1$）、$\Sloc$（$0.008739$）、$\Sgrad$（$0.029711$）がすべて同一である。しかし $\Sel(\infty)$ は、$\mathrm{CS\text{-}II}$ ($0.002879$, $\Delta E = 0.0\,\mathrm{J\,mol^{-1}}$)、$\mathrm{FK6layers}$ ($0.002979$, $+12.6$)、$\mathrm{C36}$ ($0.003029$, $+18.8$)、$\mathrm{FK9layers}$ ($0.003079$, $+24.4$)、$\mathrm{C14}$ ($0.003179$, $+35.7\,\mathrm{J\,mol^{-1}}$) の順に等間隔で増加する。この間のエネルギー差と $\Sel(\infty)$ の差の比は $120$--$126\,\mathrm{kJ\,mol^{-1}}$ であり、ほぼ完全な直線関係を示す。
+また、大域曲率ズレの二乗 $\Sglob = (\bar{q} - \qzero)^2$ が $E^0$ と負相関（$r = -0.449$ mW、$-0.424$ TIP4P/Ice 全 75 相）を示す一見逆説的な振る舞いも、式~\eqref{eq:coxeter_flat} の平坦超平面の位置関係から明快に説明できる。すなわち、$\mathrm{HS\text{-}I}$ は平坦超平面に極めて近い（$\Sglob = 4.34\times 10^{-6}$）ものの 6 員環転傾線が平面的に局在するため $\Sbih(\infty) = 0.00650$ と大きく不安定であり、逆に $\mathrm{CS\text{-}II}$ は $\bar{q} - \qzero = -0.0043$（$\Sglob = 1.85\times 10^{-5}$）の微小な大域ズレを持つ代わりに転傾線が空間的に均一分散して $\Sbih(\infty) = 0.00101$ が最小となるため最安定である。
 
-第 2 に、$\mathrm{TS\text{-}I}$ 構造の安定化機構がある。$\mathrm{CS\text{-}I}$--$\mathrm{HS\text{-}I}$ 辺上の $\mathrm{TS\text{-}I}$（$x=0.5349, z=0.4651$）は、$\mathrm{CS\text{-}I}$ と $\mathrm{HS\text{-}I}$ の組成加重平均（凸包弦）より $38.7\,\mathrm{J\,mol^{-1}}$（mW）および $49.3\,\mathrm{J\,mol^{-1}}$（TIP4P/Ice）低いエネルギーを持つ。$\Sel(\infty)$ を比較すると、$\mathrm{CS\text{-}I}$（$0.005023$）と $\mathrm{HS\text{-}I}$（$0.010753$）の加重平均は $0.007688$ であるのに対し、$\mathrm{TS\text{-}I}$ の値は $0.007270$ であり、弦より $0.000418$ 小さい。これは、$\mathrm{HS\text{-}I}$ の高密度な平面転傾線に $\mathrm{CS\text{-}I}$ の直線転傾線を混ぜて希釈すると、長波長の曲率集中が緩和される（曲率遮蔽）ことを意味する。また、同じ組成をもつ $\mathrm{Hcomp}$ 相（$\Sel(\infty)=0.007520$、$\mathrm{TS\text{-}I}$ より $+21.0\,\mathrm{J\,mol^{-1}}$ 不安定）との大小関係も正しく再現される。
+\subsection{Laves ポリタイプ列と $\mathrm{CS\text{-}I}$--$\mathrm{HS\text{-}I}$ 辺上の系統的序列}
 
-\subsection{30 変数 VOP モデルとの比較}
+図~\ref{fig:fk_bench}(b) に示すように、$\Sbih(\infty)$ は局所 VOP が原理的に区別できない構造序列をパラメータなしで再現する。
 
-表~\ref{tab:fk_bench} および図~\ref{fig:fk_bench}(c)--(d) に、FK 構造群に対する LOO-CV 誤差、決定係数 $R^2$、および $\mathrm{TS\text{-}I}$ の予測残差を示す。
+第 1 に、Laves ポリタイプ列（$\mathrm{CS\text{-}II}, \mathrm{FK6layers}, \mathrm{C36}, \mathrm{FK9layers}, \mathrm{C14}$）を検証した。これらはいずれも $5^{12}6^4$ 大ケージと $5^{12}$ 小ケージから成る同一の 2 次元層（水 34 分子／層）を立方積層（$c$）または六方積層（$h$）で積み重ねた積層多形列であり、大ケージ中心が作る 4 配位ネットワーク（major skeleton）のトポロジーは、$\mathrm{CS\text{-}II}$（$\mathrm{C15}$、$h=0$）が立方晶氷 $\mathrm{Ic}$（ダイヤモンド格子）、$\mathrm{C14}$（$h=1$）が六方晶氷 $\mathrm{Ih}$（ロンズデーライト格子）と厳密に 1 対 1 に対応し、$\mathrm{FK6layers}$（6 層周期、$h=\frac{1}{3}$）、$\mathrm{C36}$（4 層周期、$h=\frac{1}{2}$）、$\mathrm{FK9layers}$（9 層周期、$h=\frac{2}{3}$）はその中間積層多形（氷の積層不整多形 $\mathrm{Isd}$ に対応）を与える。これら 5 構造はケージ組成（$y_{\mathrm{YK}}=1$）、全 30 種の VOP 頻度、$\Sloc$（$0.008739$）、$\Sgrad$（$0.029711$）、および第 1 殻相関 $C_\kappa(1)$（$+0.00131$）がすべて厳密に同一である。これに対し $\Sbih(\infty)$ は、六方積層率 $h = 0, \frac{1}{3}, \frac{1}{2}, \frac{2}{3}, 1$ に対して $0.001010, 0.001132, 0.001193, 0.001254, 0.001375$ と六方率 $h$ に厳密に線形に増加する（第 2 殻相関 $C_\kappa(2)$ も $-0.00117$ から $-0.00055$ へ線形に変化するため、最小分離スケールは第 2 殻以上である）。実エネルギー差 $\Delta E$（$\mathrm{CS\text{-}II}$ 基準で mW: $0, +12.6, +18.8, +24.4, +35.7\,\mathrm{J\,mol^{-1}}$、TIP4P/Ice: $0, +8.2, +16.0, +18.8, +31.5\,\mathrm{J\,mol^{-1}}$）と $\Delta \Sbih(\infty)$ の比は mW で $97.5$--$103.3\,\mathrm{kJ\,mol^{-1}}$、TIP4P/Ice で $67.4$--$87.5\,\mathrm{kJ\,mol^{-1}}$ となる。なお Laves 列の総エネルギー幅（$\sim 36\,\mathrm{J\,mol^{-1}}$）は全 FK 集合の LOO 誤差（$\sim 100$--$136\,\mathrm{J\,mol^{-1}}$）より小さいため、これは絶対予測精度の証明ではなく、局所 VOP が縮退するポリタイプ間の安定性序列を正しく分離できることの定性・半定量的実証と位置づけられる。
+
+第 2 に、$\mathrm{CS\text{-}I}$--$\mathrm{HS\text{-}I}$ 辺（$y_{\mathrm{YK}}=0$）上の系統的な組成列と多形群を検証した。$\mathrm{CS\text{-}I}$（$\Sbih = 0.00140$）と $\mathrm{HS\text{-}I}$（$0.00650$）の中間組成には、FK カタログの 5 構造に加えて 12 回対称 Stampfli 準結晶近似結晶 4 相（$z \approx 0.50$）が位置する。弦からの過剰エネルギー $\Delta E_{\mathrm{excess}}$（mW / TIP4P/Ice）は、$\mathrm{TS\text{-}I}$（$z=0.465$, $-38.7 / -49.3\,\mathrm{J\,mol^{-1}}$）、Stampfli 4 相（$\mathrm{S1\_0def}$: $-35.8 / -43.1$、$\mathrm{tr1\_0def}$: $-35.5 / -43.9$、$\mathrm{S1\_alt}$: $-34.2 / -43.1$、$\mathrm{sq1}$: $-33.0 / -44.8$）、$\mathrm{Struct21}$（$z=0.635$, $-22.7 / -29.0$）、$\mathrm{Hcomp}$（$z=0.465$, $-17.7 / -32.1$）、$\mathrm{Struct48}$（$z=0.367$, $-11.7 / -11.9$）、$\mathrm{Struct45}$（$z=0.777$, $-10.6 / -20.8$）といずれも弦の下に位置する。対応する $\Sbih(\infty)$ の弦からの差 $\Delta \Sbih$ も、$\mathrm{TS\text{-}I}$（$-0.00060$）$<$ Stampfli 4 相（$-0.00046, -0.00045, -0.00043, -0.00040$）$<$ $\mathrm{Struct21}$（$-0.00036$）$<$ $\mathrm{Struct45}$（$-0.00011$）$\approx$ $\mathrm{Hcomp}$（$-0.00008$）$<$ $\mathrm{Struct48}$（$+0.00011$）と系統的に対応している。特に、同一組成の $\mathrm{TS\text{-}I}$ と $\mathrm{Hcomp}$ の大小関係（$+21.0\,\mathrm{J\,mol^{-1}}$ mW、$+17.2\,\mathrm{J\,mol^{-1}}$ TIP4P/Ice）だけでなく、Stampfli 4 相が $\mathrm{TS\text{-}I}$ と $\mathrm{Struct21}$ の間に厳密に収まり、mW における 4 相間の $1$--$3\,\mathrm{J\,mol^{-1}}$ 規模の序列（$\mathrm{S1\_0def} < \mathrm{tr1\_0def} < \mathrm{S1\_alt} < \mathrm{sq1}$）まで $\Delta \Sbih$ と完全に単調一致する点は注目に値する。これは $\mathrm{HS\text{-}I}$ の高密度な平面転傾線に $\mathrm{CS\text{-}I}$ ユニットを混ぜることで長波長の曲率集中が緩和（希釈・遮蔽）される解釈と整合する。さらに同一組成 $z = 1.000$ の多形列でも、$\mathrm{HS\text{-}I}$（$\Sbih=0.00650$, $\Delta E_{\mathrm{excess}}=0$）$<$ $\mathrm{Struct58}$（$0.00813$, $+150\,\mathrm{J\,mol^{-1}}$）$<$ $\mathrm{Struct34}$（$0.01021$, $+323\,\mathrm{J\,mol^{-1}}$）$<$ $\mathrm{Struct59}$（$0.01499$, $+724\,\mathrm{J\,mol^{-1}}$）と $\Sbih(\infty)$ が単調に増加する。
+
+\subsection{30 変数 VOP モデルとの厳密比較および大規模準結晶への汎化}
+
+構造記述子から空骨格エネルギー $E^0$ を予測する回帰モデルとして、$p$ 次元の特徴量ベクトル $\mathbf{x} = (x_1, \dots, x_p)^\top \in \mathbb{R}^p$ に対する線形回帰モデル
+\begin{equation}
+  \hat{E}^0(\mathbf{x}) = w_0 + \sum_{j=1}^{p} w_j x_j
+  \label{eq:linreg}
+\end{equation}
+を構築し、表~\ref{tab:fk_bench} および図~\ref{fig:fk_bench}(c)--(d) で比較した。1 変数モデル（$p=1$）には正則化を含まない通常の最小二乗法（OLS）を、多変数モデル（$p \ge 2$）には各特徴量を標準化したリッジ回帰（正則化係数 $\alpha$ は LOO-CV または入れ子 CV で選択）を用いた。比較対象は次の 7 モデルである：30 種の活性頂点頻度ベクトル $\mathbf{x}_{\mathrm{VOP}} \in \mathbb{R}^{30}$ による局所モデル（30-VOP）、単一変数モデル $\mathbf{x} = (\Sel(\infty))$、$(\Sbih(\infty))$、$(\Sbih(4))$、FK 結晶向け 3 変数モデル $\mathbf{x} = (\Sbih(4), \Sloc, q_{\mathrm{diff}})^\top$、ならびに多尺度調和 4 変数モデル $\mathbf{x} = (\Sel(\infty), \Sel(2), \Sloc, \Sgrad)^\top$ およびこれに大域組成項を加えた 5 変数モデル $\mathbf{x} = (\Sel(\infty), \Sel(2), \Sloc, \Sgrad, q_{\mathrm{diff}})^\top$（なお探索的に検討した全 10 モデル A1--A4, B1--B4, C1--C2 の定義と結果は付録~\ref{sec:appendix} に完全開示する）。
 
 \begin{table}[tb]
   \centering
-  \caption{FK クラスレート構造（mW 74 相・TIP4P/Ice 75 相）に対する Regge--Green モデルと 30 変数 VOP モデルの予測精度比較。LOO-CV RMSE および $\mathrm{TS\text{-}I}$ 残差の単位は $\mathrm{J\,mol^{-1}}$ である。}
+  \caption{FK クラスレート（mW 74 相、TIP4P/Ice 74 相［$\mathrm{Struct52}$ 除外］、および括弧内に TIP4P/Ice 全 75 相の $Q^2$）と独立ホールドアウト準結晶 7 相（Cock./Stamp. は Cockayne 10 回対称・Stampfli 12 回対称列の MAE）に対する線形回帰モデル~\eqref{eq:linreg} の予測精度比較。各行の括弧内は特徴量ベクトル $\mathbf{x}$ の成分を表す。RMSE・MAE・$\mathrm{TS\text{-}I}$ 誤差（真の LOO 残差）の単位は $\mathrm{J\,mol^{-1}}$。}
   \label{tab:fk_bench}
   \footnotesize
-  \setlength{\tabcolsep}{4pt}
+  \setlength{\tabcolsep}{3.5pt}
   \resizebox{\linewidth}{!}{%
-  \begin{tabular}{lccccccc}
+  \begin{tabular}{lc|ccccc|ccccc}
     \toprule
-    モデル & 変数数 & \multicolumn{3}{c}{mW (74 FK)} & \multicolumn{3}{c}{TIP4P/Ice (75 FK)} \\
-    \cmidrule(lr){3-5}\cmidrule(lr){6-8}
-     & $p$ & LOO-CV & $R^2$ & $\mathrm{TS\text{-}I}$ 残差 & LOO-CV & $R^2$ & $\mathrm{TS\text{-}I}$ 残差 \\
+    モデル（特徴量ベクトル $\mathbf{x}$） & $p$ & \multicolumn{5}{c|}{mW（FK 74 相＋準結晶 7 相）} & \multicolumn{5}{c}{TIP4P/Ice（$\mathrm{Struct52}$ 除外 74 相＋準結晶 7 相）} \\
+    \cmidrule(lr){3-7}\cmidrule(lr){8-12}
+     & & LOO & $Q^2$ & LOGO & $\mathrm{TS\text{-}I}$ & Cock./Stamp. & LOO & $Q^2$ (75相) & LOGO & $\mathrm{TS\text{-}I}$ & Cock./Stamp. \\
     \midrule
-    30-VOP モデル（局所） & 30 & 138.0 & 0.919 & $+90.1$ & 157.2 & 0.939 & $+97.3$ \\
-    Regge--Green 4p ($\Sel(\infty),\Sel(2),\Sloc,\Sgrad$) & 4 & 112.1 & 0.897 & $-24.0$ & 114.1 & 0.937 & $-17.5$ \\
-    Regge--Green 5p ($+ q_{\mathrm{diff}}$) & \textbf{5} & \textbf{103.1} & \textbf{0.921} & \textbf{$-7.6$} & \textbf{112.0} & \textbf{0.943} & $-8.5$ \\
-    Regge--Green 6p ($+ \Sglob$) & 6 & 104.4 & 0.921 & $-8.9$ & 113.3 & 0.943 & \textbf{$-2.0$} \\
+    30-VOP（$\mathbf{x}_{\mathrm{VOP}}$） & 30 & 138.0 & 0.823 & 349.4 & $+133.0$ & 28.4 / 76.9 & 158.3 & 0.801 (0.866) & 399.7 & $+143.6$ & 21.9 / 81.8 \\
+    1p 調和（$\Sel(\infty)$） & 1 & 212.5 & 0.579 & 225.0 & $+157.7$ & 15.6 / 172.8 & 223.7 & 0.601 (0.596) & 235.3 & $+198.6$ & 1.9 / 211.1 \\
+    \textbf{1p 双調和（$\Sbih(\infty)$）} & \textbf{1} & \textbf{136.0} & \textbf{0.828} & \textbf{138.3} & $-35.2$ & 52.1 / 22.2 & \textbf{136.4} & \textbf{0.852 (0.903)} & \textbf{136.5} & $-12.2$ & 40.3 / \textbf{2.8} \\
+    1p 双調和（$\Sbih(4)$） & 1 & 117.8 & 0.871 & 123.2 & $-44.6$ & 28.1 / 29.7 & 116.4 & 0.892 (0.924) & 121.8 & $-21.9$ & 14.5 / 10.0 \\
+    3p 双調和（$\Sbih(4), \Sloc, q_{\mathrm{diff}}$） & 3 & \textbf{99.5} & \textbf{0.908} & \textbf{103.3} & $+5.3$ & 11.3 / 8.8 & \textbf{108.6} & \textbf{0.906 (0.935)} & \textbf{113.0} & $-3.4$ & 13.6 / \textbf{2.1} \\
+    4p 多尺度調和（$\Sel(\infty), \Sel(2), \Sloc, \Sgrad$） & 4 & 112.1 & 0.883 & 129.0 & $-26.1$ & 42.1 / 16.7 & 117.9 & 0.889 (0.930) & 136.8 & $-20.3$ & 27.3 / 12.3 \\
+    5p 多尺度調和（$\Sel(\infty), \Sel(2), \Sloc, \Sgrad, q_{\mathrm{diff}}$） & 5 & 103.1 & 0.901 & 121.0 & $-8.3$ & 6.1 / 3.9 & 114.5 & 0.896 (0.932) & 134.2 & $-9.5$ & 5.5 / 4.7 \\
     \bottomrule
   \end{tabular}%
   }
 \end{table}
 
-\begin{figure}[tb]
-  \centering
-  \includegraphics[width=0.98\linewidth]{../figures/regge_strain_benchmark.png}
-  \caption{FK クラスレート 75 構造に対する Regge--Green モデルの検証。(a) 遮蔽長 $\xi$ に対する単独相関係数 $r$ の変化。(b) $\Sel(\infty)$ と mW 空骨格エネルギー $E^0$ の関係。Laves ポリタイプ列（$\mathrm{CS\text{-}II} \to \mathrm{C14}$）および $\mathrm{CS\text{-}I}$--$\mathrm{HS\text{-}I}$ 弦の下に位置する $\mathrm{TS\text{-}I}$ を強調して示す。(c) TIP4P/Ice 75 構造に対する Regge--Green 5p モデルのパリティプロット（最右上は高歪み相 $\mathrm{Struct52}$）。(d) 30 変数 VOP モデルとの LOO-CV RMSE および $\mathrm{TS\text{-}I}$ 残差の比較。}
-  \label{fig:fk_bench}
-\end{figure}
+表~\ref{tab:fk_bench} から 3 つの重要な知見が得られる。第 1 に、ハイパーパラメータも正則化も一切含まない単一変数モデル $\Sbih(\infty)$（$p=1$、単純線形回帰）だけで、30 変数 VOP モデルの LOO-CV を両水モデルで上回る（mW: $136.0$ vs $138.0\,\mathrm{J\,mol^{-1}}$、TIP4P/Ice 74 相: $136.4$ vs $158.3\,\mathrm{J\,mol^{-1}}$、TIP4P/Ice 全 75 相: $133.7$ vs $157.2\,\mathrm{J\,mol^{-1}}$）。一方、調和核 $\Sel(\infty)$ 単独では $212.5$--$223.7\,\mathrm{J\,mol^{-1}}$ と VOP に及ばない。興味深いことに、調和核に有限遮蔽版と局所項を組み合わせた 4 変数モデル（$\Sel(\infty), \Sel(2), \Sloc, \Sgrad$）では、$\Sel(\infty)$ と $\Sel(2)$ に逆符号の大きな回帰係数（mW で $+429$ と $-339\,\mathrm{kJ\,mol^{-1}}$、TIP4P/Ice 74 相で $+569$ と $-591\,\mathrm{kJ\,mol^{-1}}$）が現れて LOO 誤差が $112.1 / 117.9\,\mathrm{J\,mol^{-1}}$ まで改善する。これは固有値表示で $\lambda^{-1} - (\lambda + \xi^{-2})^{-1} = \xi^{-2}\lambda^{-1}(\lambda + \xi^{-2})^{-1} \approx \xi^{-2}\lambda^{-2}$ という低域通過フィルタを近似的に構成し、2 つの調和核の差によって実効的に双調和核 $(L^+)^2$ を再構成しているためである。最初から双調和核 $\Sbih$ を用いれば、この逆符号相殺なしにより少ない変数（1--3 変数）で高い汎化性能が得られる。
 
-5 変数の Regge--Green モデルは、30 変数の VOP モデルと比べて LOO-CV RMSE を mW で 25\%、TIP4P/Ice で 29\% 低減した。また、VOP モデルが $\mathrm{TS\text{-}I}$ に対して示した $+90$--$97\,\mathrm{J\,mol^{-1}}$ の大きな過大評価は、Regge--Green 5p/6p モデルでは $-2.0$--$-8.9\,\mathrm{J\,mol^{-1}}$ まで縮小した。変数の線形従属もないため、ゲージ固定などの追加処理も不要である。
+第 2 に、近縁構造族をまとめて除外する 14 グループ LOGO-CV において、局所高次元モデルと双調和モデルの汎化力の差が鮮明になる。30-VOP モデルは入れ子 LOO-CV で $203.3 / 236.1\,\mathrm{J\,mol^{-1}}$、14 グループ LOGO-CV では $349.4 / 399.7\,\mathrm{J\,mol^{-1}}$ へと大きく悪化する（30-VOP に長距離項を加えた付録の 34 変数モデル C1 も LOO では $98.3\,\mathrm{J\,mol^{-1}}$ だが LOGO では $322.4 / 382.5\,\mathrm{J\,mol^{-1}}$ に破綻する）。対照的に、低次元の 3--5 変数モデルはいずれも入れ子 LOO-CV で LOO からの悪化が $1.5\,\mathrm{J\,mol^{-1}}$ 以内に留まり（3p: $100.9 / 110.1$、4p: $113.5 / 119.6$、5p: $104.0 / 115.4\,\mathrm{J\,mol^{-1}}$）、さらに 1 変数 $\Sbih(\infty)$ は LOO（$136.0 / 136.4$）と LOGO（$138.3 / 136.5$）がほぼ完全に一致し、過学習が皆無である。遮蔽長 $\xi$ を各分割内で入れ子選択した 1 変数 $\Sbih(\xi)$ でも LOGO は $123.2\,\mathrm{J\,mol^{-1}}$（mW）、$121.8\,\mathrm{J\,mol^{-1}}$（TIP4P/Ice 74 相）と安定している。
 
-\section{結果 II：非 FK 構造および 4/7 員環欠陥による適用限界の検証}
+第 3 に、訓練集合の最大単位胞（$N_w \le 920$）を大きく超える独立ホールドアウト準結晶近似結晶 7 相（$N_w = 1272$--$9584$）に対する外挿性能である（図~\ref{fig:fk_bench}(b)--(c)）。30-VOP モデルは 12 回対称 Stampfli 列で $76.9 / 81.8\,\mathrm{J\,mol^{-1}}$ の系統的過大評価を示すが、1 変数 $\Sbih(\infty)$ は Stampfli 列の MAE を $22.2\,\mathrm{J\,mol^{-1}}$（mW）および $2.8\,\mathrm{J\,mol^{-1}}$（TIP4P/Ice 74 相；全 75 相訓練で $5.7\,\mathrm{J\,mol^{-1}}$）へと劇的に低減する。さらに FK 結晶特化の 3 変数モデル $\mathbf{x} = (\Sbih(4), \Sloc, q_{\mathrm{diff}})^\top$ では、LOO $99.5 / 108.6$、LOGO $103.3 / 113.0\,\mathrm{J\,mol^{-1}}$ に加え、Cockayne 10 回対称（$11.3 / 13.6\,\mathrm{J\,mol^{-1}}$）と Stampfli 12 回対称（$8.8 / 2.1\,\mathrm{J\,mol^{-1}}$）の両準結晶列を約 $10\,\mathrm{J\,mol^{-1}}$ 以内で予測する。なお、$q_{\mathrm{diff}}$ は YK 組成の線形関数であり次節で示す通り非 FK 構造では発散するため、汎用的な物理指標としては純粋曲率の 1 変数 $\Sbih(\infty)$（あるいは $\Sbih(4)$）を主軸とし、$q_{\mathrm{diff}}$ 追加は FK 結晶族に限定した組成補正として区別すべきである。
+
+\section{結果 II：非 FK 構造および多サイト 4/7 員環欠陥による適用限界の診断}
 \label{sec:results_nonyk}
 
-VOP が定義できない非 FK 構造と格子欠陥に対して、FK 74 構造のみで訓練したモデルを再フィットせずに適用した（表~\ref{tab:nonyk}、図~\ref{fig:nonyk}）。
+VOP が定義できない非 FK 構造 12 相と格子欠陥に対し、FK 74 構造のみで訓練した 1 変数 $\Sbih(\infty)$ モデル（および遮蔽版 $\Sbih(4)$）を再フィットなしで適用し、外挿の成否と破綻機構を診断した（表~\ref{tab:nonyk}、図~\ref{fig:nonyk}）。
 
 \begin{table}[tb]
   \centering
-  \caption{GenIce3 で生成した非 FK 構造および 4/7 員環 WWW 欠陥（mW）に対する、FK 訓練済み \texttt{Regge\_4p} モデルのゼロ再フィット外挿結果。}
+  \caption{GenIce3 で生成した非 FK 構造 12 相（基準相 $\mathrm{CS\text{-}II}$ を併記）に対する、角度平均環歪み $\dqang$、実測面外パッカリング $\zrms$、および FK 訓練済み 1 変数 $\Sbih(\infty)$ モデルのゼロ再フィット診断結果。}
   \label{tab:nonyk}
   \footnotesize
-  \setlength{\tabcolsep}{4pt}
+  \setlength{\tabcolsep}{3.8pt}
   \resizebox{\linewidth}{!}{%
-  \begin{tabular}{llccccc}
+  \begin{tabular}{llcccccc}
     \toprule
-    構造 & 分類（環構成） & mW $E^0$ & \texttt{Regge\_4p} & $10^3\Sel(\infty)$ & $\langle\delta_q^2\rangle$ & 特徴 \\
-     & & ($\mathrm{kJ/mol}$) & ($\mathrm{kJ/mol}$) & & ($\mathrm{rad}^2$) & \\
+    構造 & 分類（環構成） & mW $E^0$ & 1p $\Sbih(\infty)$ & 誤差 & $10^3\Sbih(\infty)$ & $\dqang$ & 実測 $\zrms$ ($\text{\AA}$) \\
+     & & ($\mathrm{kJ/mol}$) & ($\mathrm{kJ/mol}$) & ($\mathrm{kJ/mol}$) & & ($\mathrm{rad}^2$) & ［平均 / 主環別］ \\
     \midrule
-    $\mathrm{CS\text{-}II}$ & FK 基準 (5,6) & $-51.31$ & $-51.33$ & 2.88 & 0.136 & 基準相 \\
-    $\mathrm{HS2}$/$\mathrm{zra\text{-}d}$ & 空間フラーレン (5,6) & $-51.28$/$-51.10$ & $-51.29$/$-51.03$ & 3.18/7.47 & 0.136/0.140 & 高精度一致 \\
-    $\mathrm{NON}$ & クラスラシル (4,5,6,8) & $-49.58$ & $-49.78$ & 27.49 & 0.625 & 誤差 $-0.20$ \\
-    $\mathrm{SGT}$ & クラスラシル (4,5,6) & $-48.98$ & $-49.28$ & 20.22 & 0.561 & 誤差 $-0.30$ \\
-    $\mathrm{DDR}$ & クラスラシル (4,5,6,7,8) & $-49.15$ & $-50.21$ & 9.95 & 0.793 & 不安定化を再現 \\
-    $\mathrm{HS3}$ (sH) & 非 FK (4,5,6) & $-50.57$ & $-51.43$ & 1.44 & 0.365 & 4/6 符号相殺 \\
-    $\mathrm{SOD}$ & ゼオライト (4,6) & $-46.49$ & $-51.53$ & 0.00 & 1.483 & 4/6 完全相殺 \\
-    $\mathrm{Ih}$/$\mathrm{Ic}$ & 氷多形 (6 のみ) & $-51.79$ & $-51.53$ & 0.00 & 1.216 & 椅子型緩和 \\
-    $\mathrm{CRN1}$ & アモルファス (5,6,7,8) & $-49.00$ & $-46.45$ & 49.94 & 1.106 & 7 員環緩和 \\
+    $\mathrm{CS\text{-}II}$ & FK 基準 (5,6) & $-51.31$ & $-51.28$ & $+0.03$ & 1.01 & 0.158 & 0.014 ［5:0.01, 6:0.05］ \\
+    $\mathrm{zra\text{-}d}$ & 空間フラーレン (5,6) & $-51.10$ & $-50.99$ & $+0.11$ & 5.44 & 0.162 & 0.030 ［5:0.03, 6:0.02］ \\
     \midrule
-    $\mathrm{CS\text{-}II}$+WWW & 4/7 欠陥 ($N_w=1088$) & $E_{\mathrm{def}}=56.2$ & $208\,\mathrm{kJ/def}$ & $N\Delta\Sel=1.27$ & --- & 剛体面上界 \\
-    $\mathrm{TS\text{-}I}$+WWW & 4/7 欠陥 ($N_w=344$) & $E_{\mathrm{def}}=56.3$ & $121\,\mathrm{kJ/def}$ & $N\Delta\Sel=0.96$ & --- & 剛体面上界 \\
-    $\mathrm{HS\text{-}I}$+WWW & 4/7 欠陥 ($N_w=320$) & $E_{\mathrm{def}}=55.7$ & $116\,\mathrm{kJ/def}$ & $N\Delta\Sel=0.94$ & --- & 剛体面上界 \\
+    $\mathrm{HS3}$ (sH) & 非 FK (4,5,6) & $-50.57$ & $-51.31$ & $-0.74$ & 0.50 & 0.371 & 0.037 ［4:0.00, 6:0.15］ \\
+    $\mathrm{SGT}$ & クラスラシル (4,5,6) & $-48.98$ & $-50.93$ & $-1.96$ & 6.28 & 0.545 & 0.048 ［4:0.05, 6:0.00］ \\
+    $\mathrm{DDR}$ & クラスラシル (4,5,6,7,8) & $-49.15$ & $-51.14$ & $-1.99$ & 3.17 & 0.984 & 0.071 ［4:0.00, 7:0.42］ \\
+    $\mathrm{NON}$ & クラスラシル (4,5,6,8) & $-49.58$ & $-50.44$ & $-0.86$ & 13.91 & 0.718 & 0.344 ［4:0.00, 6:0.40］ \\
+    $\mathrm{SOD}$ & ゼオライト (4,6) & $-46.49$ & $-51.34$ & $-4.86$ & 0.00 & 1.426 & 0.000 ［4:0.00, 6:0.00］ \\
+    \midrule
+    $\mathrm{ice0}$ & 氷多形 (5,6,7) & $-51.06$ & $-51.28$ & $-0.22$ & 1.04 & 1.019 & 0.386 ［6:0.59, 7:0.56］ \\
+    $\mathrm{ice17}$ & 多孔質氷 (5,8) & $-50.63$ & $-51.34$ & $-0.72$ & 0.00 & 2.131 & 0.300 ［5:0.23, 8:0.67］ \\
+    $\mathrm{Ih}$ & 六方晶氷 (6 のみ) & $-51.79$ & $-51.34$ & $+0.45$ & 0.00 & 1.216 & 0.573 ［6:0.57］ \\
+    $\mathrm{Ic}$ & 立方晶氷 (6 のみ) & $-51.79$ & $-51.34$ & $+0.45$ & 0.00 & 1.216 & 0.448 ［6:0.45］ \\
+    $\mathrm{CRN1}$ & アモルファス (5--9) & $-49.00$ & $-47.22$ & $+1.78$ & 63.30 & 1.268 & 0.495 ［6:0.54, 7:0.66］ \\
+    $\mathrm{CRN2}$ & アモルファス (5--8) & $-49.09$ & $-46.74$ & $+2.35$ & 70.66 & 1.275 & 0.498 ［6:0.54, 7:0.66］ \\
     \bottomrule
   \end{tabular}%
   }
@@ -194,45 +279,99 @@ VOP が定義できない非 FK 構造と格子欠陥に対して、FK 74 構造
 \begin{figure}[tb]
   \centering
   \includegraphics[width=0.98\linewidth]{../figures/nonyk_kink_extrapolation.png}
-  \caption{非 FK 構造および 4/7 員環欠陥に対する外挿テストの結果。(a) 頂点内環歪み $\langle\delta_q^2\rangle$ と長距離弾性 $\Sel(\infty)$ の 2 軸マップ。(b) FK 訓練済み \texttt{Regge\_4p} モデルのゼロ再フィット外挿。(c) 3 種の FK ホストにおける 4/7 員環 WWW 欠陥の生成エネルギー $E_{\mathrm{def}}$ と \texttt{Regge\_4p}/\texttt{Regge\_5p} の予測上界。}
+  \caption{非 FK 構造群および多サイト 4/7 員環 WWW 欠陥による適用限界の診断。(a) 角度平均環歪み $\dqang$ と実測面外パッカリング $\langle\zrms\rangle$ の直接幾何マップ。平面 FK 領域（$\zrms < 0.08\,\text{\AA}$）、平面 4/6 相殺領域、立体パッカリング環領域の 3 領域が明瞭に分離される。(b) 全非 FK 構造に対する FK 訓練済み 1 変数 $\Sbih(\infty)$ モデルのゼロ再フィット診断。(c) セル寸法を揃えた大規模スーパーセル（$N_w = 2560$--$3672$、最小セル高さ $\ge 40.1\,\text{\AA}$）における 4 種の FK ホストの対称非等価 WWW 欠陥（計 16 サイト）の実測 $E_{\mathrm{def}}$（個別点および平均 $\pm$ SD）と遮蔽平面双調和モデル $\Sbih(\xi=4)$ による予測値の比較。}
   \label{fig:nonyk}
 \end{figure}
 
-\subsection{非 FK クラスラシルへの外挿と 4/6 員環の符号相殺}
+\subsection{非 FK 構造における 2 つの破綻機構と実測パッカリングマップ}
 
-YK 平面上の狭い範囲（$q_{\mathrm{diff}} \in [-0.004, +0.007]$）で線形フィットした $q_{\mathrm{diff}}$ 項を含む \texttt{Regge\_5p} モデルは、平均環サイズが大きく変化する非 FK 構造では予測値が発散した。一方、中心化曲率場のみを用いた \texttt{Regge\_4p} モデルは、4・5・6・8 員環を含むクラスラシル $\mathrm{NON}$（実測 $-49.58$ に対し予測 $-49.78\,\mathrm{kJ\,mol^{-1}}$）および $\mathrm{SGT}$（実測 $-48.98$ に対し予測 $-49.28\,\mathrm{kJ\,mol^{-1}}$）の高いエネルギーを再フィットなしで再現した（図~\ref{fig:nonyk}(b)）。
+表~\ref{tab:nonyk} および図~\ref{fig:nonyk}(b) に示す通り、FK 結晶のみで訓練した $\Sbih(\infty)$ モデルは、同じ 5/6 員環のみから成る空間フラーレン $\mathrm{zra\text{-}d}$ を $+0.11\,\mathrm{kJ\,mol^{-1}}$ で再現する一方、4 員環や 7 員環以上を含む大部分の非 FK 構造では定量的な外挿に失敗する。重要なのは、その誤差の符号が実測した環の面外パッカリング $\zrms$ と角度平均環歪み $\dqang$ の 2 軸によって明瞭な 2 つの物理機構へ分離される点である（図~\ref{fig:nonyk}(a)）。
 
-しかし、$\mathrm{SOD}$（全水分子が 4 員環 2 個と 6 員環 4 個を共有）と $\mathrm{HS3}$（sH 型）では、\texttt{Regge\_4p} がエネルギーを大きく過小評価した。この原因は、同一水分子上に正曲率の 4 員環（$\delta_4 = +77.88^\circ$）と負曲率の 6 員環（$\delta_6 = -63.17^\circ$）が共存し、式~\eqref{eq:kappa_field} の平均操作で互いに打ち消し合うことにある。特に $\mathrm{SOD}$ では全水分子が等価であるため $\kappac = \mathbf{0}$ となり、$\Sel(\infty)$ が厳密に 0 になる。
+第 1 の機構は、平面 4/6 員環の頂点内符号相殺による過小評価である。純粋 FK 74 結晶は $\dqang = 0.158$--$0.173\,\mathrm{rad}^2$、環の面外パッカリングは 5 員環平均 $0.044\,\text{\AA}$（最大 $0.077\,\text{\AA}$）・6 員環平均 $0.037\,\text{\AA}$（最大 $0.074\,\text{\AA}$）とほぼ完全な平面環領域に局在する。同様に $\mathrm{SOD}$（各頂点が 4 員環 2 個と 6 員環 4 個を共有）、$\mathrm{HS3}$、$\mathrm{SGT}$、$\mathrm{DDR}$ でも 4 員環および 6 員環は極めて平面に近い（$\mathrm{SOD}$ では 4/6 員環とも厳密に $\zrms = 0.000\,\text{\AA}$）。しかし同一頂点上で正の欠損角（$\delta_4 = +77.88^\circ$）と負の欠損角（$\delta_6 = -63.17^\circ$）が式~\eqref{eq:kappa_field} の平均操作で打ち消し合うため、$\Sbih(\infty)$ が小さく見積もられ（$\mathrm{SOD}$ では全頂点等価のため厳密に $0$）、結果として $E^0$ を $-0.74$ から $-4.86\,\mathrm{kJ\,mol^{-1}}$ 過小評価する。実際、$\mathrm{SOD}$ の角度平均歪みは $\dqang = \frac{1}{6}(2\delta_4^2 + 4\delta_6^2) = 1.426\,\mathrm{rad}^2$ と FK 結晶の約 9 倍に達する。
 
-これに対し、符号相殺を起こさない頂点内環歪み $\langle\delta_q^2\rangle$ と長距離弾性 $\Sel(\infty)$ の 2 軸マップ（図~\ref{fig:nonyk}(a)）を作成すると、2 つの歪み機構が明瞭に分離される。FK 構造群は $\langle\delta_q^2\rangle \approx 0.14\,\mathrm{rad}^2$ のほぼ一定値をとり、エネルギー差は $\Sel(\infty)$ が支配する。一方、4 員環を含む非 FK 構造では $\langle\delta_q^2\rangle$ が大きく増加し、頂点内の局所環歪みが支配的になる。
+第 2 の機構は、6 員環以上が立体的なパッカリング配座をとることによる平面環近似の破綻（過大評価）である。水分子の四面体結合角 $\pi - \thetaT \approx 109.47^\circ$ の観点では、椅子型 6 員環こそがすべての結合角を理想四面体角に一致させる無歪みの理想 6 員環であり、むしろ FK クラスレート内の平面 6 員環が凸ケージ充填の幾何学的拘束によって平坦化・高歪み化（結合角 $120^\circ$）された状態にある。実測の非平面度 $\zrms$ をみると、氷 $\mathrm{Ic}$（椅子型 6 員環のみ）では理想値 $d_{\mathrm{OO}}/6$ に一致する $0.448\,\text{\AA}$、氷 $\mathrm{Ih}$（椅子型・舟型）では $0.573\,\text{\AA}$ と FK 6 員環（$0.037\,\text{\AA}$）の 10 倍以上に達し、エネルギーは最安定（$-51.79\,\mathrm{kJ\,mol^{-1}}$）となる。純粋な氷 $\mathrm{Ih}/\mathrm{Ic}$ は全頂点が $\bar{q}_i = 6$ で等価なため式~\eqref{eq:kappa_field} でも $\Sbih(\infty) = 0$ となるが、FK 訓練モデルの切片（$-51.34\,\mathrm{kJ\,mol^{-1}}$、平面 5 員環基準）とのゼロ点差として $+0.45\,\mathrm{kJ\,mol^{-1}}$ のずれが残る。さらに 5・6・7 員環が混在するアモルファス $\mathrm{CRN1}$・$\mathrm{CRN2}$ では、6 員環（$0.54\,\text{\AA}$）や 7 員環（$0.66\,\text{\AA}$）が立体パッカリングによって結合角歪みを大きく緩和できるため、$q \ge 6$ の実効歪みはもはや環サイズ $q$ に比例しない。それにもかかわらず式~\eqref{eq:regge_deficit}--\eqref{eq:kappa_field} が全環サイズに一律の平面欠損角（$-\thetaT$ 刻みの線形重み）を割り当てる結果、$\Sbih(\infty)$ はエネルギーを $+1.78$--$+2.35\,\mathrm{kJ\,mol^{-1}}$ 過大評価する。なお $\mathrm{ice0}$ や $\mathrm{ice17}$ でも 6--8 員環の大きなパッカリング（$0.56$--$0.67\,\text{\AA}$）が実測され、$\mathrm{ice17}$ では全頂点等価による $\kappac = \mathbf{0}$ と 5/8 員環の局所歪み残存が複合している。
 
-\subsection{4/7 員環トポロジカル欠陥と面外パッカリングの限界}
+\subsection{4 ホスト 16 サイトの 4/7 員環 WWW 欠陥とスーパーセル収束}
 
-3 種の FK ホスト（$\mathrm{CS\text{-}II}, \mathrm{TS\text{-}I}, \mathrm{HS\text{-}I}$）に導入した 4/7 員環 WWW 欠陥の生成エネルギー $E_{\mathrm{def}}$ は、ホスト構造によらず $55.7$--$56.3\,\mathrm{kJ\,mol^{-1}}$ のほぼ一定値を示した（図~\ref{fig:nonyk}(c)）。これは $273\,\mathrm{K}$ において約 $25\,\kB T$ に相当し、FK 結晶中での固体内トポロジー組み替えが熱的に強く抑制されていることを示す。
+セル寸法を揃えた 4 種の FK ホスト大規模スーパーセル（$N_w = 2560$--$3672$、最小セル高さ $40.1$--$50.1\,\text{\AA}$）に対称非等価な WWW 結合組替えを系統的に導入した結果、計 16 個の独立な 4 配位 4/7 員環欠陥を得た（図~\ref{fig:nonyk}(c)）。欠陥生成エネルギー $E_{\mathrm{def}}$ は、$\mathrm{CS\text{-}I}$（$n=3$: $59.2 \pm 4.1\,\mathrm{kJ/def}$、範囲 $54.9$--$63.0$）、$\mathrm{CS\text{-}II}$（$n=2$: $56.4 \pm 0.3\,\mathrm{kJ/def}$、$56.2$--$56.6$）、$\mathrm{TS\text{-}I}$（$n=8$: $58.2 \pm 4.9\,\mathrm{kJ/def}$、$52.9$--$67.2$）、$\mathrm{HS\text{-}I}$（$n=3$: $56.2 \pm 5.5\,\mathrm{kJ/def}$、$50.9$--$61.9$）となり、全 16 サイト平均で $E_{\mathrm{def}} = 57.8 \pm 4.3\,\mathrm{kJ/def}$（$273\,\mathrm{K}$ で $22$--$30\,\kB T$）とホスト構造にほぼ依存しない値を示した。全 4 ホストでのスーパーセル拡大検証でも、$\mathrm{CS\text{-}I}$（$N_w = 368 \to 2944$: $59.31 \to 59.65\,\mathrm{kJ/def}$、差 $+0.6\%$）、$\mathrm{CS\text{-}II}$（$136 \to 1088 \to 3672$: $55.71 \to 56.19 \to 56.24\,\mathrm{kJ/def}$、総差 $+1.0\%$、$1088 \to 3672$ では $+0.09\%$）、$\mathrm{TS\text{-}I}$（$344 \to 688 \to 2752$: $56.25 \to 56.44 \to 56.58\,\mathrm{kJ/def}$、$+0.6\%$）、$\mathrm{HS\text{-}I}$（$320 \to 640 \to 2560$: $55.67 \to 55.65 \to 55.72\,\mathrm{kJ/def}$、$+0.1\%$）と周期像間相互作用の影響はすべて $1.0\%$ 以内に収束している。この大きな生成エネルギーは、純粋 FK 結晶における熱平衡 4/7 員環欠陥濃度（$\propto \exp(-E_{\mathrm{def}}/\kB T)$）が極めて低く抑えられることを意味する（なお固体内組み替えの速度論的抑制を直接議論するには、遷移状態の活性化障壁を別途評価する必要がある）。
 
-FK 訓練済みの \texttt{Regge\_4p} モデルは、この欠陥に対して $116$--$208\,\mathrm{kJ/def}$ と実測の 2--3 倍の値を予測した。同様に、6 員環のみから成る氷 $\mathrm{Ih}$ と $\mathrm{Ic}$ は $\langle\delta_q^2\rangle = 1.216\,\mathrm{rad}^2$ と大きな値を持つにもかかわらず、実際には椅子型配座によって無歪みに緩和するため $-51.79\,\mathrm{kJ\,mol^{-1}}$ と最も低いエネルギーを持つ。WWW 欠陥でも 7 員環が面外へ大きく変形（パッカリング）することで、平面環の欠損角 $\delta_7 = -133.70^\circ$ に由来する歪みを部分的に緩和できる。したがって、Regge--Green モデルは、環がほぼ平面に拘束される凸ケージ充填に対する剛体面弾性の上界を与えるモデルとして位置づけられる。
+一方、緩和後の 16 欠陥構造で新たに生じた環の面外パッカリングを直接測定すると、4 員環で $\zrms = 0.15$--$0.23\,\text{\AA}$（平均 $0.19\,\text{\AA}$）、7 員環で $\zrms = 0.38$--$0.66\,\text{\AA}$（平均 $0.54\,\text{\AA}$）に達し、ホスト FK 結晶の 5/6 員環（$\approx 0.04\,\text{\AA}$）の 10 倍以上に大きく立体パッカリングしていることが確認された。ここで理論的に重要な点として、単一の 4/7 員環欠陥は平面欠損角の総和 $\Delta Q = \sum_i \Delta\kappa_i$ が非ゼロ（曲率単極子）となるため、無遮蔽の双調和核 $(L^+)^2$ では $N_w\Delta\Sbih(\infty)$ がセル寸法 $L$ とともに赤外発散する（実際、$\mathrm{CS\text{-}I}$ で $N_w=368 \to 2944$ とすると $104 \to 333\,\mathrm{kJ/def}$、$\mathrm{CS\text{-}II}$ で $136 \to 1088 \to 3672$ とすると $57 \to 214 \to 390\,\mathrm{kJ/def}$、$\mathrm{HS\text{-}I}$ で $320 \to 640 \to 2560$ とすると $97 \to 238 \to 322\,\mathrm{kJ/def}$ へ増大する）。これに対して現実の 3 次元結晶では $E_{\mathrm{def}}$ が $1.0\%$ 以内で急速に収束しており、7 員環の大きな立体パッカリングが平面欠損角の単極子を局所的に中和・遮蔽していることが直接示された。有限遮蔽長をもつ $\Sbih(\xi=4)$ の予測値（図~\ref{fig:nonyk}(c)）は、セル寸法を揃えた大セル極限において全 4 ホストで一様に $223$--$274\,\mathrm{kJ/def}$（ホスト平均 $232$--$258\,\mathrm{kJ/def}$、全 16 サイト平均 $244.2 \pm 17.5\,\mathrm{kJ/def}$）となり、実測 $E_{\mathrm{def}}$ の $3.88$--$4.70$ 倍（平均 $4.24$ 倍）の系統的過大評価を示す。したがって、本双調和 Regge 指標は数学的な厳密上界ではなく、環がほぼ平面に拘束される凸ケージ充填に対する平面環弾性近似として正確に位置づけられる。
+
+\section{議論：物理的位置づけと限界}
+\label{sec:discussion}
+
+本研究で見出した双調和次数 $m=2$（$\nabla^{-4}$）における鋭い相関極大は、FK クラスレート空骨格のエネルギー景観が、個々の水分子の 1 次殻局所環境（VOP）よりも、6 員環転傾線ネットワークが生成する長距離双調和弾性場に支配されていることを示している。同時に、本モデルの位置づけと限界として以下の 4 点を明記しておく必要がある。
+
+第 1 に、本指標 $\Sbih(\infty)$ は、連続体転傾弾性論の厳密なテンソル定式化（転傾線方向と Frank ベクトルを含む不適合テンソル $\eta_{ij}$）をスカラー平均曲率場 $\kappa_i$ とグラフ・ラプラシアン $L$ で置き換えた現象論的記述子である。$\Sbih(\infty)$ 単独で残存する約 $136\,\mathrm{J\,mol^{-1}}$（3 変数モデルでも約 $100\,\mathrm{J\,mol^{-1}}$）の予測誤差には、転傾線の方向異方性、局所的な面内結合角非対称性、および高歪み相（$\mathrm{Struct08}, \mathrm{Struct80}$ 等）の非線形弾性効果が寄与していると考えられる。
+
+第 2 に、mW モデルは Stillinger--Weber 型の 3 体項で四面体角を直接ペナルティ化するため幾何学的歪みと相関しやすい懸念があるが、明示的な静電相互作用とプロトン無秩序を含む TIP4P/Ice モデルでも全く同じ $m=2$ にさらに強い相関（$r = 0.953$、外れ値除外でも $0.929$）と低い LOGO 誤差（$136.5\,\mathrm{J\,mol^{-1}}$）が得られた。プロトン無秩序によるエネルギー標準誤差（中央値 $2.3\,\mathrm{J\,mol^{-1}}$）もモデル残差より十分小さく、双調和弾性支配は特定のポテンシャルモデルに依存しない水素結合ネットワーク固有の性質である。
+
+第 3 に、本研究で評価したのは 0~K におけるポテンシャルエネルギー $E^0$ であり、有限温度における振動自由エネルギー（特に TIP4P/Ice の秤動モード軟化）や熱膨張の寄与は含まれていない。また、vdWP 構造選択則における最終的な相安定性には、第 4 仮定からの逸脱（ケージ変形に伴うゲスト自由エネルギーの摂動）も併せて検討する必要がある。
+
+第 4 に、結果 II で実証した通り、本指標は環がほぼ平面（$\zrms < 0.08\,\text{\AA}$）かつ 5/6 員環のみから成る FK 型凸ケージ充填で高い有効性を発揮する一方、4/6 員環が混在する非 FK 構造では頂点内符号相殺により、また 6/7 員環が立体パッカリング配座をとる氷多形・アモルファス・局所欠陥では平面環近似の破綻により定量的精度を失う。この点は、4 配位アモルファスネットワークにおける従来の転傾線理論との対比からも明快に理解できる。Rivier~\cite{rivier1979} や Sadoc--Mosseri~\cite{sadoc1982} による共有結合ランダムネットワークの描像では、理想四面体角を満たす無歪みの椅子型 6 員環（氷 $\mathrm{Ih}/\mathrm{Ic}$ やダイヤモンド格子；転傾線を含まない真空状態）を基準とし、そこに混入する奇数員環（5 員環・7 員環）を貫く転傾線（Rivier 線）がトポロジカル欠陥とみなされる。これに対し、凸ケージの幾何学的拘束が環を平面に押し付ける FK クラスレートでは、平面 5 員環（内角 $108^\circ$、$\delta_5 = +7.36^\circ$）がほぼ無歪みの基準となり、平坦化された平面 6 員環（内角 $120^\circ$、$\delta_6 = -63.17^\circ$）が転傾線となる。したがって、パッカリングした 6 員環の氷では「6 員環＝転傾線」という描像自体が物理的意味を失い、氷 $\mathrm{Ih}/\mathrm{Ic}$ やアモルファス CRN、WWW 欠陥の 7 員環で見られた過大評価は、「平面環の FK 基準」から「立体パッカリング環の氷基準」へと物理レジームが移行することの直接的な現れである。汎用的な 4 配位ネットワークエネルギー記述子へ拡張するには、$\Sbih$ に加えて $\dqang$ と面外パッカリング自由度を組み込む必要がある。
 
 \section{結論}
 \label{sec:conclusion}
 
-本研究では、包接水和物空骨格の歪みエネルギーを評価するため、水分子の結合角ごとの離散 Regge 欠損角と水素結合グラフの無遮蔽 Green 関数に基づく指標 $\Sel(\infty) = \frac{1}{N_w}\kappac^\top L^+ \kappac$ を提案した。主な結論は以下の通りである。
+本研究では、包接水和物空骨格における格子歪みエネルギーのトポロジカルな起源を解明するため、水分子の結合角ごとの離散 Regge 欠損角と水素結合グラフ・ラプラシアンの擬似逆行列に基づく双調和弾性指標 $\Sbih(\infty) = \frac{1}{N_w}\kappac^\top (L^+)^2 \kappac$ を導入して系統的に検証し、以下の結論を得た。
 
 \begin{enumerate}
-  \item FK クラスレート 75 構造の空骨格エネルギーは、第 1 近接の局所曲率分散よりも、転傾線ネットワークが作る長距離の無遮蔽弾性場 $\Sel(\infty)$ に強く支配される。
-  \item $\Sel(\infty)$ は、第 1 近接環境が同一である Laves ポリタイプ列を線形に分離し、$\mathrm{TS\text{-}I}$ 構造の凸包下安定化を長距離曲率遮蔽として説明する。
-  \item わずか 5 変数の Regge--Green モデルは、30 変数の局所 VOP モデルを上回る交差検証精度を示し、変数間の線形従属も持たない。
-  \item 非 FK 構造と 4/7 員環欠陥への外挿テストにより、4/6 員環混在時の頂点内符号相殺（$\langle\delta_q^2\rangle$ の寄与）および 6/7 員環の面外パッカリング緩和が本モデルの適用限界を決めることを明らかにした。
+  \item FK クラスレート 75 構造（mW および TIP4P/Ice）において、スペクトル次数 $m$ を $-1$ から $+4$ まで掃引すると、単独相関係数は連続体転傾弾性論の核 $\nabla^{-4}$ に対応する双調和次数 $m=2$ で鋭い極大（$r = 0.916$--$0.953$；YK 平面外過剰エネルギーでも $r = 0.864$--$0.918$）をとる。
+  \item ハイパーパラメータ調整を持たない 1 変数 $\Sbih(\infty)$ モデルは、14 グループ LOGO 交差検証で 30 変数局所 VOP モデルが過学習により破綻する（$349$--$400\,\mathrm{J\,mol^{-1}}$）のに対し、$136$--$138\,\mathrm{J\,mol^{-1}}$ の安定した汎化精度を保ち、未学習の大規模準結晶近似結晶 7 相（最大 $N_w = 9584$）のエネルギーも高精度に再現する。
+  \item $\Sbih(\infty)$ は、第 1 近接環境が完全同一の Laves ポリタイプ列を六方率 $h$ に対して厳密に線形に分離し、$\mathrm{CS\text{-}I}$--$\mathrm{HS\text{-}I}$ 辺上の $\mathrm{TS\text{-}I}$・$\mathrm{Struct21}$・$\mathrm{Hcomp}$ および Stampfli 準結晶近似結晶 4 相の弦下安定化（4 相間の単調序列を含む）ならびに $z=1$ 多形列の序列を再現する。
+  \item 全非 FK 構造および寸法を揃えた大規模スーパーセル上の 4 ホスト計 16 サイトの 4/7 員環 WWW 欠陥（$E_{\mathrm{def}} = 57.8 \pm 4.3\,\mathrm{kJ/def}$、全 4 ホストでスーパーセル差 $\le 1.0\%$）の診断と環の非平面度 $\zrms$ の直接測定により、平面 4/6 員環の頂点内符号相殺（過小評価）と 6/7 員環の立体パッカリング配座による平面環近似の破綻（$\zrms = 0.38$--$0.66\,\text{\AA}$、過大評価）が本モデルの適用限界を決めることを実証した。
 \end{enumerate}
 
-本モデルの意義は、多数のパラメータで回帰残差を小さくすることではなく、空骨格の不安定性を長距離弾性場 $\Sel(\infty)$ という単一の物理量で説明できる点にある。今後は、位相的な非 YK 反例~\cite{dutour2010}やより大規模な欠陥界面へ本枠組みを適用し、包接水和物の構造選択則と歪み弾性論の結び付きをさらに検証する予定である。
+今後は、位相的な非 YK 反例~\cite{dutour2010}への適用や、転傾線の方向異方性を取り込んだテンソル拡張、さらには有限温度の振動自由エネルギーとケージ歪みの関係へ本枠組みを発展させる予定である。
+
+\appendix
+\section{探索的に評価した全モデル群のベンチマーク結果}
+\label{sec:appendix}
+
+モデル選択バイアスを避けるため、本研究の検討過程で評価した全探索モデル（計 10 モデル、すべて式~\eqref{eq:linreg} の線形リッジ回帰）の特徴量定義および LOO-CV・14 グループ LOGO-CV・準結晶ホールドアウト誤差を表~\ref{tab:appendix_all} に完全開示する。本文で導入した特徴量に加え、探索モデルでは以下の補助的な局所・結合記述子を用いた：
+\begin{itemize}
+  \item $f_{m_6=2},\, f_{m_6=3}$：各水素結合（辺）を共有する 6 員環の枚数 $m_6 \in \{0,1,2,3\}$ のうち、$m_6 = 2$ または $m_6 = 3$ となる辺の割合。
+  \item $\mathrm{adj}_6,\, \mathrm{opp}_6$：各水分子において、1 本の辺を共有して隣接する 6 員環対の個数（$a_i$）および辺を共有せず対向する 6 員環対の個数の全水分子平均。
+  \item $S_{\mathrm{skew}} = \frac{1}{N_w}\sum_{i=1}^{N_w}\kappa_{c,i}^3$：中心化曲率場の 3 次モーメント。
+  \item $S_{\mathrm{el}}^{\mathrm{adj}}(\xi) = \frac{1}{N_w}\mathbf{a}_c^\top(L+\xi^{-2}I)^{-1}\mathbf{a}_c$：中心化した隣接 6 員環対数ベクトル $\mathbf{a}_c$（成分 $a_i - \bar{a}$）に対する遮蔽調和指標。
+\end{itemize}
+表~\ref{tab:appendix_all} のモード \texttt{raw} は $E^0$ への直接回帰、モード \texttt{yk} は YK 平面上の線形補間からの残差 $\Delta E_{\mathrm{excess}}$ への回帰を表す。30-VOP に長距離項を加えた 34 変数モデル（C1）は LOO-CV では最良値を示すものの、14 グループ LOGO-CV では $322$--$383\,\mathrm{J\,mol^{-1}}$ へと大きく悪化し、高次元局所特徴による近縁構造への過学習が確認される。
+
+\begin{table}[tb]
+  \centering
+  \caption{探索的に評価した全 10 モデル（A1--A4, B1--B4, C1--C2）の特徴量ベクトル $\mathbf{x}$ とベンチマーク結果（単位：$\mathrm{J\,mol^{-1}}$）。省略記号 $f_{2,3} \equiv (f_{m_6=2}, f_{m_6=3})$ および $C_\kappa(1\text{--}4) \equiv (C_\kappa(1), C_\kappa(2), C_\kappa(3), C_\kappa(4))$ を用いた。}
+  \label{tab:appendix_all}
+  \footnotesize
+  \setlength{\tabcolsep}{3.0pt}
+  \resizebox{\linewidth}{!}{%
+  \begin{tabular}{lcc|cccc|cccc}
+    \toprule
+    モデル（特徴量ベクトル $\mathbf{x}$） & $p$ & モード & \multicolumn{4}{c|}{mW（FK 74 相＋準結晶 7 相）} & \multicolumn{4}{c}{TIP4P/Ice（$\mathrm{Struct52}$ 除外 74 相＋準結晶 7 相）} \\
+    \cmidrule(lr){4-7}\cmidrule(lr){8-11}
+     & & & LOO & $Q^2$ & LOGO & Cock./Stamp. & LOO & $Q^2$ & LOGO & Cock./Stamp. \\
+    \midrule
+    A1（$\Sglob,\Sloc,\Sel(2),\mathrm{adj}_6$） & 4 & raw & 202.3 & 0.619 & 246.5 & 144.9 / 67.5 & 207.7 & 0.656 & 246.8 & 142.3 / 63.7 \\
+    A2（$q_{\mathrm{diff}},\Sglob,\Sloc,f_{2,3},\Sel(2)$） & 6 & raw & 140.7 & 0.816 & 159.4 & 42.9 / 25.3 & 162.5 & 0.790 & 188.3 & 52.1 / 25.2 \\
+    A3（$q_{\mathrm{diff}},\Sglob,\Sloc,S_{\mathrm{skew}},f_{2,3},\mathrm{opp}_6,\Sgrad,\Sel(2),\Sel(\infty)$） & 10 & raw & 104.8 & 0.898 & 126.8 & 11.1 / 3.5 & 116.6 & 0.892 & 143.3 & 5.6 / 1.8 \\
+    A4（$q_{\mathrm{diff}},\Sglob,\Sloc,f_{2,3},\mathrm{opp}_6,C_\kappa(1\text{--}4)$） & 10 & raw & 160.4 & 0.760 & 171.8 & 98.6 / 1.7 & 181.1 & 0.739 & 191.3 & 106.6 / 0.8 \\
+    B1（$\Sloc,f_{2,3},\Sel(2)$） & 4 & yk & 210.6 & 0.530 & 231.7 & 148.0 / 79.9 & 225.5 & 0.528 & 245.7 & 154.5 / 79.5 \\
+    B2（$\Sloc,S_{\mathrm{skew}},f_{2,3},\mathrm{opp}_6,\Sgrad,\Sel(2),\Sel(\infty)$） & 8 & yk & 111.2 & 0.869 & 143.5 & 4.7 / 7.6 & 124.4 & 0.856 & 161.2 & 12.0 / 15.1 \\
+    B3（$\Sloc,f_{2,3},\mathrm{opp}_6,C_\kappa(1\text{--}4)$） & 8 & yk & 164.1 & 0.715 & 190.6 & 106.5 / 44.9 & 184.4 & 0.684 & 214.9 & 108.5 / 45.5 \\
+    B4（$\Sloc,f_{2,3},\mathrm{opp}_6,\Sel(1),\Sel(4),\Sel(\infty),S_{\mathrm{el}}^{\mathrm{adj}}(1),S_{\mathrm{el}}^{\mathrm{adj}}(4)$） & 9 & yk & 113.0 & 0.865 & 139.5 & 16.6 / 13.0 & 126.1 & 0.852 & 148.6 & 26.8 / 11.0 \\
+    C1（$\mathbf{x}_{\mathrm{VOP}},f_{2,3},\Sel(2),\Sel(\infty)$） & 34 & raw & 98.3 & 0.910 & 322.4 & 63.4 / 16.9 & 108.6 & 0.906 & 382.5 & 72.0 / 10.4 \\
+    C2（$\mathbf{x}_{\mathrm{VOP}},f_{2,3},\mathrm{opp}_6,C_\kappa(1\text{--}4)$） & 37 & raw & 144.6 & 0.805 & 275.5 & 8.5 / 78.5 & 166.0 & 0.781 & 307.9 & 13.0 / 84.2 \\
+    \bottomrule
+  \end{tabular}%
+  }
+\end{table}
 
 \section*{データおよびコードの公開}
 
-本研究で用いた構造生成（\texttt{GenIce3}）、Regge 曲率・グラフ Green 関数解析、ベンチマークおよび作図の全スクリプトとカタログデータは、リポジトリ \texttt{M2026F}（\url{https://github.com/vitroid/M2026F}）にて管理・公開される予定である。
+本研究で用いた自己完結型の構造カタログ（FK 75 相・準結晶 7 相）、全モデルベンチマーク、非 FK パッカリング・多サイト欠陥解析、および図表生成の全スクリプトとデータは、リポジトリ \texttt{M2026F}（\url{https://github.com/vitroid/M2026F}）にて \texttt{Makefile} から一貫して再現できる形で公開される予定である。
 
 \section*{謝辞および生成 AI 利用の宣言}
 
-本研究は JSPS 科研費（24K22187）、JSPS 地域中核・特色ある研究大学強化促進事業（J-PEAKS, JPJS00420230010）、および岡崎共通研究施設 計算科学研究センター（課題番号 26-IMS-C031）の支援を受けた。本論文の作成にあたり、著者は解析スクリプト作成、数値検証、および草稿執筆において AI アシスタント（Google Gemini）と協働した。物理定式化の着想、解析方針の決定、ならびにすべての数値結果・図表・解釈の検証は著者が行い、本稿の科学的内容に対する全責任は著者が負う。
+本研究は JSPS 科研費（24K22187）、JSPS 地域中核・特色ある研究大学強化促進事業（J-PEAKS, JPJS00420230010）、および岡崎共通研究施設 計算科学研究センター（課題番号 26-IMS-C031）の支援を受けた。本論文の作成にあたり、著者は解析スクリプト作成、数値検証、および草稿執筆において AI アシスタント（Google Gemini および Anthropic Claude）と協働した。物理定式化の着想、解析方針の決定、ならびにすべての数値結果・図表・解釈の検証は著者が行い、本稿の科学的内容に対する全責任は著者が負う。
 
 \bibliographystyle{unsrtnat}
 \bibliography{references}

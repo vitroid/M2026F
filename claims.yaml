@@ -1,0 +1,375 @@
+# Machine-Readable Scientific Claims & Provenance Specification
+# Read AGENTS.md for the Source-of-Truth Hierarchy.
+
+artifact:
+  id: "M2026F"
+  title: "Topological Origin of Framework Strain in Empty Clathrate Hydrates: Biharmonic Graph Elasticity of Six-Ring Disclinations"
+  title_ja: "包接水和物空骨格における歪みエネルギーのトポロジカルな起源：6 員環転傾線の双調和グラフ弾性"
+  version: "1.0.0"
+  authors:
+    - "Masakazu Matsumoto"
+  repository_url: "https://github.com/vitroid/M2026F"
+  manuscripts:
+    en: "paper/M2026F-en.tex"
+    ja: "paper/M2026F-ja.tex"
+  dependencies:
+    - name: "GenIce2"
+      repository: "https://github.com/vitroid/GenIce"
+      reference: "Matsumoto, Yagasaki & Tanaka, J. Comput. Chem. 39, 61-64 (2018)"
+      role: "Generation of 75 Frank-Kasper space-fullerene topologies and zero-dipole proton-disordered cells"
+    - name: "GenIce3"
+      repository: "https://github.com/vitroid/GenIce3"
+      version: "3.0a3"
+      reference: "Matsumoto, Yagasaki & Tanaka, ChemRxiv (2026), DOI: 10.26434/chemrxiv.15013523/v2"
+      role: "Generation of 12 non-FK diagnostic frameworks (clathrasils, zeolitic ice, ice polymorphs, CRNs)"
+    - name: "LAMMPS"
+      version: "29 Aug 2024"
+      reference: "Thompson et al., Comput. Phys. Commun. 271, 108171 (2022)"
+      role: "0 K triclinic relaxation of mW frameworks and WWW 4/7-ring topological defects"
+    - name: "GROMACS"
+      reference: "Abraham et al., SoftwareX 1-2, 19-25 (2015)"
+      role: "0 K relaxation of atomistic TIP4P/Ice FK and quasicrystal approximant frameworks"
+
+assumptions:
+  - id: A1
+    statement: >-
+      All framework energies E^0 are static 0 K potential energies of guest-free,
+      strictly four-coordinated water networks, omitting finite-temperature
+      vibrational free energies, thermal expansion, and guest-induced cage
+      distortion perturbations to the fourth vdWP assumption.
+    scope: "All FK (75), quasicrystal approximant (7), non-FK (12), and WWW defect (16) datasets."
+  - id: A2
+    statement: >-
+      Each q-membered ring is mapped to a dual tetrahedral-packing edge carrying
+      discrete Regge angular deficit delta_q = 2*pi - q*theta_T = (q_0 - q)*theta_T,
+      where theta_T = arccos(1/3) ≈ 70.5288 deg and q_0 = 2*pi/theta_T ≈ 5.10430
+      is the Coxeter ideal mean ring size. This mapping assumes rings are nearly
+      planar (out-of-plane RMSD z_rms < 0.08 A).
+    scope: "Valid for convex planar-ring FK clathrate cages; breaks down when 6- or 7-rings pucker."
+  - id: A3
+    statement: >-
+      Vertex scalar curvature kappa_i = (1/6) * sum_{a=1..6} delta_{q_{i,a}} is
+      defined by averaging over the six shortest-path (King 1967) rings spanning
+      the six O-O-O bond angles at each four-coordinated water vertex. Centering
+      to kappa_{c,i} = kappa_i - kappa_bar cancels q_0 identically:
+      kappa_{c,i} = -theta_T * (q_bar_i - q_bar_ang).
+    scope: "Requires strictly four-coordinated hydrogen-bond graphs."
+  - id: A4
+    statement: >-
+      Long-range elastic coupling between curvature sources on a periodic
+      hydrogen-bond graph is approximated by the scalar spectral family
+      S^(m) = (1/N_w) * kappa_c^T (L^+)^m kappa_c (and screened forms with
+      (L + xi^-2 I)^-m), where L^+ is the Moore-Penrose pseudoinverse of the
+      combinatorial graph Laplacian L. Order m=1 corresponds to harmonic
+      nabla^-2 (electrostatic) coupling and m=2 to biharmonic nabla^-4
+      (continuum disclination elasticity) coupling.
+    scope: "Scalar isotropic graph approximation; omits directional disclination-line tensor anisotropy."
+  - id: A5
+    statement: >-
+      Framework stability is evaluated across two distinct water potentials:
+      monatomic Stillinger-Weber mW (74 intact FK structures; Struct52 collapses)
+      and atomistic rigid four-site TIP4P/Ice (Abascal 2005, d_OM = 0.1577 A;
+      all 75 FK structures intact; multi-seed proton-disorder median SE = 2.31 J/mol).
+    scope: "mW_74, TIP4P_75, and matched TIP4P_74_noS52 benchmark datasets."
+
+models:
+  - id: M2_Biharmonic_1p
+    description: "Zero-hyperparameter single-variable linear regression on unscreened biharmonic elasticity S_bih(inf) = (1/N_w) kappa_c^T (L^+)^2 kappa_c."
+    provenance: "fitted"
+    caveat: "Fitted strictly on FK structures; extrapolates to large FK quasicrystal approximants but not to planar 4/6-ring non-FK or puckered-ring ice/defect regimes."
+    parameters:
+      n_features: 1
+      features: ["s_bih_inf"]
+      spectral_order_m: 2
+      screening_length_xi: "inf"
+
+  - id: M3_Biharmonic_xi4_1p
+    description: "Single-variable linear regression on screened biharmonic elasticity S_bih(xi=4)."
+    provenance: "hybrid"
+    caveat: "Screening length xi=4 selected via nested LOO-CV across xi in {0.5, 1, 2, 4, 8, inf}."
+    parameters:
+      n_features: 1
+      features: ["s_bih_xi4.0"]
+      spectral_order_m: 2
+      screening_length_xi: 4.0
+
+  - id: M5_Bih4_Loc_qdiff_3p
+    description: "Compact 3-parameter standardized ridge model combining screened biharmonic S_bih(4), local curvature variance S_loc, and mean ring deviation q_diff = q_bar - q_0."
+    provenance: "fitted"
+    caveat: "Achieves lowest 14-group LOGO-CV RMSE (103.3 J/mol mW; 113.0 J/mol TIP4P/Ice 74)."
+    parameters:
+      n_features: 3
+      features: ["s_bih_xi4.0", "s_loc", "q_diff"]
+
+  - id: M7_ReggeGreen_5p
+    description: "5-parameter multi-scale standardized ridge model: (q_diff, S_glob, S_loc, S_el(2), S_el(inf))."
+    provenance: "fitted"
+    caveat: "Excels on held-out FK quasicrystal approximants (MAE 3.9-6.1 J/mol) but diverges catastrophically on puckered ice Ih due to q_diff/S_glob extrapolation."
+    parameters:
+      n_features: 5
+      features: ["q_diff", "s_glob", "s_loc", "s_el_xi2.0", "s_el_inf"]
+
+  - id: Baseline_VOP30
+    description: "30-variable local Vertex Order Parameter (VOP) linear ridge regression baseline over active FK cage-sharing vertex types."
+    provenance: "literature"
+    caveat: "Contains 8-9 exact linear dependencies from YK and vertex conservation; cannot separate Laves polytypes; collapses under 14-group LOGO-CV."
+    parameters:
+      n_features: 30
+      reference: "Jacobson, Matsumoto & Molinero (2011); Kawahara, Matsumoto & Tanaka (2026)"
+
+claims:
+  - id: C1
+    title: "YK linear constraint and Coxeter flatness hyperplane geometry"
+    statement: >-
+      All 75 FK clathrates and 7 quasicrystal approximants obey the integer YK
+      constraint -6 N_12 + 2 N_14 + 7 N_15 + 12 N_16 = 0, confining cage
+      compositions to the 2D YK plane spanned by CS-I, CS-II, and HS-I. The
+      Coxeter flatness hyperplane (q_bar = q_0 ≈ 5.10430) cuts through the
+      interior of the YK triangle between CS-II (q_bar = 5.1000) and
+      HS-I (5.1064) / CS-I (5.1111), explaining why global 5/6-ring ratios
+      cannot explain empty framework stability.
+    verification_test: "tests/test_claims.py::TestM2026FClaims::test_C1_yk_constraint_and_flatness"
+    manuscript_ref: "Section 2.1 (Eqs. 1-3); Fig. 1"
+    expected_invariants:
+      - metric: "q_bar_CS2"
+        value: 5.1000
+        tolerance: 1.0e-4
+        units: "ring_size"
+      - metric: "q_bar_HS1"
+        value: 5.1064
+        tolerance: 1.0e-4
+        units: "ring_size"
+      - metric: "q_bar_CS1"
+        value: 5.1111
+        tolerance: 1.0e-4
+        units: "ring_size"
+      - metric: "max_abs_yk_residual_all_82"
+        value: 0.0
+        tolerance: 1.0e-6
+        units: "dimensionless"
+
+  - id: C2
+    title: "Sharp biharmonic correlation peak at spectral order m = 2"
+    statement: >-
+      Sweeping the graph-Laplacian spectral order m from -1 to +4 across 75 FK
+      clathrate topologies produces a sharp single-variable Pearson correlation
+      peak at the biharmonic order m = 2 (S_bih(inf)), matching the nabla^-4
+      kernel of continuum disclination elasticity, for both raw E^0 and
+      off-YK excess energy dE_excess across mW and TIP4P/Ice.
+    verification_test: "tests/test_claims.py::TestM2026FClaims::test_C2_biharmonic_spectral_peak"
+    manuscript_ref: "Section 3.1; Fig. 2(a)"
+    expected_invariants:
+      - metric: "r_e0_mW74_m2"
+        value: 0.9159
+        tolerance: 1.0e-3
+        units: "pearson_r"
+      - metric: "r_e0_TIP4P75_m2"
+        value: 0.9529
+        tolerance: 1.0e-3
+        units: "pearson_r"
+      - metric: "r_e0_TIP4P74_m2"
+        value: 0.9291
+        tolerance: 1.0e-3
+        units: "pearson_r"
+      - metric: "r_excess_mW74_m2"
+        value: 0.8643
+        tolerance: 1.0e-3
+        units: "pearson_r"
+      - metric: "r_excess_TIP4P75_m2"
+        value: 0.9176
+        tolerance: 1.0e-3
+        units: "pearson_r"
+      - metric: "r_e0_mW74_m1"
+        value: 0.7651
+        tolerance: 1.0e-3
+        units: "pearson_r"
+      - metric: "r_e0_TIP4P75_m1"
+        value: 0.7905
+        tolerance: 1.0e-3
+        units: "pearson_r"
+
+  - id: C3
+    title: "Out-of-family LOGO-CV stability and quasicrystal extrapolation vs 30-VOP collapse"
+    statement: >-
+      Under 14-group Leave-One-Group-Out (LOGO) cross-validation, the
+      zero-hyperparameter 1-variable biharmonic model S_bih(inf) maintains
+      stable RMSE (136.5-138.3 J/mol on matched 74 phases; 134.3 on TIP4P 75),
+      whereas the 30-variable local VOP model collapses to 349.4-402.3 J/mol.
+      Compact 3p-5p multi-scale models achieve LOO-CV 99.5-114.5 J/mol,
+      LOGO-CV 103.3-134.2 J/mol, and held-out Cockayne/Stampfli quasicrystal
+      approximant MAEs down to 3.9-13.6 J/mol up to N_w = 9584.
+    verification_test: "tests/test_claims.py::TestM2026FClaims::test_C3_logo_cv_and_quasicrystal_extrapolation"
+    manuscript_ref: "Section 3.3; Table 1; Fig. 2(b),(c); Appendix Table A1"
+    expected_invariants:
+      - metric: "logo_rmse_mW74_M2_Biharmonic_1p"
+        value: 138.3
+        tolerance: 0.2
+        units: "J/mol"
+      - metric: "logo_rmse_TIP4P74_M2_Biharmonic_1p"
+        value: 136.5
+        tolerance: 0.2
+        units: "J/mol"
+      - metric: "logo_rmse_mW74_VOP30"
+        value: 349.4
+        tolerance: 0.5
+        units: "J/mol"
+      - metric: "logo_rmse_TIP4P74_VOP30"
+        value: 399.7
+        tolerance: 0.5
+        units: "J/mol"
+      - metric: "logo_rmse_mW74_M5_3p"
+        value: 103.3
+        tolerance: 0.2
+        units: "J/mol"
+      - metric: "logo_rmse_TIP4P74_M5_3p"
+        value: 113.0
+        tolerance: 0.2
+        units: "J/mol"
+
+  - id: C4
+    title: "Exact parameter-free linear separation of locally degenerate Laves polytypes"
+    statement: >-
+      Across the five Laves polytypes (CS-II, FK6layers, C36, FK9layers, C14;
+      hexagonality h = 0, 1/3, 1/2, 2/3, 1), all 30 local VOP fractions are
+      strictly identical, yet S_bih(inf) increases strictly linearly with h
+      (R^2 > 0.99999) and matches the monotonic E^0 ordering in both mW and
+      TIP4P/Ice.
+    verification_test: "tests/test_claims.py::TestM2026FClaims::test_C4_laves_polytype_separation"
+    manuscript_ref: "Section 3.2; Fig. 2(d)"
+    expected_invariants:
+      - metric: "s_bih_inf_CS2"
+        value: 0.001010
+        tolerance: 5.0e-6
+        units: "rad^2"
+      - metric: "s_bih_inf_C14"
+        value: 0.001375
+        tolerance: 5.0e-6
+        units: "rad^2"
+      - metric: "laves_s_bih_vs_h_r2"
+        value: 1.0000
+        tolerance: 1.0e-4
+        units: "R^2"
+
+  - id: C5
+    title: "Below-chord stabilization along CS-I-HS-I edge and Stampfli ordering"
+    statement: >-
+      Along the CS-I-HS-I edge of the YK triangle, S_bih(inf) predicts
+      below-chord stabilization for TS-I, Hcomp, and all four held-out
+      Stampfli 12-fold quasicrystal approximants (S1_0def, tr1_0def, S1_alt,
+      sq1; N_w = 1284-9584), reproducing the exact monotonic energetic ordering
+      TS-I < S1_0def < tr1_0def < S1_alt < sq1 < Hcomp in mW down to 1-3 J/mol.
+    verification_test: "tests/test_claims.py::TestM2026FClaims::test_C5_cs1_hs1_edge_and_stampfli"
+    manuscript_ref: "Section 3.2; Fig. 2(e)"
+    expected_invariants:
+      - metric: "s_bih_inf_TS1"
+        value: 0.003172
+        tolerance: 5.0e-6
+        units: "rad^2"
+      - metric: "s_bih_inf_S1_0def"
+        value: 0.003491
+        tolerance: 5.0e-6
+        units: "rad^2"
+      - metric: "s_bih_inf_tr1_0def"
+        value: 0.003515
+        tolerance: 5.0e-6
+        units: "rad^2"
+      - metric: "s_bih_inf_S1_alt"
+        value: 0.003525
+        tolerance: 5.0e-6
+        units: "rad^2"
+      - metric: "s_bih_inf_sq1"
+        value: 0.003539
+        tolerance: 5.0e-6
+        units: "rad^2"
+      - metric: "s_bih_inf_Hcomp"
+        value: 0.003690
+        tolerance: 5.0e-6
+        units: "rad^2"
+
+  - id: C6
+    title: "Dual physical boundaries of planar-ring biharmonic elasticity"
+    statement: >-
+      Planar FK hosts maintain out-of-plane ring puckering z_rms < 0.08 A.
+      Diagnostic tests on 12 non-FK frameworks and 16 symmetry-inequivalent
+      WWW 4/7-ring defects across four FK hosts in matched large supercells
+      (min H >= 40.1 A, supercell convergence <= 1.0%) show that failure occurs
+      by two quantitative mechanisms: (1) intra-vertex 4/6-ring sign cancellation
+      (SOD: <delta_q^2>_ang = 1.426, S_bih(inf) = 0, severe underestimation)
+      and (2) 3D ring puckering breaking the planar-ring approximation
+      (ice Ih 6-rings z_rms = 0.573 A, ice Ic chair 6-rings z_rms = 0.448 A,
+      CRN1/CRN2 z_rms = 0.495-0.498 A; WWW defects E_def = 57.8 +/- 4.3 kJ/def
+      vs S_bih(xi=4) = 244.2 +/- 17.5 kJ/def [3.88-4.70x overestimation] driven
+      by strongly puckered 7-rings with z_rms = 0.38-0.66 A).
+    verification_test: "tests/test_claims.py::TestM2026FClaims::test_C6_nonfk_and_www_defect_boundaries"
+    manuscript_ref: "Section 4; Section 5; Table 2; Fig. 3"
+    expected_invariants:
+      - metric: "sod_dq2_ang"
+        value: 1.426
+        tolerance: 5.0e-3
+        units: "rad^2"
+      - metric: "ih_puck_6_A"
+        value: 0.573
+        tolerance: 5.0e-3
+        units: "Angstrom"
+      - metric: "ic_puck_6_A"
+        value: 0.448
+        tolerance: 5.0e-3
+        units: "Angstrom"
+      - metric: "www_16_e_def_mean_kj"
+        value: 57.8
+        tolerance: 0.2
+        units: "kJ/def"
+      - metric: "www_16_e_def_sd_kj"
+        value: 4.3
+        tolerance: 0.2
+        units: "kJ/def"
+      - metric: "www_16_pred_bih_xi4_mean_kj"
+        value: 244.2
+        tolerance: 0.5
+        units: "kJ/def"
+      - metric: "www_max_supercell_drift_pct"
+        value: 1.0
+        tolerance: 0.05
+        units: "percent"
+
+non_claims:
+  - id: NC1
+    statement: >-
+      We do NOT claim that S_bih(inf) or FK-fitted models quantitatively predict
+      lattice energies of non-FK four-coordinated networks containing 4-membered
+      rings (e.g., SOD, DDR, NON) or strongly puckered 6/7-membered rings
+      (e.g., ice Ih/Ic, amorphous CRNs, WWW 4/7-ring defects).
+    rationale: >-
+      Section 4 and Fig. 3 explicitly establish both intra-vertex sign
+      cancellation and 3D ring puckering (z_rms >> 0.08 A) as breakdown regimes.
+  - id: NC2
+    statement: >-
+      We do NOT claim that 0 K potential energy E^0 suffices alone to predict
+      finite-temperature clathrate phase equilibria without vibrational free
+      energies and guest-occupancy distortion corrections.
+    rationale: >-
+      Finite-temperature librational softening and deviations from the fourth
+      vdWP assumption are explicitly scoped out in Section 5.
+  - id: NC3
+    statement: >-
+      We do NOT claim that the FK picture of "six-membered rings as negative
+      disclination lines" remains physically meaningful in puckered ice
+      polymorphs or tetrahedral covalent glasses.
+    rationale: >-
+      In puckered tetrahedral networks, chair 6-rings form the unstrained vacuum
+      and odd rings (5/7) carry Rivier disclination lines; the two regimes have
+      opposite reference states (Section 5).
+  - id: NC4
+    statement: >-
+      We do NOT claim that scalar graph-Laplacian eigenvalues capture
+      directional (tensorial) disclination-line elasticity or exact continuum
+      elastic moduli of water ice.
+    rationale: >-
+      S^(m) is a scalar topological proxy; tensorial extension is left as future work.
+  - id: NC5
+    statement: >-
+      We do NOT claim that Vertex Order Parameters (VOP) lack value for local
+      cage-environment classification or crystallization trajectory analysis.
+    rationale: >-
+      Our critique of 30-VOP is strictly about collinearity and out-of-family
+      overfitting when used as a 30-variable linear energy regressor.
